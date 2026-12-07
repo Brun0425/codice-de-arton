@@ -1798,7 +1798,7 @@ details.t20-collapsible > summary {
 
 </style>
 <script>/* Telemetria interna de build (v150) — injetada pelo empacotador */
-window.__CODICE_BUILD_INFO__ = {"app": "Códice de Arton — Tormenta20 JdA v1.3", "version": "v152", "release_label": "Códice de Arton v152 (Cap. 1–3 + Cap. 4 Magia: 192 Magias, Tradição CSP, Limite PM Multiclasse & CD JdA v1.3)", "built_at_utc": "2026-12-07T23:23:54.620056+00:00", "catalogo_sha256_curto": "39291da5", "contagens_catalogo": {"Racas": 18, "Classes": 14, "Origens": 35, "Deuses": 20, "Pericias": 29, "Poderes_Classe": 283, "Poderes_Gerais": 162, "Itens": 386, "Magias": 192}, "total_registros_catalogo": 1139, "modulos_js": [{"modulo": "01_core_rules_and_treasure.js", "linhas": 5218, "sha256_curto": "c28750c337"}, {"modulo": "02_monte_carlo_and_sheet_ui.js", "linhas": 6167, "sha256_curto": "fb0f85b492"}, {"modulo": "03_deep_rl_and_tree_ui.js", "linhas": 3437, "sha256_curto": "334d698e11"}, {"modulo": "04_hd2d_sprites_and_audio.js", "linhas": 6950, "sha256_curto": "bd12145834"}, {"modulo": "05_turn_arena_engine.js", "linhas": 8660, "sha256_curto": "88b0ee1893"}, {"modulo": "06_auth_campanhas_autosave.js", "linhas": 2820, "sha256_curto": "d53baea13d"}], "mapa_linhas_js": [{"modulo": "01_core_rules_and_treasure.js", "linha_inicio": 3, "linha_fim": 5224, "linhas": 5222}, {"modulo": "02_monte_carlo_and_sheet_ui.js", "linha_inicio": 5225, "linha_fim": 11396, "linhas": 6172}, {"modulo": "03_deep_rl_and_tree_ui.js", "linha_inicio": 11397, "linha_fim": 14838, "linhas": 3442}, {"modulo": "04_hd2d_sprites_and_audio.js", "linha_inicio": 14839, "linha_fim": 21793, "linhas": 6955}, {"modulo": "05_turn_arena_engine.js", "linha_inicio": 21794, "linha_fim": 30458, "linhas": 8665}, {"modulo": "06_auth_campanhas_autosave.js", "linha_inicio": 30459, "linha_fim": 33283, "linhas": 2825}], "contratos_ok": "8/8", "smoke_etapa1_ok": "6/6", "smoke_etapa2_ok": "8/8", "smoke_etapa3_ok": "5/5", "smoke_etapa4_ok": "5/5", "script_linha_offset": 1799};
+window.__CODICE_BUILD_INFO__ = {"app": "Códice de Arton — Tormenta20 JdA v1.3", "version": "v153", "release_label": "Códice de Arton v153 (Cap. 1–5: 33 Condições JdA v1.3, Escalonamento, Manobras/Tamanho, Acúmulo de Fontes, Morte & Descanso)", "built_at_utc": "2026-12-07T23:51:19.602797+00:00", "catalogo_sha256_curto": "39291da5", "contagens_catalogo": {"Racas": 18, "Classes": 14, "Origens": 35, "Deuses": 20, "Pericias": 29, "Poderes_Classe": 283, "Poderes_Gerais": 162, "Itens": 386, "Magias": 192}, "total_registros_catalogo": 1139, "modulos_js": [{"modulo": "01_core_rules_and_treasure.js", "linhas": 5369, "sha256_curto": "21fdf371f7"}, {"modulo": "02_monte_carlo_and_sheet_ui.js", "linhas": 6180, "sha256_curto": "ef8ef21a81"}, {"modulo": "03_deep_rl_and_tree_ui.js", "linhas": 3437, "sha256_curto": "334d698e11"}, {"modulo": "04_hd2d_sprites_and_audio.js", "linhas": 6979, "sha256_curto": "6f92b28619"}, {"modulo": "05_turn_arena_engine.js", "linhas": 8743, "sha256_curto": "e14fe72914"}, {"modulo": "06_auth_campanhas_autosave.js", "linhas": 2820, "sha256_curto": "d53baea13d"}], "mapa_linhas_js": [{"modulo": "01_core_rules_and_treasure.js", "linha_inicio": 3, "linha_fim": 5375, "linhas": 5373}, {"modulo": "02_monte_carlo_and_sheet_ui.js", "linha_inicio": 5376, "linha_fim": 11560, "linhas": 6185}, {"modulo": "03_deep_rl_and_tree_ui.js", "linha_inicio": 11561, "linha_fim": 15002, "linhas": 3442}, {"modulo": "04_hd2d_sprites_and_audio.js", "linha_inicio": 15003, "linha_fim": 21986, "linhas": 6984}, {"modulo": "05_turn_arena_engine.js", "linha_inicio": 21987, "linha_fim": 30734, "linhas": 8748}, {"modulo": "06_auth_campanhas_autosave.js", "linha_inicio": 30735, "linha_fim": 33559, "linhas": 2825}], "contratos_ok": "8/8", "smoke_etapa1_ok": "6/6", "smoke_etapa2_ok": "8/8", "smoke_etapa3_ok": "5/5", "smoke_etapa4_ok": "5/5", "smoke_etapa5_ok": "5/5", "script_linha_offset": 1799};
 
 /* ============================================================================
    MODULE 1/6: 01_core_rules_and_treasure.js
@@ -4344,15 +4344,31 @@ const CATALOGO_CATALISADORES_T20 = [
 // Regras oficiais: Bônus da mesma fonte (ITEM, MAGIA, PARCEIRO, AMBIENTE) NÃO acumulam — prevalece o maior.
 // Bônus de HABILIDADE acumulam entre si, exceto vindos da mesma habilidade.
 function resolverAcumuloFontesT20JS(bonusLista) {
+    // Regra Oficial Tormenta20 JdA v1.3 (Cap. 5, p. 226):
+    // - Bônus positivos (> 0) de mesma fonte (ITEM, MAGIA, PARCEIRO, AMBIENTE) não acumulam (prevalece o maior).
+    // - Bônus positivos de HABILIDADE acumulam entre si (exceto mesma habilidade repetida).
+    // - Penalidades (< 0) acumulam entre fontes/efeitos distintos (exceto mesma fonte nomeada repetida — prevalece a pior).
     const porFonte = { ITEM: 0, MAGIA: 0, PARCEIRO: 0, AMBIENTE: 0 };
     const habsVistas = {};
+    const penPorChave = {};
     let totalHab = 0;
+    let totalPen = 0;
+    let idxAnon = 0;
     for (const b of (bonusLista || [])) {
         if (!b || !Number.isFinite(Number(b.valor))) continue;
         const val = Number(b.valor);
+        if (val === 0) continue;
         const fonte = String(b.fonte || 'ITEM').toUpperCase();
+        const nomeNorm = String(b.nome || '').toLowerCase().trim();
+        if (val < 0) {
+            const chavePen = nomeNorm ? `${fonte}:${nomeNorm}` : `${fonte}:anon_${++idxAnon}`;
+            if (penPorChave[chavePen] === undefined || val < penPorChave[chavePen]) {
+                penPorChave[chavePen] = val;
+            }
+            continue;
+        }
         if (fonte === 'HABILIDADE') {
-            const chave = String(b.nome || 'hab_' + Math.random()).toLowerCase().trim();
+            const chave = nomeNorm || ('hab_' + (++idxAnon));
             if (habsVistas[chave] === undefined || val > habsVistas[chave]) {
                 habsVistas[chave] = val;
             }
@@ -4361,8 +4377,13 @@ function resolverAcumuloFontesT20JS(bonusLista) {
         }
     }
     for (const v of Object.values(habsVistas)) totalHab += v;
-    const total = totalHab + porFonte.ITEM + porFonte.MAGIA + porFonte.PARCEIRO + porFonte.AMBIENTE;
-    return { total, porFonte: Object.assign({ HABILIDADE: totalHab }, porFonte) };
+    for (const v of Object.values(penPorChave)) totalPen += v;
+    const total = totalHab + porFonte.ITEM + porFonte.MAGIA + porFonte.PARCEIRO + porFonte.AMBIENTE + totalPen;
+    return {
+        total,
+        totalPenalidades: totalPen,
+        porFonte: Object.assign({ HABILIDADE: totalHab, PENALIDADES: totalPen }, porFonte)
+    };
 }
 if (typeof window !== 'undefined') window.resolverAcumuloFontesT20JS = resolverAcumuloFontesT20JS;
 
@@ -5436,7 +5457,8 @@ function aplicarDescansoT20JS(estadoPersonagem, condicaoDescanso, aoRelento) {
     const pmMax = Number(est.pmMax || 10);
     const pvAntes = estadoPersonagem && estadoPersonagem.pvAtual !== undefined ? Number(estadoPersonagem.pvAtual) : pvMax;
     const pmAntes = estadoPersonagem && estadoPersonagem.pmAtual !== undefined ? Number(estadoPersonagem.pmAtual) : pmMax;
-    const pvDepois = (racaL === 'golem') ? pvAntes : Math.min(pvMax, Math.max(0, pvAntes) + recPV);
+    const semCuraDescansoPV = (racaL === 'golem' || racaL === 'osteon');
+    const pvDepois = semCuraDescansoPV ? pvAntes : Math.min(pvMax, Math.max(0, pvAntes) + recPV);
     const pmDepois = Math.min(pmMax, Math.max(0, pmAntes) + recPM);
 
     return {
@@ -5955,63 +5977,192 @@ function gerarEncontroRegionalArtonCap9JS(idRegiao, nivelGrupo, tamanhoGrupo) {
     };
 }
 
-// Apêndice de Condições Oficiais — Tormenta20 Edição Jogo do Ano (pp. 394–396)
+// Apêndice de Condições Oficiais Completo — Tormenta20 Edição Jogo do Ano v1.3 (33 Condições, pp. 394–396)
 const APENDICE_CONDICOES_T20 = {
-    ABALADO:       { nome: 'Abalado',       cat: 'Medo',      modPericias: -2, evoluiPara: 'APAVORADO', desc: '-2 em testes de perícia; se ficar abalado novamente, fica apavorado.' },
-    AGARRADO:      { nome: 'Agarrado',      cat: 'Movimento', modAtq: -2, modDefCaC: -5, modDefDist: -5, imovel: true, desc: 'Desprevenido (-5 Def) e imóvel; só ataca com armas leves (-2 ataque).' },
-    ALQUEBRADO:    { nome: 'Alquebrado',    cat: 'Mental',    custoPmExtra: 1, desc: 'Custo em PM de habilidades e magias aumenta em +1.' },
-    APAVORADO:     { nome: 'Apavorado',     cat: 'Medo',      modPericias: -5, desc: '-5 em testes de perícia e deve fugir da fonte do medo.' },
-    ATORDOADO:     { nome: 'Atordoado',     cat: 'Mental',    modDefCaC: -5, modDefDist: -5, semAcoes: true, desc: 'Desprevenido (-5 Def) e não pode fazer ações.' },
-    CAIDO:         { nome: 'Caído',         cat: 'Movimento', modAtq: -5, modDefCaC: -5, modDefDist: 5, desc: '-5 ataque CaC, -5 Defesa CaC, +5 Defesa à distância, deslocamento 1,5m.' },
-    CEGO:          { nome: 'Cego',          cat: 'Sentidos',  modDefCaC: -5, modDefDist: -5, lento: true, desc: 'Desprevenido, lento, falha em testes de visão; alvos têm camuflagem total (50%).' },
-    CONFUSO:       { nome: 'Confuso',       cat: 'Mental',    desc: 'Comportamento aleatório no turno (1d6).' },
-    DEBILITADO:    { nome: 'Debilitado',    cat: 'Fadiga',    modFisico: -5, desc: '-5 em testes de Força, Destreza e Constituição e suas perícias.' },
-    DESPREVENIDO:  { nome: 'Desprevenido',  cat: 'Tática',    modDefCaC: -5, modDefDist: -5, modRef: -5, desc: '-5 na Defesa e em Reflexos.' },
-    ENJOADO:       { nome: 'Enjoado',       cat: 'Metabolismo', desc: 'Só pode realizar uma ação padrão OU de movimento por turno (não ambas).' },
-    ENREDADO:      { nome: 'Enredado',      cat: 'Movimento', modAtq: -2, modDefCaC: -2, modDefDist: -2, lento: true, desc: 'Lento, vulnerável (-2 Defesa) e -2 nos testes de ataque.' },
-    EXAUSTO:       { nome: 'Exausto',       cat: 'Cansaço',   modFisico: -5, lento: true, desc: 'Debilitado (-5 FOR/DES/CON), lento e vulnerável (-2 Defesa).' },
-    FATIGADO:      { nome: 'Fatigado',      cat: 'Cansaço',   modFisico: -2, modDefCaC: -2, modDefDist: -2, evoluiPara: 'EXAUSTO', desc: 'Fraco (-2 FOR/DES/CON) e vulnerável (-2 Defesa); acumula para Exausto.' },
-    FRACO:         { nome: 'Fraco',         cat: 'Fadiga',    modFisico: -2, evoluiPara: 'DEBILITADO', desc: '-2 em testes de FOR, DES e CON; acumula para Debilitado.' },
-    FRUSTRADO:     { nome: 'Frustrado',     cat: 'Mental',    modMental: -2, evoluiPara: 'ESMORECIDO', desc: '-2 em testes de INT, SAB e CAR; acumula para Esmorecido (-5).' },
-    INDEFESO:      { nome: 'Indefeso',      cat: 'Tática',    modDefCaC: -10, modDefDist: -10, desc: 'Considerado desprevenido com -10 na Defesa, falha em Reflexos e pode sofrer golpe de misericórdia.' },
-    LENTO:         { nome: 'Lento',         cat: 'Movimento', lento: true, desc: 'Deslocamento reduzido à metade e não pode correr nem fazer investidas.' },
-    OFUSCADO:      { nome: 'Ofuscado',      cat: 'Sentidos',  modAtq: -2, desc: '-2 em testes de ataque e de Percepção.' },
-    PARALISADO:    { nome: 'Paralisado',    cat: 'Movimento', modDefCaC: -10, modDefDist: -10, imovel: true, semAcoes: true, desc: 'Imóvel e indefeso (-10 Defesa); só pode realizar ações puramente mentais.' },
-    PASMO:         { nome: 'Pasmo',         cat: 'Mental',    semAcoes: true, desc: 'Não pode fazer ações.' },
-    PETRIFICADO:   { nome: 'Petrificado',   cat: 'Metamorfose', imovel: true, semAcoes: true, rdExtra: 8, desc: 'Inconsciente e recebe RD 8.' },
-    SANGRANDO:     { nome: 'Sangrando',     cat: 'Metabolismo', danoTurno: '1d6', cdCon: 15, desc: 'Início do turno: CON CD 15 para estancar ou perde 1d6 PV.' },
-    SURDO:         { nome: 'Surdo',         cat: 'Sentidos',  modInic: -5, desc: '-5 em Iniciativa e falha em Percepção para ouvir; condição ruim para lançar magias.' },
-    SURPREENDIDO:  { nome: 'Surpreendido',  cat: 'Tática',    modDefCaC: -5, modDefDist: -5, semAcoes: true, desc: 'Desprevenido (-5 Defesa) e não pode agir na rodada de surpresa.' },
-    VULNERAVEL:    { nome: 'Vulnerável',    cat: 'Tática',    modDefCaC: -2, modDefDist: -2, desc: '-2 na Defesa.' }
+    ABALADO:        { nome: 'Abalado',        cat: 'Medo',        modPericias: -2, evoluiPara: 'APAVORADO', desc: '-2 em testes de perícia; se ficar abalado novamente, fica apavorado.' },
+    AGARRADO:       { nome: 'Agarrado',       cat: 'Movimento',   modAtq: -2, modDefCaC: -5, modDefDist: -5, modRef: -5, imovel: true, desc: 'Desprevenido (-5 Def e Ref) e imóvel; só ataca com armas leves (-2 ataque).' },
+    ALQUEBRADO:     { nome: 'Alquebrado',     cat: 'Mental',      custoPmExtra: 1, desc: 'Custo em PM de habilidades e magias aumenta em +1.' },
+    APAVORADO:      { nome: 'Apavorado',      cat: 'Medo',        modPericias: -5, desc: '-5 em testes de perícia e deve fugir da fonte do medo.' },
+    ATORDOADO:      { nome: 'Atordoado',      cat: 'Mental',      modDefCaC: -5, modDefDist: -5, modRef: -5, semAcoes: true, desc: 'Desprevenido (-5 Def e Ref) e não pode fazer ações.' },
+    CAIDO:          { nome: 'Caído',          cat: 'Movimento',   modAtq: -5, modDefCaC: -5, bonusDefDist: 5, deslFixoM: 1.5, desc: '-5 ataque CaC, -5 Defesa CaC, +5 Defesa à distância, deslocamento 1,5m.' },
+    CEGO:           { nome: 'Cego',           cat: 'Sentidos',    modDefCaC: -5, modDefDist: -5, modRef: -5, modFisico: -5, lento: true, camuflagemAlvosPct: 50, desc: 'Desprevenido, lento, -5 em perícias de For/Des; alvos têm camuflagem total (50%).' },
+    CONFUSO:        { nome: 'Confuso',        cat: 'Mental',      acaoAleatoria: true, desc: 'Comportamento aleatório no início do turno (1d6).' },
+    DEBILITADO:     { nome: 'Debilitado',     cat: 'Fadiga',      modFisico: -5, evoluiPara: 'INCONSCIENTE', desc: '-5 em testes de Força, Destreza e Constituição e suas perícias; acumula para Inconsciente.' },
+    DESPREVENIDO:   { nome: 'Desprevenido',   cat: 'Tática',      modDefCaC: -5, modDefDist: -5, modRef: -5, desc: '-5 na Defesa e em Reflexos.' },
+    EM_CHAMAS:      { nome: 'Em Chamas',      cat: 'Fogo',        danoTurno: '1d6', desc: 'Início do turno sofre 1d6 de dano de fogo; ação padrão para apagar.' },
+    ENJOADO:        { nome: 'Enjoado',        cat: 'Metabolismo', soUmaAcao: true, desc: 'Só pode realizar uma ação padrão OU de movimento por turno (não ambas).' },
+    ENREDADO:       { nome: 'Enredado',       cat: 'Movimento',   modAtq: -2, modDefCaC: -2, modDefDist: -2, lento: true, desc: 'Lento, vulnerável (-2 Defesa) e -2 nos testes de ataque.' },
+    ENVENENADO:     { nome: 'Envenenado',     cat: 'Veneno',      desc: 'Sofre efeito do veneno (dano contínuo ou condição associada).' },
+    ESMORECIDO:     { nome: 'Esmorecido',     cat: 'Mental',      modMental: -5, desc: '-5 em testes de Inteligência, Sabedoria e Carisma e suas perícias.' },
+    EXAUSTO:        { nome: 'Exausto',        cat: 'Fadiga',      modFisico: -5, modDefCaC: -2, modDefDist: -2, lento: true, evoluiPara: 'INCONSCIENTE', desc: 'Debilitado (-5 FOR/DES/CON), lento e vulnerável (-2 Defesa); acumula para Inconsciente.' },
+    FASCINADO:      { nome: 'Fascinado',      cat: 'Mental',      modPercepcao: -5, semAcoes: true, desc: '-5 em Percepção e não pode fazer ações exceto observar a fonte; ação hostil quebra.' },
+    FATIGADO:       { nome: 'Fatigado',       cat: 'Fadiga',      modFisico: -2, modDefCaC: -2, modDefDist: -2, evoluiPara: 'EXAUSTO', desc: 'Fraco (-2 FOR/DES/CON) e vulnerável (-2 Defesa); acumula para Exausto.' },
+    FRACO:          { nome: 'Fraco',          cat: 'Metabolismo', modFisico: -2, evoluiPara: 'DEBILITADO', desc: '-2 em testes de FOR, DES e CON; acumula para Debilitado.' },
+    FRUSTRADO:      { nome: 'Frustrado',      cat: 'Mental',      modMental: -2, evoluiPara: 'ESMORECIDO', desc: '-2 em testes de INT, SAB e CAR; acumula para Esmorecido (-5).' },
+    IMOVEL:         { nome: 'Imóvel',         cat: 'Movimento',   imovel: true, desc: 'Todas as formas de deslocamento são reduzidas a 0m.' },
+    INCONSCIENTE:   { nome: 'Inconsciente',   cat: 'Tática',      modDefCaC: -10, modDefDist: -10, falhaReflexos: true, imovel: true, semAcoes: true, desc: 'Indefeso (-10 Def, falha em Reflexos) e não pode fazer ações, incluindo reações.' },
+    INDEFESO:       { nome: 'Indefeso',       cat: 'Tática',      modDefCaC: -10, modDefDist: -10, falhaReflexos: true, desc: 'Considerado desprevenido com -10 na Defesa, falha automaticamente em Reflexos e pode sofrer golpe de misericórdia.' },
+    LENTO:          { nome: 'Lento',          cat: 'Movimento',   lento: true, desc: 'Deslocamento reduzido à metade e não pode correr nem fazer investidas.' },
+    OFUSCADO:       { nome: 'Ofuscado',       cat: 'Sentidos',    modAtq: -2, modPercepcao: -2, desc: '-2 em testes de ataque e de Percepção.' },
+    PARALISADO:     { nome: 'Paralisado',     cat: 'Paralisia',   modDefCaC: -10, modDefDist: -10, falhaReflexos: true, imovel: true, semAcoes: true, desc: 'Imóvel e indefeso (-10 Defesa, falha em Reflexos); só pode realizar ações puramente mentais.' },
+    PASMO:          { nome: 'Pasmo',          cat: 'Mental',      semAcoes: true, desc: 'Não pode fazer ações.' },
+    PETRIFICADO:    { nome: 'Petrificado',    cat: 'Metamorfose', modDefCaC: -10, modDefDist: -10, falhaReflexos: true, imovel: true, semAcoes: true, rdExtra: 8, desc: 'Inconsciente (Indefeso, -10 Defesa) e recebe RD 8.' },
+    SANGRANDO:      { nome: 'Sangrando',      cat: 'Metabolismo', danoTurno: '1d6', cdCon: 15, desc: 'Início do turno: CON CD 15 para estancar ou perde 1d6 PV.' },
+    SOBRECARREGADO: { nome: 'Sobrecarregado', cat: 'Movimento',   penArmadura: -5, modDeslM: -3, desc: '-5 de penalidade de armadura e -3m no deslocamento (p. 141).' },
+    SURDO:          { nome: 'Surdo',          cat: 'Sentidos',    modInic: -5, desc: '-5 em Iniciativa e falha em Percepção para ouvir; condição ruim para lançar magias.' },
+    SURPREENDIDO:   { nome: 'Surpreendido',   cat: 'Tática',      modDefCaC: -5, modDefDist: -5, modRef: -5, semAcoes: true, desc: 'Desprevenido (-5 Def e Ref) e não pode agir na rodada de surpresa.' },
+    VULNERAVEL:     { nome: 'Vulnerável',     cat: 'Tática',      modDefCaC: -2, modDefDist: -2, desc: '-2 na Defesa.' }
 };
 
 function calcularModificadoresCondicoesT20JS(listaIds) {
-    const res = { modAtq: 0, modDefCaC: 0, modDefDist: 0, modRef: 0, modPericias: 0, modFisico: 0, modMental: 0, custoPmExtra: 0, lento: false, imovel: false, semAcoes: false, ativas: [] };
-    const unicas = [...new Set((listaIds || []).map(x => String(x || '').toUpperCase()))];
-    // Regra p. 394: penalidades de condições de mesmo efeito não acumulam (prevalece a pior!)
-    for (const id of unicas) {
+    // Regra Oficial JdA v1.3 (Apêndice, pp. 394–396):
+    // 1) Escalonamento automático ao incidir novamente na mesma condição acumulável
+    const ativasIds = [];
+    const evolucoesAplicadas = [];
+    for (const raw of (listaIds || [])) {
+        const cid = String(raw || '').trim().toUpperCase();
+        if (!APENDICE_CONDICOES_T20[cid]) continue;
+        let atual = cid;
+        while (ativasIds.includes(atual) && APENDICE_CONDICOES_T20[atual] && APENDICE_CONDICOES_T20[atual].evoluiPara) {
+            const prox = APENDICE_CONDICOES_T20[atual].evoluiPara;
+            evolucoesAplicadas.push(`${atual}->${prox}`);
+            const iRem = ativasIds.indexOf(atual);
+            if (iRem >= 0) ativasIds.splice(iRem, 1);
+            atual = prox;
+        }
+        if (!ativasIds.includes(atual)) ativasIds.push(atual);
+    }
+
+    // 2) Não-acúmulo de penalidades de mesmo efeito (prevalece a pior), somando bônus posicional (Caído +5 Def distância)
+    let penAtq = 0, penDefCaC = 0, penDefDist = 0, bonusDefDist = 0;
+    let penRef = 0, penInic = 0, penPericias = 0, penFisico = 0, penMental = 0, penPercepcao = 0;
+    let custoPmExtra = 0, rdExtra = 0, camuflagemAlvosPct = 0;
+    let lento = false, imovel = false, semAcoes = false, soUmaAcao = false, falhaReflexos = false;
+    const danosTurno = [];
+    const ativas = [];
+
+    for (const id of ativasIds) {
         const c = APENDICE_CONDICOES_T20[id];
         if (!c) continue;
-        res.ativas.push(c.nome);
-        if (c.modAtq) res.modAtq = Math.min(res.modAtq, c.modAtq);
-        if (c.modDefCaC) res.modDefCaC = Math.min(res.modDefCaC, c.modDefCaC);
-        if (c.modDefDist) res.modDefDist = c.modDefDist > 0 ? Math.max(res.modDefDist, c.modDefDist) : Math.min(res.modDefDist, c.modDefDist);
-        if (c.modRef) res.modRef = Math.min(res.modRef, c.modRef);
-        if (c.modPericias) res.modPericias = Math.min(res.modPericias, c.modPericias);
-        if (c.modFisico) res.modFisico = Math.min(res.modFisico, c.modFisico);
-        if (c.modMental) res.modMental = Math.min(res.modMental, c.modMental);
-        if (c.custoPmExtra) res.custoPmExtra = Math.max(res.custoPmExtra, c.custoPmExtra);
-        if (c.lento) res.lento = true;
-        if (c.imovel) res.imovel = true;
-        if (c.semAcoes) res.semAcoes = true;
+        ativas.push(c.nome);
+        if (c.modAtq) penAtq = Math.min(penAtq, c.modAtq);
+        if (c.modDefCaC) penDefCaC = Math.min(penDefCaC, c.modDefCaC);
+        if (c.modDefDist) penDefDist = Math.min(penDefDist, c.modDefDist);
+        if (c.bonusDefDist) bonusDefDist = Math.max(bonusDefDist, c.bonusDefDist);
+        if (c.modRef) penRef = Math.min(penRef, c.modRef);
+        if (c.modInic) penInic = Math.min(penInic, c.modInic);
+        if (c.modPericias) penPericias = Math.min(penPericias, c.modPericias);
+        if (c.modFisico) penFisico = Math.min(penFisico, c.modFisico);
+        if (c.modMental) penMental = Math.min(penMental, c.modMental);
+        if (c.modPercepcao) penPercepcao = Math.min(penPercepcao, c.modPercepcao);
+        if (c.custoPmExtra) custoPmExtra = Math.max(custoPmExtra, c.custoPmExtra);
+        if (c.rdExtra) rdExtra = Math.max(rdExtra, c.rdExtra);
+        if (c.lento) lento = true;
+        if (c.imovel) imovel = true;
+        if (c.semAcoes) semAcoes = true;
+        if (c.soUmaAcao) soUmaAcao = true;
+        if (c.falhaReflexos) falhaReflexos = true;
+        if (c.camuflagemAlvosPct) camuflagemAlvosPct = Math.max(camuflagemAlvosPct, c.camuflagemAlvosPct);
+        if (c.danoTurno) danosTurno.push(`${c.nome}:${c.danoTurno}`);
     }
-    return res;
+
+    return {
+        idsNormalizados: ativasIds,
+        ativas,
+        evolucoesAplicadas,
+        modAtq: penAtq,
+        modDefCaC: penDefCaC,
+        modDefDist: bonusDefDist + penDefDist,
+        modRef: penRef,
+        modInic: penInic,
+        modPericias: penPericias,
+        modFisico: penFisico,
+        modMental: penMental,
+        modPercepcao: penPercepcao,
+        custoPmExtra,
+        rdExtra,
+        lento,
+        imovel,
+        semAcoes,
+        soUmaAcao,
+        falhaReflexos,
+        camuflagemAlvosPct,
+        danosTurno,
+        bloqueiaInvestida: Boolean(lento || imovel || semAcoes || ativasIds.includes('CAIDO'))
+    };
+}
+
+const MOD_TAMANHO_MANOBRA_CAP5_JS = {
+    'minúsculo': -5, 'minusculo': -5,
+    'pequeno': -2,
+    'médio': 0, 'medio': 0,
+    'grande': 2,
+    'enorme': 5,
+    'colossal': 10
+};
+
+function obterModificadorTamanhoManobraT20JS(tamanhoStr) {
+    const t = String(tamanhoStr || 'Médio').trim().toLowerCase();
+    for (const [k, v] of Object.entries(MOD_TAMANHO_MANOBRA_CAP5_JS)) {
+        if (t.includes(k)) return v;
+    }
+    return 0;
+}
+
+function calcularLimiarMorteT20JS(pvMax) {
+    return -Math.max(10, Math.floor(Number(pvMax || 1) / 2));
+}
+
+function calcularBonusManobraCombateT20JS(st, nomeManobra) {
+    const manLow = String(nomeManobra || 'Derrubar').trim().toLowerCase();
+    const ehFintar = manLow.includes('fintar');
+    const perChave = ehFintar ? 'Enganação' : 'Luta';
+    const baseBonus = Number((st && st.est && st.est.bonusPericias && st.est.bonusPericias[perChave]) || 0);
+    if (ehFintar) {
+        return { pericia: perChave, baseBonus, modTamanho: 0, bonusPoderes: 0, bonusArma: 0, total: baseBonus, detalhe: `Enganação ${baseBonus >= 0 ? '+' : ''}${baseBonus}` };
+    }
+    const tamStr = (st && st.raca && st.raca.tamanho) ? st.raca.tamanho : 'Médio';
+    const modTamanho = obterModificadorTamanhoManobraT20JS(tamStr);
+    const podsLow = [
+        ...((st && st.poderes) || []),
+        ...((st && st.est && st.est.infoOrigem && st.est.infoOrigem.poderesExtras) || []),
+        ...((st && st.est && st.est.infoDevocao && st.est.infoDevocao.poderes) || [])
+    ].map(p => String((p && p.nome) || '').toLowerCase());
+
+    let bonusPoderes = 0;
+    const radMan = manLow.split(' ')[0];
+    if (podsLow.some(n => n.includes(radMan + ' aprimorado'))) bonusPoderes += 2;
+    if (manLow.includes('agarrar') && podsLow.includes('chave')) bonusPoderes += 2;
+
+    let bonusArma = 0;
+    const propArma = String((st && st.arma && st.arma.efeito_propriedades) || '').toLowerCase();
+    if (propArma.includes('versátil') || propArma.includes('versatil')) {
+        if ((manLow.includes('derrubar') && propArma.includes('derrubar')) ||
+            (manLow.includes('desarmar') && propArma.includes('desarmar')) ||
+            (manLow.includes('quebrar') && propArma.includes('quebrar')) ||
+            (manLow.includes('empurrar') && propArma.includes('empurrar'))) {
+            bonusArma += 2;
+        }
+    }
+    const melhArma = (st && st.configArsenalT20 && Array.isArray(st.configArsenalT20.melhoriasArma)) ? st.configArsenalT20.melhoriasArma : [];
+    if (melhArma.includes('EQUILIBRADA')) bonusArma += 2;
+
+    const total = baseBonus + modTamanho + bonusPoderes + bonusArma;
+    const partes = [`Luta ${baseBonus >= 0 ? '+' : ''}${baseBonus}`];
+    if (modTamanho !== 0) partes.push(`Tamanho ${tamStr} ${modTamanho >= 0 ? '+' : ''}${modTamanho}`);
+    if (bonusPoderes !== 0) partes.push(`Poderes +${bonusPoderes}`);
+    if (bonusArma !== 0) partes.push(`Arma/Equilibrada +${bonusArma}`);
+    return { pericia: perChave, baseBonus, modTamanho, bonusPoderes, bonusArma, total, detalhe: partes.join(' | ') };
 }
 
 window.CATALOGO_REGIOES_ARTON_CAP9 = CATALOGO_REGIOES_ARTON_CAP9;
 window.gerarEncontroRegionalArtonCap9JS = gerarEncontroRegionalArtonCap9JS;
 window.APENDICE_CONDICOES_T20 = APENDICE_CONDICOES_T20;
 window.calcularModificadoresCondicoesT20JS = calcularModificadoresCondicoesT20JS;
+window.MOD_TAMANHO_MANOBRA_CAP5_JS = MOD_TAMANHO_MANOBRA_CAP5_JS;
+window.obterModificadorTamanhoManobraT20JS = obterModificadorTamanhoManobraT20JS;
+window.calcularLimiarMorteT20JS = calcularLimiarMorteT20JS;
+window.calcularBonusManobraCombateT20JS = calcularBonusManobraCombateT20JS;
 
 
 // =============================================================================
@@ -12781,46 +12932,59 @@ function exibirToastNotificacaoT20(msg, tipo) {
     setTimeout(() => { try { el.remove(); } catch (e) {} }, 4200);
 }
 
-function aplicarDescansoFichaV148JS(tipoDescanso) {
+function aplicarDescansoFichaV148JS(tipoDescanso, aoRelento) {
     const st = window.__ULTIMO_ESTADO_FICHA__;
     if (!st || !st.est) return { ok: false };
-    const nv = Math.max(1, Number(st.nivel || 1));
-    const t = String(tipoDescanso || 'NORMAL').toUpperCase();
-    const rec = t === 'RUIM' ? Math.max(1, Math.floor(nv / 2)) : (t === 'CONFORTAVEL' ? nv * 2 : (t === 'LUXUOSO' ? nv * 3 : nv));
-    const pvAntes = Number(st.pvAtualFicha || st.est.pvMax);
-    const pmAntes = Number(st.pmAtualFicha || st.est.pmMax);
-    st.pvAtualFicha = Math.min(st.est.pvMax, pvAntes + rec);
-    st.pmAtualFicha = Math.min(st.est.pmMax, pmAntes + rec);
+    const pvAntes = (st.pvAtualFicha !== undefined && st.pvAtualFicha !== null) ? Number(st.pvAtualFicha) : Number(st.est.pvMax);
+    const pmAntes = (st.pmAtualFicha !== undefined && st.pmAtualFicha !== null) ? Number(st.pmAtualFicha) : Number(st.est.pmMax);
+    st.pvAtual = pvAntes;
+    st.pmAtual = pmAntes;
+    const resD = (typeof aplicarDescansoT20JS === 'function')
+        ? aplicarDescansoT20JS(st, tipoDescanso || 'NORMAL', Boolean(aoRelento))
+        : {
+            condicaoEfetiva: String(tipoDescanso || 'NORMAL').toUpperCase(),
+            recuperouPV: Math.min(st.est.pvMax - pvAntes, Math.max(1, Number(st.nivel || 1))),
+            recuperouPM: Math.min(st.est.pmMax - pmAntes, Math.max(1, Number(st.nivel || 1))),
+            pvDepois: Math.min(st.est.pvMax, pvAntes + Math.max(1, Number(st.nivel || 1))),
+            pmDepois: Math.min(st.est.pmMax, pmAntes + Math.max(1, Number(st.nivel || 1))),
+            modificadores: []
+        };
+    st.pvAtualFicha = resD.pvDepois;
+    st.pmAtualFicha = resD.pmDepois;
 
-    // Descanso limpa Fadiga, Exaustão e Sangramento (Cap. 5, p. 106)
+    // Descanso limpa Fadiga, Exaustão, Sangramento e Inconsciência se PV > 0 (Cap. 5, p. 106/237)
     if (Array.isArray(window.__CONDICOES_ATIVAS_HEROI_V140__)) {
-        window.__CONDICOES_ATIVAS_HEROI_V140__ = window.__CONDICOES_ATIVAS_HEROI_V140__.filter(c => c !== 'FATIGADO' && c !== 'EXAUSTO' && c !== 'SANGRANDO');
+        window.__CONDICOES_ATIVAS_HEROI_V140__ = window.__CONDICOES_ATIVAS_HEROI_V140__.filter(c =>
+            c !== 'FATIGADO' && c !== 'EXAUSTO' && c !== 'SANGRANDO' && !(c === 'INCONSCIENTE' && st.pvAtualFicha > 0)
+        );
         st.condicoesAtivas = window.__CONDICOES_ATIVAS_HEROI_V140__.slice();
         try { if (typeof localStorage !== 'undefined') localStorage.setItem('t20_codice_condicoes_v140', JSON.stringify(window.__CONDICOES_ATIVAS_HEROI_V140__)); } catch (e) {}
     }
-    const msg = `Descanso ${t}: +${st.pvAtualFicha - pvAntes} PV (${st.pvAtualFicha}/${st.est.pvMax}) e +${st.pmAtualFicha - pmAntes} PM (${st.pmAtualFicha}/${st.est.pmMax}). Fadiga/Exaustão removidas.`;
+    const notasMod = (resD.modificadores && resD.modificadores.length) ? ` [${resD.modificadores.join(' · ')}]` : '';
+    const msg = `Descanso ${resD.condicaoEfetiva}: +${resD.recuperouPV} PV (${st.pvAtualFicha}/${st.est.pvMax}) e +${resD.recuperouPM} PM (${st.pmAtualFicha}/${st.est.pmMax})${notasMod}.`;
     renderizarFichaEArvoreClientSide(st, null, msg);
     exibirToastNotificacaoT20(msg, 'success');
-    if (typeof salvarEstadoAutomaticoT20JS === 'function') salvarEstadoAutomaticoT20JS('Descanso ' + t);
-    return { ok: true, pv: st.pvAtualFicha, pm: st.pmAtualFicha, recuperado: rec };
+    if (typeof salvarEstadoAutomaticoT20JS === 'function') salvarEstadoAutomaticoT20JS('Descanso ' + resD.condicaoEfetiva);
+    return { ok: true, pv: st.pvAtualFicha, pm: st.pmAtualFicha, recuperadoPV: resD.recuperouPV, recuperadoPM: resD.recuperouPM, condicaoEfetiva: resD.condicaoEfetiva, modificadores: resD.modificadores };
 }
 
 function rolarManobraCombateFichaV148JS(manobraNome) {
     const st = window.__ULTIMO_ESTADO_FICHA__;
     if (!st || !st.est) return { ok: false };
-    const ehFintar = String(manobraNome || '').toLowerCase().includes('fintar');
-    const perChave = ehFintar ? 'Enganação' : 'Luta';
-    const baseBonus = Number((st.est.bonusPericias && st.est.bonusPericias[perChave]) || 0);
+    const infoMan = (typeof calcularBonusManobraCombateT20JS === 'function')
+        ? calcularBonusManobraCombateT20JS(st, manobraNome)
+        : { pericia: String(manobraNome || '').toLowerCase().includes('fintar') ? 'Enganação' : 'Luta', total: Number((st.est.bonusPericias && st.est.bonusPericias['Luta']) || 0), detalhe: 'Luta' };
+    const ehFintar = infoMan.pericia === 'Enganação';
     const modCP = (typeof calcularModificadoresCondicoesEParceiroV140JS === 'function') ? calcularModificadoresCondicoesEParceiroV140JS(st) : { atqMod: 0, perMod: 0 };
-    const modTotal = baseBonus + (ehFintar ? modCP.perMod : modCP.atqMod);
+    const modTotal = infoMan.total + (ehFintar ? modCP.perMod : modCP.atqMod);
     const d20 = Math.floor(Math.random() * 20) + 1;
     const total = d20 + modTotal;
     const formula = `1d20${modTotal >= 0 ? '+' + modTotal : modTotal}`;
     if (typeof rolarDadosLivresMesa === 'function') {
-        rolarDadosLivresMesa(formula, `Manobra: ${manobraNome} (${perChave})`);
+        rolarDadosLivresMesa(formula, `Manobra: ${manobraNome} (${infoMan.detalhe})`);
     }
-    exibirToastNotificacaoT20(`Manobra ${manobraNome} (${perChave}): d20=${d20} ${modTotal >= 0 ? '+' : ''}${modTotal} = ${total}`, 'success');
-    return { ok: true, manobra: manobraNome, pericia: perChave, d20, modTotal, total };
+    exibirToastNotificacaoT20(`Manobra ${manobraNome} (${infoMan.detalhe}): d20=${d20} ${modTotal >= 0 ? '+' : ''}${modTotal} = ${total}`, 'success');
+    return { ok: true, manobra: manobraNome, pericia: infoMan.pericia, detalhe: infoMan.detalhe, d20, modTotal, total };
 }
 
 function calcularResumoTormentaFichaV148JS(st) {
@@ -18303,6 +18467,22 @@ const CATALOGO_CONDICOES_T20_V140 = [
     { id: 'SANGRANDO', nome: 'Sangrando', cor: '#DC2626', def: 0, atq: 0, per: 0, deslMult: 1, resumo: 'Perde 1d6 PV no início do turno (Con CD 15 estabiliza).' },
     { id: 'VULNERAVEL', nome: 'Vulnerável', cor: '#EF4444', def: -2, atq: 0, per: 0, deslMult: 1, resumo: '-2 na Defesa.' },
     { id: 'EM_CHAMAS', nome: 'Em Chamas', cor: '#F97316', def: 0, atq: 0, per: 0, deslMult: 1, resumo: 'Sofre 1d6 de dano de fogo no início do turno.' },
+    { id: 'AGARRADO', nome: 'Agarrado', cor: '#B45309', def: -5, atq: -2, per: 0, deslMult: 0, resumo: 'Desprevenido (-5 Def/Ref), imóvel e -2 ataque (só armas leves).' },
+    { id: 'ALQUEBRADO', nome: 'Alquebrado', cor: '#9333EA', def: 0, atq: 0, per: 0, deslMult: 1, resumo: '+1 PM no custo de habilidades e magias.' },
+    { id: 'ATORDOADO', nome: 'Atordoado', cor: '#FACC15', def: -5, atq: 0, per: 0, deslMult: 0, resumo: 'Desprevenido (-5 Def/Ref) e não pode fazer ações.' },
+    { id: 'DEBILITADO', nome: 'Debilitado', cor: '#BE123C', def: 0, atq: -5, per: -5, deslMult: 1, resumo: '-5 em testes de Força, Destreza e Constituição.' },
+    { id: 'ENJOADO', nome: 'Enjoado', cor: '#84CC16', def: 0, atq: 0, per: 0, deslMult: 1, resumo: 'Só pode realizar 1 ação padrão OU de movimento por turno.' },
+    { id: 'ESMORECIDO', nome: 'Esmorecido', cor: '#6366F1', def: 0, atq: 0, per: -5, deslMult: 1, resumo: '-5 em testes de Inteligência, Sabedoria e Carisma.' },
+    { id: 'FASCINADO', nome: 'Fascinado', cor: '#EC4899', def: 0, atq: 0, per: -5, deslMult: 0, resumo: '-5 em Percepção e não age além de observar a fonte.' },
+    { id: 'FRUSTRADO', nome: 'Frustrado', cor: '#818CF8', def: 0, atq: 0, per: -2, deslMult: 1, resumo: '-2 em testes de Inteligência, Sabedoria e Carisma.' },
+    { id: 'IMOVEL', nome: 'Imóvel', cor: '#64748B', def: 0, atq: 0, per: 0, deslMult: 0, resumo: 'Deslocamento reduzido a 0m.' },
+    { id: 'INCONSCIENTE', nome: 'Inconsciente', cor: '#334155', def: -10, atq: 0, per: 0, deslMult: 0, resumo: 'Indefeso (-10 Def, falha em Reflexos) e não faz ações/reações.' },
+    { id: 'INDEFESO', nome: 'Indefeso', cor: '#991B1B', def: -10, atq: 0, per: 0, deslMult: 1, resumo: '-10 na Defesa, falha em Reflexos; sujeito a golpe de misericórdia.' },
+    { id: 'PASMO', nome: 'Pasmo', cor: '#C084FC', def: 0, atq: 0, per: 0, deslMult: 0, resumo: 'Não pode fazer ações.' },
+    { id: 'PETRIFICADO', nome: 'Petrificado', cor: '#94A3B8', def: -10, atq: 0, per: 0, deslMult: 0, resumo: 'Inconsciente (Indefeso, -10 Def) e recebe RD 8.' },
+    { id: 'SOBRECARREGADO', nome: 'Sobrecarregado', cor: '#78716C', def: 0, atq: 0, per: -5, deslMult: 0.7, resumo: '-5 penalidade de armadura e -3m no deslocamento.' },
+    { id: 'SURDO', nome: 'Surdo', cor: '#9CA3AF', def: 0, atq: 0, per: -5, deslMult: 1, resumo: '-5 em Iniciativa e falha em Percepção para ouvir.' },
+    { id: 'SURPREENDIDO', nome: 'Surpreendido', cor: '#FB923C', def: -5, atq: 0, per: 0, deslMult: 0, resumo: 'Desprevenido (-5 Def/Ref) e sem ações na rodada de surpresa.' },
     { id: 'INVISIVEL', nome: 'Invisível', cor: '#C084FC', def: 5, atq: 2, per: 0, deslMult: 1, resumo: 'Camuflagem total; inimigos desprevenidos contra seus ataques.' }
 ];
 
@@ -18334,16 +18514,29 @@ window.__CONDICOES_ATIVAS_HEROI_V140__ = (function() {
 
 function calcularModificadoresCondicoesEParceiroV140JS(st) {
     const conds = Array.isArray(window.__CONDICOES_ATIVAS_HEROI_V140__) ? window.__CONDICOES_ATIVAS_HEROI_V140__ : [];
+    // Delega para o motor oficial de não-acúmulo + escalonamento (JdA v1.3, p. 394)
+    const modOficial = (typeof calcularModificadoresCondicoesT20JS === 'function')
+        ? calcularModificadoresCondicoesT20JS(conds)
+        : null;
     let defMod = 0, atqMod = 0, perMod = 0, deslMult = 1;
-    conds.forEach(cid => {
-        const c = CATALOGO_CONDICOES_T20_V140.find(x => x.id === cid);
-        if (c) {
-            defMod += c.def;
-            atqMod += c.atq;
-            perMod += c.per;
-            if (c.deslMult < deslMult) deslMult = c.deslMult;
-        }
-    });
+    if (modOficial) {
+        defMod = modOficial.modDefCaC || 0;
+        atqMod = Math.min(modOficial.modAtq || 0, modOficial.modFisico || 0, modOficial.modPericias || 0);
+        perMod = Math.min(modOficial.modPericias || 0, modOficial.modFisico || 0, modOficial.modMental || 0);
+        if (modOficial.imovel) deslMult = 0;
+        else if (modOficial.lento || (modOficial.idsNormalizados && modOficial.idsNormalizados.includes('CAIDO'))) deslMult = 0.5;
+        if (conds.includes('INVISIVEL')) { defMod += 5; atqMod += 2; }
+    } else {
+        conds.forEach(cid => {
+            const c = CATALOGO_CONDICOES_T20_V140.find(x => x.id === cid);
+            if (c) {
+                defMod = c.def < 0 ? Math.min(defMod, c.def) : (defMod + c.def);
+                atqMod = c.atq < 0 ? Math.min(atqMod, c.atq) : (atqMod + c.atq);
+                perMod = c.per < 0 ? Math.min(perMod, c.per) : (perMod + c.per);
+                if (c.deslMult < deslMult) deslMult = c.deslMult;
+            }
+        });
+    }
     const parcId = (window.__PARCEIRO_ATIVO_ARENA__ || (st && st.parceiro) || 'NENHUM').toUpperCase();
     const pat = (window.__PATAMAR_PARCEIRO_ARENA__ || (st && st.patamarParceiro) || 'INICIANTE').toUpperCase();
     const idxPat = pat === 'MESTRE' ? 2 : (pat === 'VETERANO' ? 1 : 0);
@@ -24294,12 +24487,25 @@ function executarAcaoCombateVisual(tipoAcao) {
         return;
     }
 
+    // Regra Oficial Cap. 5 (p. 232): você pode converter 1 Ação Padrão em 1 Ação de Movimento adicional no turno
+    const consumirMovimentoCap5 = () => {
+        if (a.acoesMovimentoRestantes > 0) {
+            a.acoesMovimentoRestantes -= 1;
+            return { ok: true, converteuPadrao: false };
+        }
+        if (a.acoesPadraoRestantes > 0) {
+            a.acoesPadraoRestantes -= 1;
+            return { ok: true, converteuPadrao: true };
+        }
+        return { ok: false, converteuPadrao: false };
+    };
+
     if (tipoAcao === 'MOVIMENTO_MIRAR') {
-        if (a.acoesMovimentoRestantes <= 0) {
-            exibirMensagemStatus('Você já gastou sua Ação de Movimento neste turno!');
+        const resMovM = consumirMovimentoCap5();
+        if (!resMovM.ok) {
+            exibirMensagemStatus('Você já gastou suas Ações de Movimento e Padrão neste turno!');
             return;
         }
-        a.acoesMovimentoRestantes -= 1;
         const chkMira = document.getElementById('chk-cap5-mira');
         if (chkMira) chkMira.checked = true;
         const temMiraApurada = nomesPodsLow.includes('mira apurada');
@@ -24314,11 +24520,11 @@ function executarAcaoCombateVisual(tipoAcao) {
     }
 
     if (tipoAcao === 'MOVIMENTO_POSICIONAR_FLANQUEAR') {
-        if (a.acoesMovimentoRestantes <= 0) {
-            exibirMensagemStatus('Você já gastou sua Ação de Movimento neste turno!');
+        const resMovF = consumirMovimentoCap5();
+        if (!resMovF.ok) {
+            exibirMensagemStatus('Você já gastou suas Ações de Movimento e Padrão neste turno!');
             return;
         }
-        a.acoesMovimentoRestantes -= 1;
         const subArmaM = st.arma ? ((st.arma.subcategoria || '') + ' ' + (st.arma.nome || '')).toLowerCase() : '';
         const ehDistM = /distância|distancia|fogo|arco|besta|mosquete|pistola|funda|azagaia/.test(subArmaM);
         const temParceiroAliado = document.getElementById('chk-cap5-aliado-oposto')?.checked || nomesPodsLow.some(n => n.includes('companheiro animal') || n.includes('parceiro'));
@@ -24347,11 +24553,11 @@ function executarAcaoCombateVisual(tipoAcao) {
             exibirMensagemStatus('Este personagem não possui Bálsamo Restaurador ou Essência de Mana no inventário da ficha.');
             return;
         }
-        if (a.acoesMovimentoRestantes <= 0) {
-            exibirMensagemStatus('Você já gastou sua Ação de Movimento neste turno!');
+        const resMovP = consumirMovimentoCap5();
+        if (!resMovP.ok) {
+            exibirMensagemStatus('Você já gastou suas Ações de Movimento e Padrão neste turno!');
             return;
         }
-        a.acoesMovimentoRestantes -= 1;
         const ehEssencia = /essência|essencia/i.test(itemCons.nome);
         const d1 = Math.floor(Math.random() * 4) + 1;
         const d2 = Math.floor(Math.random() * 4) + 1;
@@ -24384,6 +24590,16 @@ function executarAcaoCombateVisual(tipoAcao) {
     const nrAct = (st.raca && st.raca.nome) ? st.raca.nome.toLowerCase() : '';
     const racialComoMovimento = (tipoAcao === 'HABILIDADE_RACIAL_ATIVA' && (nrAct === 'medusa' || nrAct === 'dahllan'));
 
+    if (tipoAcao === 'INVESTIDA_COMPLETA') {
+        const cH = a.condicoesHeroi || {};
+        const listaCondH = Array.isArray(window.__CONDICOES_ATIVAS_HEROI_V140__) ? window.__CONDICOES_ATIVAS_HEROI_V140__ : [];
+        const modCondH = (typeof calcularModificadoresCondicoesT20JS === 'function') ? calcularModificadoresCondicoesT20JS(listaCondH) : { bloqueiaInvestida: false };
+        if (cH.lento || cH.caido || cH.atordoado || cH.imovel || modCondH.bloqueiaInvestida) {
+            exibirMensagemStatus('Regra Oficial (Cap. 5, p. 234): não é possível realizar Investida enquanto estiver Lento, Caído, Imóvel ou Agarrado!');
+            return;
+        }
+    }
+
     if (exigeAcaoCompleta) {
         if (a.acoesPadraoRestantes <= 0 || a.acoesMovimentoRestantes <= 0) {
             exibirMensagemStatus('Esta ação exige uma AÇÃO COMPLETA (1 Ação Padrão + 1 Ação de Movimento disponíveis — Livro p. 235)!');
@@ -24392,11 +24608,11 @@ function executarAcaoCombateVisual(tipoAcao) {
         a.acoesPadraoRestantes -= 1;
         a.acoesMovimentoRestantes -= 1;
     } else if (fintaComoMovimento || racialComoMovimento) {
-        if (a.acoesMovimentoRestantes <= 0) {
-            exibirMensagemStatus('Você já usou sua Ação de Movimento neste turno!');
+        const resMovFR = consumirMovimentoCap5();
+        if (!resMovFR.ok) {
+            exibirMensagemStatus('Você já usou suas Ações de Movimento e Padrão neste turno!');
             return;
         }
-        a.acoesMovimentoRestantes -= 1;
     } else {
         if (a.acoesPadraoRestantes <= 0) {
             exibirMensagemStatus('Você já gastou sua Ação Padrão neste turno! Use uma Ação de Movimento/Livre da ficha ou clique em "⏭Encerrar Meu Turno".');
@@ -24441,24 +24657,34 @@ function executarAcaoCombateVisual(tipoAcao) {
         const nomeManobra = selMan ? selMan.value : 'Derrubar';
         const d20ManH = Math.floor(Math.random() * 20) + 1;
         const d20ManC = Math.floor(Math.random() * 20) + 1;
-        const totManH = d20ManH + bonusAtqBase + (nomesPodsLow.some(n => n.includes('derrubar') || n.includes(' Lutador')) ? 2 : 0);
-        const totManC = d20ManC + priv.ataque;
+        const infoManH = (typeof calcularBonusManobraCombateT20JS === 'function')
+            ? calcularBonusManobraCombateT20JS(st, nomeManobra)
+            : { total: bonusAtqBase, modTamanho: 0, bonusPoderes: 0, bonusArma: 0, detalhe: `Luta +${bonusAtqBase}` };
+        const modTamC = (typeof obterModificadorTamanhoManobraT20JS === 'function')
+            ? obterModificadorTamanhoManobraT20JS(priv.tamanhoCat || priv.tipoTamanho || 'Médio')
+            : 0;
+        const totManH = d20ManH + Math.max(bonusAtqBase + infoManH.modTamanho + infoManH.bonusPoderes + infoManH.bonusArma, infoManH.total);
+        const totManC = d20ManC + priv.ataque + modTamC;
         const venceuMan = totManH >= totManC;
-        dadosVisuais.push({ faces: 20, valor: d20ManH, critico: venceuMan, cor: '#1E3A8A', label: `Herói Luta (${totManH})` });
+        dadosVisuais.push({ faces: 20, valor: d20ManH, critico: venceuMan, cor: '#1E3A8A', label: `Herói Manobra (${totManH})` });
         dadosVisuais.push({ faces: 20, valor: d20ManC, falhaCritica: !venceuMan, cor: '#7F1D1D', label: `Criatura Oposto (${totManC})` });
+        const alvoFocoMan = (Array.isArray(a.listaCriaturas) && a.listaCriaturas[a.alvoFocoIdx || 0]) ? a.listaCriaturas[a.alvoFocoIdx || 0] : null;
         if (venceuMan) {
             let descEfeitoManobra = '';
             if (nomeManobra === 'Derrubar') {
                 a.criaturaCaida = true;
+                if (alvoFocoMan && alvoFocoMan.condicoes) alvoFocoMan.condicoes.caido = true;
                 danoCausadoHeroi = nomesPodsLow.includes('derrubar aprimorado') ? +((resDano.danoMedioArma || 14) * 0.6).toFixed(1) : 0;
                 descEfeitoManobra = 'Criatura ficou CAÍDA (Livro p. 234 e p. 394: sofre -5 nos ataques corpo a corpo, -5 na Defesa contra ataques corpo a corpo e recebe +5 na Defesa contra ataques à distância)!';
             } else if (nomeManobra === 'Agarrar') {
                 a.criaturaAgarrada = true;
                 a.criaturaDesprevenida = true;
+                if (alvoFocoMan && alvoFocoMan.condicoes) { alvoFocoMan.condicoes.agarrado = true; alvoFocoMan.condicoes.desprevenido = true; }
                 danoCausadoHeroi = 0;
                 descEfeitoManobra = 'Criatura ficou AGARRADA (Livro p. 234 e p. 394: fica Desprevenida [-5 na Defesa e Reflexos], Imóvel e sofre -2 nos testes de ataque)!';
             } else if (nomeManobra === 'Desarmar') {
                 a.criaturaDesarmada = true;
+                if (alvoFocoMan && alvoFocoMan.condicoes) alvoFocoMan.condicoes.desarmado = true;
                 danoCausadoHeroi = 0;
                 descEfeitoManobra = 'Criatura foi DESARMADA (Livro p. 234: arma jogada no chão; sofre -5 nos testes de ataque e rolagens de dano até gastar movimento para recuperá-la)!';
             } else if (nomeManobra === 'Empurrar') {
@@ -24469,23 +24695,25 @@ function executarAcaoCombateVisual(tipoAcao) {
                 if (!a.escudoCriaturaQuebrado) {
                     a.escudoCriaturaQuebrado = true;
                     priv.defesa = Math.max(10, priv.defesa - 2);
+                    if (alvoFocoMan) alvoFocoMan.defesa = Math.max(10, (alvoFocoMan.defesa || priv.defesa) - 2);
                 }
                 danoCausadoHeroi = +((resDano.danoMedioArma || 10) * 0.5).toFixed(1);
                 descEfeitoManobra = 'Item/Couraça da criatura sofreu QUEBRAR (Livro p. 234: Defesa da criatura reduzida permanentemente em -2)!';
             }
-            formulaMesa = `<strong>Manobra de Combate: ${nomeManobra} [Ação Padrão, Livro p. 234]</strong>: Teste Oposto de Luta <strong>${totManH}</strong> vs. <strong>${totManC}</strong> <span style="color:#4ADE80;">VENCEU!</span> <strong>${descEfeitoManobra}</strong>`;
+            formulaMesa = `<strong>Manobra de Combate: ${nomeManobra} [Ação Padrão, Livro p. 234]</strong>: Teste Oposto [${infoManH.detalhe}] <strong>${totManH}</strong> vs. <strong>${totManC}</strong> (Tam. criatura ${modTamC >= 0 ? '+' : ''}${modTamC}) <span style="color:#4ADE80;">VENCEU!</span> <strong>${descEfeitoManobra}</strong>`;
             resumoAcaoHeroi = `Executou <strong>Manobra ${nomeManobra}</strong> (${totManH} vs ${totManC}): <strong>SUCESSO!</strong> ${descEfeitoManobra}`;
         } else {
             danoCausadoHeroi = 0;
-            formulaMesa = `<strong>Manobra de Combate: ${nomeManobra} [Ação Padrão, Livro p. 234]</strong>: Herói <strong>${totManH}</strong> vs. Criatura <strong>${totManC}</strong> <span style="color:#F87171;">Criatura venceu o teste oposto!</span>`;
+            formulaMesa = `<strong>Manobra de Combate: ${nomeManobra} [Ação Padrão, Livro p. 234]</strong>: Herói [${infoManH.detalhe}] <strong>${totManH}</strong> vs. Criatura <strong>${totManC}</strong> <span style="color:#F87171;">Criatura venceu o teste oposto!</span>`;
             resumoAcaoHeroi = `Tentou <strong>Manobra ${nomeManobra}</strong> (${totManH} vs ${totManC}): a criatura venceu o teste oposto.`;
         }
     } else if (tipoAcao === 'FINTAR_DESPREVENIDO') {
         const bonusEng = st.est.bonusPericias['Enganação'] || (Math.floor(st.nivel / 2) + st.est.finais.CAR);
         const d20FinH = Math.floor(Math.random() * 20) + 1;
         const d20FinC = Math.floor(Math.random() * 20) + 1;
+        const refCriatura = (priv.reflexos !== undefined && priv.reflexos !== null) ? Number(priv.reflexos) : Number(priv.resMedia || 0);
         const totFinH = d20FinH + bonusEng;
-        const totFinC = d20FinC + priv.resMedia;
+        const totFinC = d20FinC + refCriatura;
         const venceuFin = totFinH >= totFinC;
         dadosVisuais.push({ faces: 20, valor: d20FinH, critico: venceuFin, cor: '#701A75', label: `Enganação (${totFinH})` });
         dadosVisuais.push({ faces: 20, valor: d20FinC, cor: '#475569', label: `Reflexos Inimigo (${totFinC})` });
@@ -24511,7 +24739,9 @@ function executarAcaoCombateVisual(tipoAcao) {
             dadosVisuais.push({ faces: 20, valor: d20FortC, critico: !passouMC, falhaCritica: passouMC, cor: '#059669', label: `Fort Inimigo (${totFortC}) vs CD ${cdMC}` });
             dadosVisuais.push({ faces: 6, valor: rodEnjoado, critico: rodEnjoado === 6, cor: '#047857', label: `${rodEnjoado} rod. Enjoado` });
             if (!passouMC) {
-                a.criaturaDesprevenida = true;
+                a.criaturaEnjoadaRodadas = rodEnjoado;
+                const alvoFocoTrog = (Array.isArray(a.listaCriaturas) && a.listaCriaturas[a.alvoFocoIdx || 0]) ? a.listaCriaturas[a.alvoFocoIdx || 0] : null;
+                if (alvoFocoTrog && alvoFocoTrog.condicoes) alvoFocoTrog.condicoes.enjoado = true;
                 danoCausadoHeroi = 0;
                 formulaMesa = `<strong>Mau Cheiro (Trog, Ação Padrão, -2 PM, Livro p. 31)</strong>: Criatura rolou Fortitude <strong>d20(${d20FortC})+${priv.fortitude}=${totFortC}</strong> vs CD ${cdMC} <span style="color:#4ADE80;">FALHOU!</span> Criatura fica <strong>ENJOADA por ${rodEnjoado} rodadas</strong> (só pode realizar Padrão OU Movimento por turno)!`;
                 resumoAcaoHeroi = `Expeliu <strong>Mau Cheiro (Trog, -2 PM)</strong>: Criatura falhou em Fortitude (${totFortC} vs CD ${cdMC}) e ficou <strong>Enjoada por ${rodEnjoado} rodadas</strong>!`;
@@ -25195,7 +25425,41 @@ function executarTurnoDaCriaturaArenaJS(indiceAcaoForcada) {
             anuncioHTML
         };
     } else {
-        const penAtqCriatura = a.criaturaCaida ? 5 : 0;
+        const focoC = (Array.isArray(a.listaCriaturas) && a.listaCriaturas[a.alvoFocoIdx || 0]) ? a.listaCriaturas[a.alvoFocoIdx || 0] : null;
+        const cndF = (focoC && focoC.condicoes) ? focoC.condicoes : {};
+        const idsCondC = [];
+        if (a.criaturaCaida || cndF.caido) idsCondC.push('CAIDO');
+        if (a.criaturaAgarrada || cndF.agarrado) idsCondC.push('AGARRADO');
+        if (cndF.atordoado) idsCondC.push('ATORDOADO');
+        if (cndF.paralisado) idsCondC.push('PARALISADO');
+        if (cndF.enredado) idsCondC.push('ENREDADO');
+        if (cndF.ofuscado) idsCondC.push('OFUSCADO');
+        if (cndF.abalado) idsCondC.push('ABALADO');
+        if (cndF.apavorado) idsCondC.push('APAVORADO');
+        if (cndF.fraco) idsCondC.push('FRACO');
+        if (cndF.debilitado) idsCondC.push('DEBILITADO');
+        const modCondC = (typeof calcularModificadoresCondicoesT20JS === 'function')
+            ? calcularModificadoresCondicoesT20JS(idsCondC)
+            : { modAtq: a.criaturaCaida ? -5 : 0, modFisico: 0, modPericias: 0, semAcoes: Boolean(cndF.atordoado) };
+
+        if (modCondC.semAcoes) {
+            if (cndF.atordoado) cndF.atordoado = false;
+            registrarLinhaLogArena(`<strong>[Turno de ${priv.nomeCriatura}]</strong> Incapacitada por condição (<strong>${modCondC.ativas.join(', ')}</strong> — p. 394): <strong>não pode realizar ações neste turno!</strong>`);
+            a.turno += 1;
+            a.faseTurno = 'TURNO_JOGADOR';
+            a.acoesPadraoMax = 1 + (a.velocidadeAtiva ? 1 : 0);
+            a.acoesPadraoRestantes = a.acoesPadraoMax;
+            a.acoesMovimentoMax = 1;
+            a.acoesMovimentoRestantes = 1;
+            a.reacaoDisponivel = true;
+            a.bonusDefTemp = 0;
+            atualizarPlacarVisualArena();
+            return;
+        }
+
+        const penCondAtqC = Math.abs(Math.min(modCondC.modAtq || 0, modCondC.modFisico || 0, modCondC.modPericias || 0));
+        const penDesarmC = (a.criaturaDesarmada || cndF.desarmado) ? 5 : 0;
+        const penAtqCriatura = Math.max(penCondAtqC, penDesarmC);
         const bAtqEfetivo = acaoEscolhida.bonusAtaque - penAtqCriatura;
         const d20Ini = Math.floor(Math.random() * 20) + 1;
         const totAtq = d20Ini + bAtqEfetivo;
@@ -25217,7 +25481,8 @@ function executarTurnoDaCriaturaArenaJS(indiceAcaoForcada) {
             dadosCriatura.push({ faces: 8, valor: vM, cor: '#991B1B', label: `Dano Criatura #${k+1}` });
         }
 
-        const danoBruto = acertouOriginal ? Math.max(4, Math.round(acaoEscolhida.danoBase * (0.86 + (somaDanoM / 16) * 0.28) * (d20Ini === 20 ? 1.5 : 1.0))) : 0;
+        const danoBaseComDesarm = Math.max(2, acaoEscolhida.danoBase - penDesarmC);
+        const danoBruto = acertouOriginal ? Math.max(2, Math.round(danoBaseComDesarm * (0.86 + (somaDanoM / 16) * 0.28) * (d20Ini === 20 ? 1.5 : 1.0))) : 0;
         const danoPrevisto = acertouOriginal ? Math.max(1, danoBruto - a.rdTemp) : 0;
 
         const anuncioHTML = `
@@ -25491,7 +25756,10 @@ function resolverReacaoJogadorArenaJS(idReacaoEscolhida) {
             a.pvTempHeroi -= absTemp;
             restDano -= absTemp;
         }
-        a.pvHeroi = Math.max(0, a.pvHeroi - restDano);
+        const limiarMorteHeroi = (typeof calcularLimiarMorteT20JS === 'function')
+            ? calcularLimiarMorteT20JS(a.pvHeroiMax)
+            : -Math.max(10, Math.floor((a.pvHeroiMax || 20) / 2));
+        a.pvHeroi = Math.max(limiarMorteHeroi, a.pvHeroi - restDano);
         dispararAnimacaoCardArena('arena-card-heroi', 'hit-shake');
         tocarSomJRPG(somInimigo);
         dispararPopupDanoJRPG(`-${danoFinalSofrido} PV!`, '#EF4444', 'HEROI', fxInimigo, `${priv.nomeCriatura} executou ${pend.acao.nome} (-${danoFinalSofrido} PV)!`);
@@ -25500,9 +25768,17 @@ function resolverReacaoJogadorArenaJS(idReacaoEscolhida) {
         dispararPopupDanoJRPG(`EVITOU (0 DANO)!`, '#38BDF8', 'HEROI', 'ANIM_BUFF_CURA_REACAO', `${st.nome} bloqueou/evitou ${pend.acao.nome} de ${priv.nomeCriatura}!`);
     }
 
-    if (a.pvHeroi <= 0) {
+    const limiarMorteCheck = (typeof calcularLimiarMorteT20JS === 'function')
+        ? calcularLimiarMorteT20JS(a.pvHeroiMax)
+        : -Math.max(10, Math.floor((a.pvHeroiMax || 20) / 2));
+    if (a.pvHeroi <= limiarMorteCheck) {
         a.encerrado = true;
-        resumoFinalCriatura += ` <strong>O Herói tombou em combate!</strong>`;
+        if (a.condicoesHeroi) { a.condicoesHeroi.inconsciente = true; a.condicoesHeroi.sangrando = true; a.condicoesHeroi.morto = true; }
+        resumoFinalCriatura += ` <strong>MORTE EM COMBATE (${a.pvHeroi} PV ≤ limiar ${limiarMorteCheck} PV — JdA p. 236)!</strong>`;
+    } else if (a.pvHeroi <= 0) {
+        a.encerrado = true;
+        if (a.condicoesHeroi) { a.condicoesHeroi.inconsciente = true; a.condicoesHeroi.sangrando = true; }
+        resumoFinalCriatura += ` <strong>O Herói caiu Inconsciente e Sangrando (${a.pvHeroi} PV; teste CON CD 15/turno; morte em ${limiarMorteCheck} PV — JdA p. 236)!</strong>`;
     }
 
     a.ataqueInimigoPendente = null;
@@ -35096,7 +35372,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
             <ellipse cx="32" cy="32" rx="2.2" ry="4.2" fill="#E3BE6D"/>
         </svg>
         <div>
-            <h1>Códice de Arton <button type="button" id="btn-sobre-build-v150" onclick="if(typeof abrirModalSobreBuildV150JS==='function')abrirModalSobreBuildV150JS()" title="Clique para ver detalhes, data de compilação e contagem das 9 abas desta Build" style="cursor:pointer;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(201,155,66,0.55);background:rgba(15,23,42,0.82);color:#FDE68A;vertical-align:middle;-webkit-text-fill-color:#FDE68A;">v152 ⓘ</button></h1>
+            <h1>Códice de Arton <button type="button" id="btn-sobre-build-v150" onclick="if(typeof abrirModalSobreBuildV150JS==='function')abrirModalSobreBuildV150JS()" title="Clique para ver detalhes, data de compilação e contagem das 9 abas desta Build" style="cursor:pointer;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(201,155,66,0.55);background:rgba(15,23,42,0.82);color:#FDE68A;vertical-align:middle;-webkit-text-fill-color:#FDE68A;">v153 ⓘ</button></h1>
             <div class="subtitle">Valkir de Tapista · Minotauro Guerreiro Nv. 6 · Tormenta20 Jogo do Ano · Catálogo #39291da5</div>
         </div>
     </div>
@@ -35109,7 +35385,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
         <span class="topbar-pill stat-pv"><span class="stat-label">PV</span><span class="stat-val">63</span></span>
         <span class="topbar-pill stat-pm"><span class="stat-label">PM</span><span class="stat-val">18</span></span>
         <span class="topbar-pill stat-def"><span class="stat-label">DEF</span><span class="stat-val">19</span></span>
-        <span class="topbar-pill stat-score"><span class="stat-label">Score</span><span class="stat-val">751</span></span>
+        <span class="topbar-pill stat-score"><span class="stat-label">Score</span><span class="stat-val">744</span></span>
         <form method="POST" action="/salvar" onsubmit="submeterFormularioHibrido(event, '/salvar')" style="margin:0;">
             <button type="submit" class="t20-btn-primary">Salvar</button>
         </form>
@@ -35182,7 +35458,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                     </div>
                 </div>
                 <div>
-                    <span class="tag" style="font-size:13px;padding:5px 10px;">Score MCTS: 751.0</span>
+                    <span class="tag" style="font-size:13px;padding:5px 10px;">Score MCTS: 743.7</span>
                 </div>
             </div>
 
@@ -35240,8 +35516,8 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                 <table class="skills-table">
                     <thead><tr><th>Fator Avaliado pelo Algoritmo</th><th>Memória de Cálculo (Valor × Peso)</th><th style="text-align:right;">Pontos no Score</th></tr></thead>
                     <tbody>
-                        <tr><td><strong>Dano Médio por Rodada (DPR Arma)</strong></td><td>25.0 dano/rod × peso 4.2</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+105.0 pts</td></tr><tr><td><strong>Precisão de Ataque (Luta/Pontaria)</strong></td><td>Bônus +12 × peso 8.0</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+96.0 pts</td></tr><tr><td><strong>Vigor &amp; Fôlego de Combate (PV + PM)</strong></td><td>63 PV (×1.5) + 18 PM (×1.5)</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+121.5 pts</td></tr><tr><td><strong>Estabilidade Defensiva (Defesa)</strong></td><td>(19 - 10) Def × peso 6.0</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+54.0 pts</td></tr><tr><td><strong>🐂 Ataque Extra: Chifres (Livro p. 25 / PDF p. 31)</strong></td><td>1 PM ao Agredir ➔ +1 atq (1d6+11 = +14.7 méd. × 4.2)</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+61.7 pts</td></tr><tr><td><strong>☄️ Poder de Guerreiro: Golpe Pessoal Otimizado (p. 66–67)</strong></td><td>Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+38.0 pts</td></tr><tr><td><strong>Sinergia Marcial dos Poderes (Classe, Origem &amp; Devoção)</strong></td><td>Estilo de Duas Mãos (+28), Sangue de Ferro (+28), Valentão (+28), Aumento de Atributo (+28), Especialização em Arma (+28), Golpe Pessoal (+38), Foco em Arma (+28)</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+206.0 pts</td></tr><tr><td><strong>Consistência de Regras CSP</strong></td><td>0 violações (Pré-requisitos &amp; Proficiências 100% OK)</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+0.0 pts</td></tr>
-                        <tr class="trained"><td colspan="2"><strong>SCORE TOTAL FINAL (RECOMPENSA MCTS Q + BÔNUS SIMULADOR)</strong></td><td style="text-align:right;font-size:14px;color:#FDE047;"><strong>751.0 pts</strong></td></tr>
+                        <tr><td><strong>Dano Médio por Rodada (DPR Arma)</strong></td><td>25.0 dano/rod × peso 4.2</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+105.0 pts</td></tr><tr><td><strong>Precisão de Ataque (Luta/Pontaria)</strong></td><td>Bônus +12 × peso 8.0</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+96.0 pts</td></tr><tr><td><strong>Vigor &amp; Fôlego de Combate (PV + PM)</strong></td><td>63 PV (×1.5) + 18 PM (×1.5)</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+121.5 pts</td></tr><tr><td><strong>Estabilidade Defensiva (Defesa)</strong></td><td>(19 - 10) Def × peso 6.0</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+54.0 pts</td></tr><tr><td><strong>🐂 Ataque Extra: Chifres (Livro p. 25 / PDF p. 31)</strong></td><td>1 PM ao Agredir ➔ +1 atq (1d6+11 = +14.7 méd. × 4.2)</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+61.7 pts</td></tr><tr><td><strong>☄️ Poder de Guerreiro: Golpe Pessoal Otimizado (p. 66–67)</strong></td><td>Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+38.0 pts</td></tr><tr><td><strong>Sinergia Marcial dos Poderes (Classe, Origem &amp; Devoção)</strong></td><td>Estilo de Duas Mãos (+28), Sangue de Ferro (+28), Valentão (+28), Aumento de Atributo (+28), Golpe Pessoal (+38), Especialização em Arma (+28), Foco em Arma (+28)</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+206.0 pts</td></tr><tr><td><strong>Consistência de Regras CSP</strong></td><td>0 violações (Pré-requisitos &amp; Proficiências 100% OK)</td><td style='text-align:right;font-weight:700;color:#FDE047;'>+0.0 pts</td></tr>
+                        <tr class="trained"><td colspan="2"><strong>SCORE TOTAL FINAL (RECOMPENSA MCTS Q + BÔNUS SIMULADOR)</strong></td><td style="text-align:right;font-size:14px;color:#FDE047;"><strong>743.7 pts</strong></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -35250,7 +35526,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                 <div class="item-row"><strong>Enquadramento Estrito (Roteiro IA I 2026, p. 1 & 4):</strong> Rede Neural exclusiva para <strong>Aprendizado por Reforço (Deep RL)</strong> acoplada às 4 etapas do MCTS (<em>Seleção UCB1/PUCT → Expansão Mascarada CSP → Simulação Monte Carlo → Retropropagação</em>).</div>
                 <div class="item-row"><strong>A Tríade MDP (Estado, Ação, Recompensa):</strong> <strong>Estado S:</strong> Tensor <code>x(s) ∈ ℝ<sup>20</sup></code> | <strong>Ação A:</strong> Escolha em <code>A_legal(s)</code> filtrada por AC-3 | <strong>Recompensa R:</strong> <code>+Score Sinergia + 35×WinRate - 200×ViolaçõesCSP</code>.</div>
                 <div class="item-row"><strong>Arquitetura Deep RL & Hiperparâmetros:</strong> Entrada(20) -&gt; Dense(64, ReLU) -&gt; Dense(32, ReLU) -&gt; Cabeças Valor V_θ(s) &amp; Política π_θ(a|s) | <strong>Otimizador:</strong> SGD com Momentum (β=0.9) + L2 Regularization (λ=0.001) | <strong>Taxa Aprendizado (α):</strong> 0.045 | <strong>Exploração:</strong> C_PUCT = 1.414 | C_UCB1 = 1.414 | ε-greedy = 0.15</div>
-                <div class="item-row"><strong>Treinamento Online (Self-Play — 35 épocas):</strong> RMSE Loss Inicial: <strong>271.83</strong> → Loss Final: <strong>33.12</strong> | Valor Estimado V<sub>θ</sub>(s): <strong>622.6 pts</strong></div>
+                <div class="item-row"><strong>Treinamento Online (Self-Play — 35 épocas):</strong> RMSE Loss Inicial: <strong>268.82</strong> → Loss Final: <strong>32.89</strong> | Valor Estimado V<sub>θ</sub>(s): <strong>619.4 pts</strong></div>
                 <div class="item-row"><strong>Top Priors da Política π<sub>θ</sub>(a|s) (com Action Masking CSP):</strong> Valentão: 13.4%, Foco em Arma: 7.3%, Aumento de Atributo: 8.1%, Especialização em Arma: 13.4%, Ataque Poderoso: 7.3%, Destruidor: 13.4%</div>
             </div>
             <div class="section-box" style="background:rgba(45,10,18,0.65);border:2px solid #F59E0B;margin-bottom:14px;">
@@ -35258,12 +35534,12 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                 <div class="item-row" style="background:rgba(30,58,138,0.42);border-left:4px solid #38BDF8;color:#E0F2FE;padding:8px 10px;margin-bottom:8px;font-size:12px;">
                     <strong>⚡ Regras de Combate do Capítulo 5 (Livro p. 230–239 / PDF p. 236–245 — Iniciativa, Desprevenido, Manobras & Ferimentos):</strong><br>
                     • <strong>Iniciativa & Surpresa (p. 230):</strong> Herói Iniciativa +7 vs. Ameaça Iniciativa +6 (Chance do Herói agir primeiro: 57.0%). Regra Cap. 5 (p. 230): Quem age antes na 1ª rodada encontra o oponente DESPREVENIDO (-5 na Defesa e em Reflexos até o 1º turno dele)!<br>
-                    • <strong>Ferimentos, Sangramento & Morte (p. 235–236):</strong> Com 0 PV ou menos: fica Inconsciente e Sangrando (teste de CON CD 15 por turno; falha perde 1d6 PV). Morte Instantânea se atingir -31 PV (metade dos PV máximos negativos — Livro p. 235-236).<br>
+                    • <strong>Ferimentos, Sangramento & Morte (p. 235–236):</strong> Com 0 PV ou menos: fica Inconsciente e Sangrando (teste de CON CD 15 no início do turno; falha perde 1d6 PV). Morte ao atingir -31 PV (-max(10, PV máx / 2) — Livro JdA v1.3, p. 236).<br>
                     • <strong>Modificadores de Situação (Tabela 5-1, p. 231):</strong> Flanquear (+2 Atq corpo a corpo), Posição Elevada (+2 Atq), Alvo Desprevenido (-5 Def), Alvo Caído (-5 Def corpo a corpo / +5 Def à distância), Cobertura Leve (+5 Def), Camuflagem Leve/Total (20%/50% chance de falha), Investida (+2 Atq / -2 Def).
                 </div>
                 <div class="item-row" style="background:rgba(120,53,15,0.38);border-left:4px solid #FACC15;color:#FEF08A;padding:8px 10px;margin-bottom:8px;font-size:12.5px;">
-                    <strong>🎯 Cálculo Claro da Porcentagem de Vitória (25/25 vitórias = 100.0%):</strong><br>
-                    Em 25 combates Monte Carlo contra a Ameaça Solo ND 6 (Def 27, Res. Média +12, Cota 1v1 84 PV), o herói venceu 25/25 episódios (100.0%). Razão Matemática: Com a decisão ótima, o herói causa 27.0 de dano efetivo/turno (derrubando os 84 PV da ameaça em TTK = 3.1 turnos), enquanto sofre em média 8.3 de dano/turno (suportando até TTK_inimigo = 7.6 turnos com seus 63 PV).
+                    <strong>🎯 Cálculo Claro da Porcentagem de Vitória (23/25 vitórias = 92.0%):</strong><br>
+                    Em 25 combates Monte Carlo contra a Ameaça Solo ND 6 (Def 27, Res. Média +12, Cota 1v1 84 PV), o herói venceu 23/25 episódios (92.0%). Razão Matemática: Com a decisão ótima, o herói causa 26.4 de dano efetivo/turno (derrubando os 84 PV da ameaça em TTK = 3.2 turnos), enquanto sofre em média 9.8 de dano/turno (suportando até TTK_inimigo = 6.4 turnos com seus 63 PV).
                 </div>
 
                 <div style="font-weight:700;color:#FDE047;font-size:13px;margin:8px 0 4px 0;">
@@ -35283,7 +35559,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>🐉 Solo (Chefe Combatente)</strong></td><td style='text-align:center;font-weight:700;'>+20</td><td style='text-align:center;'>56/rod</td><td style='text-align:center;font-weight:700;'>27</td><td style='text-align:center;'>+18 / +12 / +6</td><td style='text-align:center;'>240 PV <small>(1v1: 84 PV)</small></td><td style='text-align:center;'>22</td><td style='text-align:right;font-weight:700;color:#34D399;'>3.1 rod (100.0%)</td></tr><tr><td><strong>⚔️ Lacaio (Grupo / Capanga)</strong></td><td style='text-align:center;font-weight:700;'>+24</td><td style='text-align:center;'>62/rod</td><td style='text-align:center;font-weight:700;'>26</td><td style='text-align:center;'>+17 / +12 / +7</td><td style='text-align:center;'>48 PV <small>(1v1: 17 PV)</small></td><td style='text-align:center;'>22</td><td style='text-align:right;font-weight:700;color:#34D399;'>0.6 rod (100.0%)</td></tr><tr><td><strong>🔮 Especial (Conjurador / Líder)</strong></td><td style='text-align:center;font-weight:700;'>+18</td><td style='text-align:center;'>56/rod</td><td style='text-align:center;font-weight:700;'>25</td><td style='text-align:center;'>+18 / +12 / +6</td><td style='text-align:center;'>168 PV <small>(1v1: 59 PV)</small></td><td style='text-align:center;'>24</td><td style='text-align:right;font-weight:700;color:#34D399;'>2.2 rod (100.0%)</td></tr>
+                        <tr><td><strong>🐉 Solo (Chefe Combatente)</strong></td><td style='text-align:center;font-weight:700;'>+20</td><td style='text-align:center;'>56/rod</td><td style='text-align:center;font-weight:700;'>27</td><td style='text-align:center;'>+18 / +12 / +6</td><td style='text-align:center;'>240 PV <small>(1v1: 84 PV)</small></td><td style='text-align:center;'>22</td><td style='text-align:right;font-weight:700;color:#34D399;'>3.2 rod (92.0%)</td></tr><tr><td><strong>⚔️ Lacaio (Grupo / Capanga)</strong></td><td style='text-align:center;font-weight:700;'>+24</td><td style='text-align:center;'>62/rod</td><td style='text-align:center;font-weight:700;'>26</td><td style='text-align:center;'>+17 / +12 / +7</td><td style='text-align:center;'>48 PV <small>(1v1: 17 PV)</small></td><td style='text-align:center;'>22</td><td style='text-align:right;font-weight:700;color:#34D399;'>0.6 rod (100.0%)</td></tr><tr><td><strong>🔮 Especial (Conjurador / Líder)</strong></td><td style='text-align:center;font-weight:700;'>+18</td><td style='text-align:center;'>56/rod</td><td style='text-align:center;font-weight:700;'>25</td><td style='text-align:center;'>+18 / +12 / +6</td><td style='text-align:center;'>168 PV <small>(1v1: 59 PV)</small></td><td style='text-align:center;'>24</td><td style='text-align:right;font-weight:700;color:#34D399;'>2.2 rod (100.0%)</td></tr>
                     </tbody>
                 </table>
 
@@ -35305,7 +35581,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>1. Ação Livre / Movimento (Setup)</strong></td><td>Ataque Especial (2 PM: +8 no Ataque OU +8 no Dano OU +4 Atq/+4 Dano, p. 65) + Golpe Pessoal (Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)) + Ataque Extra Chifres (1 PM: 1d6+FOR)</td><td style='text-align:center;'>3 PM</td><td style='text-align:center;'>100%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>4.0</td><td><strong>⚡ BUFF / SETUP ÓTIMO</strong> — No Ataque Especial (p. 65), o Guerreiro escolhe aplicar +8 no Ataque, +8 no Dano ou dividir +4/+4 naquele ataque.</td></tr><tr><td><strong>2. Ação Padrão / Completa (Ataque c/ Arma)</strong></td><td>Atacar com Montante [DUAS_MAOS]</td><td style='text-align:center;'>3 PM</td><td style='text-align:center;'>90%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>24.3</td><td><strong>★ MELHOR DECISÃO PRINCIPAL (MAIOR EV)</strong> — Ataque +16 vs Defesa 27 (90% chance de acerto × 25.0 DPR bruto) -&gt; EV = 24.3 dano/turno.</td></tr><tr><td><strong>2A. Ataque Extra Natural — 🐂 Chifres (Livro p. 25 / PDF p. 31)</strong></td><td>🐂 Ataque Extra c/ Chifres ao Agredir (Ataque +14 | Dano 1d6+11 perfuração, crít. 20/x2)</td><td style='text-align:center;'>1 PM</td><td style='text-align:center;'>65%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>9.6</td><td><strong>★ ATAQUE EXTRA NATURAL (1x/RODADA AO AGREDIR)</strong> — Livro p. 25 / PDF p. 31: 1x/rodada ao usar a ação Agredir com outra arma, gasta 1 PM para fazer +1 ataque corpo a corpo extra com chifres (1d6+11 = 14.7 méd., EV=+9.6).</td></tr><tr><td><strong>2A-II. Poder de Guerreiro — ☄️ Golpe Pessoal (p. 66–67)</strong></td><td>☄️ Golpe Pessoal c/ Montante: Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)</td><td style='text-align:center;'>4 PM</td><td style='text-align:center;'>99%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>27.5</td><td><strong>★ EXPLOSÃO DE DANO MARCIAL (BURST C/ 2d20)</strong> — Combina Brutal (+1 PM: +1 dado da arma), Elemental (+2 PM: +2d6 fogo) e Preciso (+1 PM: rola 2d20 no ataque, elevando o acerto de 90% para 99% -&gt; EV=27.5).</td></tr><tr><td><strong>2B. Ação Completa — Investida (Cap. 5, p. 234)</strong></td><td>Investida c/ Montante (Desloca até 12m + Ataque c/ +2 Atq e -2 Def)</td><td style='text-align:center;'>0 PM</td><td style='text-align:center;'>95%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>25.7</td><td><strong>🐎 ABERTURA / ENGAJAMENTO (TURNO 1)</strong> — Avança o dobro do deslocamento (12m) e ganha +2 no teste de ataque (95% acerto -&gt; EV=25.7), sofrendo -2 na Defesa até o próximo turno.</td></tr><tr><td><strong>2C. Manobra de Combate — Derrubar / Quebrar (p. 234)</strong></td><td>Manobra Derrubar (Alvo Caído: -5 Def corpo a corpo e -5 Atq) ou Quebrar Escudo/Arma</td><td style='text-align:center;'>0 PM</td><td style='text-align:center;'>30%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>5.2</td><td><strong>🤸 CONTROLE FÍSICO (TESTE OPOSTO DE LUTA)</strong> — Teste oposto Luta (+16) vs. Luta da Ameaça (+20): se vencer (30%), deixa o inimigo Caído (-5 na Defesa p/ todos os aliados corpo a corpo!).</td></tr><tr><td><strong>3. Reação Defensiva (Turno da Criatura)</strong></td><td>Habilidade de Classe: &#x27;Durão&#x27; (Reação, 3 PM: reduz o dano sofrido à metade, p. 65)</td><td style='text-align:center;'>3 PM</td><td style='text-align:center;'>100%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>16.0</td><td><strong>🛡️ REAÇÃO DEFENSIVA ÓTIMA</strong> — Mitiga em ~16 pts o dano médio da ameaça (Ataque +20 vs Defesa 19).</td></tr>
+                        <tr><td><strong>1. Ação Livre / Movimento (Setup)</strong></td><td>Ataque Especial (2 PM: +8 no Ataque OU +8 no Dano OU +4 Atq/+4 Dano, p. 65) + Golpe Pessoal (Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)) + Ataque Extra Chifres (1 PM: 1d6+FOR)</td><td style='text-align:center;'>3 PM</td><td style='text-align:center;'>100%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>4.0</td><td><strong>⚡ BUFF / SETUP ÓTIMO</strong> — No Ataque Especial (p. 65), o Guerreiro escolhe aplicar +8 no Ataque, +8 no Dano ou dividir +4/+4 naquele ataque.</td></tr><tr><td><strong>2. Ação Padrão / Completa (Ataque c/ Arma)</strong></td><td>Atacar com Montante [DUAS_MAOS]</td><td style='text-align:center;'>3 PM</td><td style='text-align:center;'>90%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>24.3</td><td><strong>★ MELHOR DECISÃO PRINCIPAL (MAIOR EV)</strong> — Ataque +16 vs Defesa 27 (90% chance de acerto × 25.0 DPR bruto) -&gt; EV = 24.3 dano/turno.</td></tr><tr><td><strong>2A. Ataque Extra Natural — 🐂 Chifres (Livro p. 25 / PDF p. 31)</strong></td><td>🐂 Ataque Extra c/ Chifres ao Agredir (Ataque +14 | Dano 1d6+11 perfuração, crít. 20/x2)</td><td style='text-align:center;'>1 PM</td><td style='text-align:center;'>65%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>9.6</td><td><strong>★ ATAQUE EXTRA NATURAL (1x/RODADA AO AGREDIR)</strong> — Livro p. 25 / PDF p. 31: 1x/rodada ao usar a ação Agredir com outra arma, gasta 1 PM para fazer +1 ataque corpo a corpo extra com chifres (1d6+11 = 14.7 méd., EV=+9.6).</td></tr><tr><td><strong>2A-II. Poder de Guerreiro — ☄️ Golpe Pessoal (p. 66–67)</strong></td><td>☄️ Golpe Pessoal c/ Montante: Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)</td><td style='text-align:center;'>4 PM</td><td style='text-align:center;'>99%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>27.5</td><td><strong>★ EXPLOSÃO DE DANO MARCIAL (BURST C/ 2d20)</strong> — Combina Brutal (+1 PM: +1 dado da arma), Elemental (+2 PM: +2d6 fogo) e Preciso (+1 PM: rola 2d20 no ataque, elevando o acerto de 90% para 99% -&gt; EV=27.5).</td></tr><tr><td><strong>2B. Ação Completa — Investida (Cap. 5, p. 234)</strong></td><td>Investida c/ Montante (Desloca até 12m + Ataque c/ +2 Atq e -2 Def)</td><td style='text-align:center;'>0 PM</td><td style='text-align:center;'>95%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>25.7</td><td><strong>🐎 ABERTURA / ENGAJAMENTO (TURNO 1)</strong> — Avança o dobro do deslocamento (12m) e ganha +2 no teste de ataque (95% acerto -&gt; EV=25.7), sofrendo -2 na Defesa até o próximo turno.</td></tr><tr><td><strong>2C. Manobra de Combate — Derrubar / Quebrar (p. 234)</strong></td><td>Manobra Derrubar (Alvo Caído: -5 Def corpo a corpo e -5 Atq) ou Quebrar Escudo/Arma</td><td style='text-align:center;'>0 PM</td><td style='text-align:center;'>30%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>5.2</td><td><strong>🤸 CONTROLE FÍSICO (TESTE OPOSTO DE LUTA + TAMANHO)</strong> — Teste oposto Manobra (+16, incl. Tamanho +0) vs. Luta da Ameaça (+20): se vencer (30%), deixa o inimigo Caído (-5 Def CaC, +5 Def distância, p. 234/394).</td></tr><tr><td><strong>3. Reação Defensiva (Turno da Criatura)</strong></td><td>Habilidade de Classe: &#x27;Durão&#x27; (Reação, 3 PM: reduz o dano sofrido à metade, p. 65)</td><td style='text-align:center;'>3 PM</td><td style='text-align:center;'>100%</td><td style='text-align:right;font-weight:700;color:#FDE047;'>16.0</td><td><strong>🛡️ REAÇÃO DEFENSIVA ÓTIMA</strong> — Mitiga em ~16 pts o dano médio da ameaça (Ataque +20 vs Defesa 19).</td></tr>
                     </tbody>
                 </table>
 
@@ -35324,7 +35600,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td style='text-align:center;font-weight:700;'>#1</td><td>Ataque Especial (2 PM: +8 no Ataque OU +8 no Dano OU +4 Atq/+4 Dano, p. 65) + Golpe Pessoal (Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)) + Ataque Extra Chifres (1 PM: 1d6+FOR)</td><td><strong>Agredir c/ Montante [DUAS_MAOS] (Ataque Especial -2 PM: +8 Atq / +0 Dano | Golpe Pessoal -3 PM: Brutal+Elemental+Preciso) + 🐂 Ataque Extra Chifres (-1 PM)</strong><br><small style='color:#444;'>2d20(17,2➔17 Preciso)+24=41 vs Def 22 [Alvo Desprevenido -5 Def (Venceu Iniciativa!)] (ACERTOU!: 28.4 dano) | 🐂 Chifres: d20(7)+14=21 (ERROU)</small></td><td style='text-align:center;font-weight:700;color:#8B1E24;'>28.4 dano<br><small style='color:#333;'>(84 ➔ 56/84 PV)</small></td><td><small>Ataque d20(14)+20=34 vs Def 19 (Acertou: 29 bruto - 16 mitigação [Habilidade de Classe: &#x27;Durão&#x27;] = 13 dano)</small></td><td style='text-align:right;font-weight:700;'>PV: 50/63 | PM: 12/18</td></tr><tr><td style='text-align:center;font-weight:700;'>#2</td><td>Ataque Especial (2 PM: +8 no Ataque OU +8 no Dano OU +4 Atq/+4 Dano, p. 65) + Golpe Pessoal (Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)) + Ataque Extra Chifres (1 PM: 1d6+FOR)</td><td><strong>Agredir c/ Montante [DUAS_MAOS] (Ataque Especial -2 PM: +8 Atq / +0 Dano) + 🐂 Ataque Extra Chifres (-1 PM)</strong><br><small style='color:#444;'>d20(6)+24=30 vs Def 27 (ACERTOU!: 18.3 dano) | 🐂 Chifres: d20(2)+14=16 (ERROU)</small></td><td style='text-align:center;font-weight:700;color:#8B1E24;'>18.3 dano<br><small style='color:#333;'>(56 ➔ 37/84 PV)</small></td><td><small>Ataque d20(6)+20=26 vs Def 19 (Acertou: 31 bruto - 16 mitigação [Habilidade de Classe: &#x27;Durão&#x27;] = 15 dano)</small></td><td style='text-align:right;font-weight:700;'>PV: 34/63 | PM: 9/18</td></tr><tr><td style='text-align:center;font-weight:700;'>#3</td><td>Ataque Especial (2 PM: +8 no Ataque OU +8 no Dano OU +4 Atq/+4 Dano, p. 65) + Golpe Pessoal (Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)) + Ataque Extra Chifres (1 PM: 1d6+FOR)</td><td><strong>Agredir c/ Montante [DUAS_MAOS] (Ataque Especial -2 PM: +8 Atq / +0 Dano) + 🐂 Ataque Extra Chifres (-1 PM)</strong><br><small style='color:#444;'>d20(20)+24=44 vs Def 27 (CRÍTICO!: 24.7 dano) | 🐂 Chifres: d20(7)+14=21 (ERROU)</small></td><td style='text-align:center;font-weight:700;color:#8B1E24;'>24.7 dano<br><small style='color:#333;'>(37 ➔ 13/84 PV)</small></td><td><small>Ataque d20(20)+20=40 vs Def 19 (Acertou: 30 bruto - 16 mitigação [Habilidade de Classe: &#x27;Durão&#x27;] = 14 dano)</small></td><td style='text-align:right;font-weight:700;'>PV: 21/63 | PM: 6/18</td></tr><tr><td style='text-align:center;font-weight:700;'>#4</td><td>Ataque Especial (2 PM: +8 no Ataque OU +8 no Dano OU +4 Atq/+4 Dano, p. 65) + Golpe Pessoal (Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)) + Ataque Extra Chifres (1 PM: 1d6+FOR)</td><td><strong>Agredir c/ Montante [DUAS_MAOS] (Ataque Especial -2 PM: +8 Atq / +0 Dano) + 🐂 Ataque Extra Chifres (-1 PM)</strong><br><small style='color:#444;'>d20(20)+24=44 vs Def 27 (CRÍTICO!: 25.7 dano) | 🐂 Chifres: d20(16)+14=30 (ACERTOU: 1d6[6]+11 = +17 perfuração)</small></td><td style='text-align:center;font-weight:700;color:#8B1E24;'>42.7 dano<br><small style='color:#333;'>(13 ➔ 0/84 PV)</small></td><td><small>Criatura derrotada (0 PV) — não age!</small></td><td style='text-align:right;font-weight:700;'>PV: 21/63 | PM: 3/18</td></tr>
+                        <tr><td style='text-align:center;font-weight:700;'>#1</td><td>Ataque Especial (2 PM: +8 no Ataque OU +8 no Dano OU +4 Atq/+4 Dano, p. 65) + Golpe Pessoal (Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)) + Ataque Extra Chifres (1 PM: 1d6+FOR)</td><td><strong>Agredir c/ Montante [DUAS_MAOS] (Ataque Especial -2 PM: +8 Atq / +0 Dano | Golpe Pessoal -3 PM: Brutal+Elemental+Preciso) + 🐂 Ataque Extra Chifres (-1 PM)</strong><br><small style='color:#444;'>2d20(17,2➔17 Preciso)+24=41 vs Def 22 [Alvo Desprevenido -5 Def (Venceu Iniciativa!)] (ACERTOU!: 28.4 dano) | 🐂 Chifres: d20(7)+14=21 (ERROU)</small></td><td style='text-align:center;font-weight:700;color:#8B1E24;'>28.4 dano<br><small style='color:#333;'>(84 ➔ 56/84 PV)</small></td><td><small>Ataque d20(14)+20=34 vs Def 19 (Acertou: 29 bruto - 16 mitigação [Habilidade de Classe: &#x27;Durão&#x27;] = 13 dano)</small></td><td style='text-align:right;font-weight:700;'>PV: 50/63 | PM: 12/18</td></tr><tr><td style='text-align:center;font-weight:700;'>#2</td><td>Ataque Especial (2 PM: +8 no Ataque OU +8 no Dano OU +4 Atq/+4 Dano, p. 65) + Golpe Pessoal (Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)) + Ataque Extra Chifres (1 PM: 1d6+FOR)</td><td><strong>Agredir c/ Montante [DUAS_MAOS] (Ataque Especial -2 PM: +8 Atq / +0 Dano) + 🐂 Ataque Extra Chifres (-1 PM)</strong><br><small style='color:#444;'>d20(6)+24=30 vs Def 27 (ACERTOU!: 18.3 dano) | 🐂 Chifres: d20(2)+14=16 (ERROU)</small></td><td style='text-align:center;font-weight:700;color:#8B1E24;'>18.3 dano<br><small style='color:#333;'>(56 ➔ 37/84 PV)</small></td><td><small>Ataque d20(6)+20=26 vs Def 19 (Acertou: 31 bruto - 16 mitigação [Habilidade de Classe: &#x27;Durão&#x27;] = 15 dano)</small></td><td style='text-align:right;font-weight:700;'>PV: 34/63 | PM: 9/18</td></tr><tr><td style='text-align:center;font-weight:700;'>#3</td><td>Ataque Especial (2 PM: +8 no Ataque OU +8 no Dano OU +4 Atq/+4 Dano, p. 65) + Golpe Pessoal (Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)) + Ataque Extra Chifres (1 PM: 1d6+FOR)</td><td><strong>Agredir c/ Montante [DUAS_MAOS] (Ataque Especial -2 PM: +8 Atq / +0 Dano) + 🐂 Ataque Extra Chifres (-1 PM)</strong><br><small style='color:#444;'>d20(20)+24=44 vs Def 27 (CRÍTICO!: 23.7 dano) | 🐂 Chifres: d20(7)+14=21 (ERROU)</small></td><td style='text-align:center;font-weight:700;color:#8B1E24;'>23.7 dano<br><small style='color:#333;'>(37 ➔ 14/84 PV)</small></td><td><small>Ataque d20(20)+20=40 vs Def 19 (Acertou: 30 bruto - 16 mitigação [Habilidade de Classe: &#x27;Durão&#x27;] = 14 dano)</small></td><td style='text-align:right;font-weight:700;'>PV: 21/63 | PM: 6/18</td></tr><tr><td style='text-align:center;font-weight:700;'>#4</td><td>Ataque Especial (2 PM: +8 no Ataque OU +8 no Dano OU +4 Atq/+4 Dano, p. 65) + Golpe Pessoal (Brutal (+1d) + Elemental (+2d6 Fogo) + Letal (+2 Margem) + Destruidor (+1x Crít) + Preciso (2d20 — escolhe o melhor) + Lento (-2 PM)) + Ataque Extra Chifres (1 PM: 1d6+FOR)</td><td><strong>Agredir c/ Montante [DUAS_MAOS] (Ataque Especial -2 PM: +8 Atq / +0 Dano) + 🐂 Ataque Extra Chifres (-1 PM)</strong><br><small style='color:#444;'>d20(20)+24=44 vs Def 27 (CRÍTICO!: 24.6 dano) | 🐂 Chifres: d20(16)+14=30 (ACERTOU: 1d6[6]+11 = +17 perfuração)</small></td><td style='text-align:center;font-weight:700;color:#8B1E24;'>41.6 dano<br><small style='color:#333;'>(14 ➔ 0/84 PV)</small></td><td><small>Criatura derrotada (0 PV) — não age!</small></td><td style='text-align:right;font-weight:700;'>PV: 21/63 | PM: 3/18</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -35343,7 +35619,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>1. Agente Aleatório (Random Rollout Baseline)</strong></td><td>Sem busca / Escolha uniforme</td><td style='text-align:right;font-weight:700;'>356.4</td><td style='text-align:right;'>13.0</td><td style='text-align:right;color:#34D399;font-weight:700;'>42.0%</td><td style='text-align:right;color:#2B5B84;font-weight:700;'>50.0%</td><td style='text-align:right;'>1 nós (1.2 ms)</td></tr><tr><td><strong>2. Agente Guloso Heurístico (Greedy s/ Árvore)</strong></td><td>Profundidade d=1 (Míope)</td><td style='text-align:right;font-weight:700;'>640.3</td><td style='text-align:right;'>19.8</td><td style='text-align:right;color:#34D399;font-weight:700;'>76.0%</td><td style='text-align:right;color:#2B5B84;font-weight:700;'>84.0%</td><td style='text-align:right;'>5 nós (4.5 ms)</td></tr><tr><td><strong>3. MCTS Clássico (UCB1 — Browne et al., 2012)</strong></td><td>N=90, C_UCB1=1.414 (Rollout Uniforme)</td><td style='text-align:right;font-weight:700;'>698.4</td><td style='text-align:right;'>23.0</td><td style='text-align:right;color:#34D399;font-weight:700;'>90.0%</td><td style='text-align:right;color:#2B5B84;font-weight:700;'>94.5%</td><td style='text-align:right;'>25 nós (21.6 ms)</td></tr><tr><td><strong>4. MCTS Recente + Deep RL (PUCT + DQN — Exploração Baixa)</strong></td><td>N=50, C_PUCT=0.70, lr=0.045, ε=0.10</td><td style='text-align:right;font-weight:700;'>721.0</td><td style='text-align:right;'>24.0</td><td style='text-align:right;color:#34D399;font-weight:700;'>95.0%</td><td style='text-align:right;color:#2B5B84;font-weight:700;'>96.8%</td><td style='text-align:right;'>13 nós (14.0 ms)</td></tr><tr><td><strong>5. MCTS Recente + Deep RL (PUCT + DQN — Config. Ótima)</strong></td><td>N=90, C_PUCT=1.414, lr=0.045, Épocas=35</td><td style='text-align:right;font-weight:700;'>751.0</td><td style='text-align:right;'>25.0</td><td style='text-align:right;color:#34D399;font-weight:700;'>100.0%</td><td style='text-align:right;color:#2B5B84;font-weight:700;'>99.2%</td><td style='text-align:right;'>30 nós (26.1 ms)</td></tr>
+                        <tr><td><strong>1. Agente Aleatório (Random Rollout Baseline)</strong></td><td>Sem busca / Escolha uniforme</td><td style='text-align:right;font-weight:700;'>356.4</td><td style='text-align:right;'>13.0</td><td style='text-align:right;color:#34D399;font-weight:700;'>38.6%</td><td style='text-align:right;color:#2B5B84;font-weight:700;'>50.0%</td><td style='text-align:right;'>1 nós (1.2 ms)</td></tr><tr><td><strong>2. Agente Guloso Heurístico (Greedy s/ Árvore)</strong></td><td>Profundidade d=1 (Míope)</td><td style='text-align:right;font-weight:700;'>635.3</td><td style='text-align:right;'>19.8</td><td style='text-align:right;color:#34D399;font-weight:700;'>69.9%</td><td style='text-align:right;color:#2B5B84;font-weight:700;'>84.0%</td><td style='text-align:right;'>5 nós (4.5 ms)</td></tr><tr><td><strong>3. MCTS Clássico (UCB1 — Browne et al., 2012)</strong></td><td>N=90, C_UCB1=1.414 (Rollout Uniforme)</td><td style='text-align:right;font-weight:700;'>691.6</td><td style='text-align:right;'>23.0</td><td style='text-align:right;color:#34D399;font-weight:700;'>82.8%</td><td style='text-align:right;color:#2B5B84;font-weight:700;'>94.5%</td><td style='text-align:right;'>34 nós (21.6 ms)</td></tr><tr><td><strong>4. MCTS Recente + Deep RL (PUCT + DQN — Exploração Baixa)</strong></td><td>N=50, C_PUCT=0.70, lr=0.045, ε=0.10</td><td style='text-align:right;font-weight:700;'>714.0</td><td style='text-align:right;'>24.0</td><td style='text-align:right;color:#34D399;font-weight:700;'>87.4%</td><td style='text-align:right;color:#2B5B84;font-weight:700;'>96.8%</td><td style='text-align:right;'>18 nós (14.0 ms)</td></tr><tr><td><strong>5. MCTS Recente + Deep RL (PUCT + DQN — Config. Ótima)</strong></td><td>N=90, C_PUCT=1.414, lr=0.045, Épocas=35</td><td style='text-align:right;font-weight:700;'>743.7</td><td style='text-align:right;'>25.0</td><td style='text-align:right;color:#34D399;font-weight:700;'>92.0%</td><td style='text-align:right;color:#2B5B84;font-weight:700;'>99.2%</td><td style='text-align:right;'>40 nós (26.1 ms)</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -35373,7 +35649,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                     </div>
                     <div class="section-box">
                         <h3>Poderes de Progressão de Nível (5/5 — Nv. 2 ao 6) & Extras de 1º Nv</h3>
-                        <div class="item-row"><span class="tag" style="background:var(--t20-ruby-dark);">Nv. 2</span><span class="tag">Classe:Guerreiro</span><strong>Valentão</strong> <small>(Passiva)</small>: +2 ataque e dano contra alvos caídos, desprevenidos, flanqueados ou indefesos</div><div class="item-row"><span class="tag" style="background:var(--t20-ruby-dark);">Nv. 3</span><span class="tag">Classe:Todas</span><strong>Aumento de Atributo</strong> <small>(Passiva)</small>: +1 em um atributo à escolha</div><div class="item-row"><span class="tag" style="background:var(--t20-ruby-dark);">Nv. 4</span><span class="tag">Classe:Guerreiro</span><strong>Especialização em Arma</strong> <small>(Passiva)</small>: +2 no dano com a arma escolhida</div><div class="item-row"><span class="tag" style="background:var(--t20-ruby-dark);">Nv. 5</span><span class="tag">Classe:Guerreiro</span><strong>Golpe Pessoal</strong> <small>(Livre · Varia)</small>: Cria golpe customizado com efeitos escolhidos para uma arma específica</div><div class="item-row"><span class="tag" style="background:var(--t20-ruby-dark);">Nv. 6</span><span class="tag">Geral:Combate</span><strong>Foco em Arma</strong> <small>(Passivo)</small>: Escolha uma arma; recebe +2 em testes de ataque com essa arma (pode ser escolhido várias vezes para armas diferentes).</div><div class="item-row" style="background:rgba(120,53,15,0.32);"><span class="tag" style="background:#B45309;">1º Nv · Origem</span><strong>Estilo de Duas Mãos</strong> <small>(Passivo)</small>: Se estiver usando uma arma corpo a corpo com as duas mãos, recebe +5 nas rolagens de dano (não pode ser usado com armas leves).</div><div class="item-row" style="background:rgba(88,28,135,0.32);"><span class="tag" style="background:#6D28D9;">1º Nv · Concedido</span><strong>Sangue de Ferro</strong> <small>(Movimento)</small>: Recebe +2 nas rolagens de dano e redução de dano 5 até o fim da cena.</div>
+                        <div class="item-row"><span class="tag" style="background:var(--t20-ruby-dark);">Nv. 2</span><span class="tag">Classe:Guerreiro</span><strong>Valentão</strong> <small>(Passiva)</small>: +2 ataque e dano contra alvos caídos, desprevenidos, flanqueados ou indefesos</div><div class="item-row"><span class="tag" style="background:var(--t20-ruby-dark);">Nv. 3</span><span class="tag">Classe:Todas</span><strong>Aumento de Atributo</strong> <small>(Passiva)</small>: +1 em um atributo à escolha</div><div class="item-row"><span class="tag" style="background:var(--t20-ruby-dark);">Nv. 4</span><span class="tag">Classe:Guerreiro</span><strong>Golpe Pessoal</strong> <small>(Livre · Varia)</small>: Cria golpe customizado com efeitos escolhidos para uma arma específica</div><div class="item-row"><span class="tag" style="background:var(--t20-ruby-dark);">Nv. 5</span><span class="tag">Classe:Guerreiro</span><strong>Especialização em Arma</strong> <small>(Passiva)</small>: +2 no dano com a arma escolhida</div><div class="item-row"><span class="tag" style="background:var(--t20-ruby-dark);">Nv. 6</span><span class="tag">Geral:Combate</span><strong>Foco em Arma</strong> <small>(Passivo)</small>: Escolha uma arma; recebe +2 em testes de ataque com essa arma (pode ser escolhido várias vezes para armas diferentes).</div><div class="item-row" style="background:rgba(120,53,15,0.32);"><span class="tag" style="background:#B45309;">1º Nv · Origem</span><strong>Estilo de Duas Mãos</strong> <small>(Passivo)</small>: Se estiver usando uma arma corpo a corpo com as duas mãos, recebe +5 nas rolagens de dano (não pode ser usado com armas leves).</div><div class="item-row" style="background:rgba(88,28,135,0.32);"><span class="tag" style="background:#6D28D9;">1º Nv · Concedido</span><strong>Sangue de Ferro</strong> <small>(Movimento)</small>: Recebe +2 nas rolagens de dano e redução de dano 5 até o fim da cena.</div>
                     </div>
                     <div class="section-box">
                         <h3>Grimório de Magias (0)</h3>
@@ -35400,12 +35676,12 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                     <h2 class="sheet-title">🌳 Árvore de Escolhas do Algoritmo (CSP + MCTS)</h2>
                     <div style="font-size:13px;color:var(--t20-muted);">
                         Personagem: <strong>Valkir de Tapista</strong> | Arquétipo: <strong>Marcial: Duas Mãos Pesado</strong> |
-                        Iterações MCTS: <strong>90</strong> | Nós Expandidos: <strong>30</strong> |
-                        Podas CSP (AC-3): <strong>3725</strong>
+                        Iterações MCTS: <strong>90</strong> | Nós Expandidos: <strong>40</strong> |
+                        Podas CSP (AC-3): <strong>4991</strong>
                     </div>
                 </div>
                 <div>
-                    <span class="tag" style="font-size:13px;padding:6px 10px;">Score: 405.0 → 751.0</span>
+                    <span class="tag" style="font-size:13px;padding:6px 10px;">Score: 405.0 → 743.7</span>
                 </div>
             </div>
 
@@ -35423,7 +35699,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                 <stop offset="100%" style="stop-color:#5A1014;stop-opacity:1" />
             </linearGradient>
         </defs>
-        <line x1="200" y1="95" x2="265" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 85 129 C 85 215, 35 215, 40 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="37" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="115" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=0: Arcanista</text><text x="115" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Atrib: INT ou CAR | PV 8+2…</text><path d="M 85 129 C 85 297, 35 297, 40 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="37" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="115" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=0: Bárbaro</text><text x="115" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Atrib: FOR | PV 24+6/nv (S…</text><rect x="30" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="115" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 1. Seleção de Classe</text><text x="115" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Guerreiro</text><text x="115" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">CSP (Domínio Inicial)</text><line x1="435" y1="95" x2="500" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 320 129 C 320 215, 270 215, 275 215" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="272" y="191" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="350" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Hynne</text><text x="350" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Penaliza atributo-chave FO…</text><path d="M 320 129 C 320 297, 270 297, 275 297" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="272" y="273" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="350" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Kliren</text><text x="350" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Penaliza atributo-chave FO…</text><rect x="265" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="350" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 2. Raça &amp; Atributos</text><text x="350" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Minotauro (Base 10 p…</text><text x="350" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">CSP (Consistência AC-3)</text><line x1="670" y1="95" x2="735" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 555 129 C 555 215, 505 215, 510 215" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="507" y="191" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="585" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Allihanna</text><text x="585" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Podado AC-3: exige devoto …</text><path d="M 555 129 C 555 297, 505 297, 510 297" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="507" y="273" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="585" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Hyninn</text><text x="585" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Podado AC-3: exige devoto …</text><rect x="500" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="585" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 3. Origem / Memória Pó</text><text x="585" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Guarda + Devoto de A…</text><text x="585" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">CSP (Consistência de Arco AC-3)</text><line x1="905" y1="95" x2="970" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 790 129 C 790 215, 740 215, 745 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="742" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="820" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=2: Foco em Arma</text><text x="820" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.0 vs…</text><path d="M 790 129 C 790 297, 740 297, 745 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="742" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="820" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=3: Ataque Poderoso</text><text x="820" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (618.8 vs…</text><rect x="735" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="820" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 4. Poder do 2º Nível (</text><text x="820" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Valentão</text><text x="820" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=83 | Score=629</text><line x1="1140" y1="95" x2="1205" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 1025 129 C 1025 215, 975 215, 980 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="977" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1055" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Foco em Arma</text><text x="1055" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><path d="M 1025 129 C 1025 297, 975 297, 980 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="977" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1055" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=2: Ataque Poderoso</text><text x="1055" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (619.8 vs…</text><rect x="970" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1055" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 5. Poder do 3º Nível (</text><text x="1055" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Aumento de Atributo</text><text x="1055" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=78 | Score=629</text><line x1="1375" y1="95" x2="1440" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 1260 129 C 1260 215, 1210 215, 1215 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1212" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1290" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=2: Ataque Poderoso</text><text x="1290" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><path d="M 1260 129 C 1260 297, 1210 297, 1215 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1212" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1290" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Especialização em Arm…</text><text x="1290" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><rect x="1205" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1290" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 6. Poder do 4º Nível (</text><text x="1290" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Foco em Arma</text><text x="1290" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=73 | Score=630</text><line x1="1610" y1="95" x2="1675" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 1495 129 C 1495 215, 1445 215, 1450 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1447" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1525" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=4: Ataque Poderoso</text><text x="1525" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (624.5 vs…</text><path d="M 1495 129 C 1495 297, 1445 297, 1450 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1447" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1525" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Golpe Pessoal</text><text x="1525" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (621.5 vs…</text><rect x="1440" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1525" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 7. Poder do 5º Nível (</text><text x="1525" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Especialização em Ar…</text><text x="1525" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=66 | Score=630</text><path d="M 1730 129 C 1730 215, 1680 215, 1685 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1682" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1760" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Ataque Poderoso</text><text x="1760" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (627.0 vs…</text><path d="M 1730 129 C 1730 297, 1680 297, 1685 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1682" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1760" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Destruidor</text><text x="1760" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><rect x="1675" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1760" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 8. Poder do 6º Nível (</text><text x="1760" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Golpe Pessoal</text><text x="1760" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=62 | Score=630</text></svg></div>
+        <line x1="200" y1="95" x2="265" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 85 129 C 85 215, 35 215, 40 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="37" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="115" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=0: Arcanista</text><text x="115" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Atrib: INT ou CAR | PV 8+2…</text><path d="M 85 129 C 85 297, 35 297, 40 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="37" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="115" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=0: Bárbaro</text><text x="115" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Atrib: FOR | PV 24+6/nv (S…</text><rect x="30" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="115" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 1. Seleção de Classe</text><text x="115" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Guerreiro</text><text x="115" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">CSP (Domínio Inicial)</text><line x1="435" y1="95" x2="500" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 320 129 C 320 215, 270 215, 275 215" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="272" y="191" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="350" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Hynne</text><text x="350" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Penaliza atributo-chave FO…</text><path d="M 320 129 C 320 297, 270 297, 275 297" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="272" y="273" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="350" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Kliren</text><text x="350" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Penaliza atributo-chave FO…</text><rect x="265" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="350" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 2. Raça &amp; Atributos</text><text x="350" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Minotauro (Base 10 p…</text><text x="350" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">CSP (Consistência AC-3)</text><line x1="670" y1="95" x2="735" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 555 129 C 555 215, 505 215, 510 215" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="507" y="191" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="585" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Allihanna</text><text x="585" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Podado AC-3: exige devoto …</text><path d="M 555 129 C 555 297, 505 297, 510 297" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="507" y="273" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="585" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Hyninn</text><text x="585" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Podado AC-3: exige devoto …</text><rect x="500" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="585" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 3. Origem / Memória Pó</text><text x="585" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Guarda + Devoto de A…</text><text x="585" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">CSP (Consistência de Arco AC-3)</text><line x1="905" y1="95" x2="970" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 790 129 C 790 215, 740 215, 745 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="742" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="820" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=7: Aumento de Atributo</text><text x="820" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (620.3 vs…</text><path d="M 790 129 C 790 297, 740 297, 745 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="742" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="820" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=3: Valentão</text><text x="820" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (620.3 vs…</text><rect x="735" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="820" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 4. Poder do 2º Nível (</text><text x="820" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Foco em Arma</text><text x="820" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=75 | Score=628</text><line x1="1140" y1="95" x2="1205" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 1025 129 C 1025 215, 975 215, 980 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="977" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1055" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=5: Aumento de Atributo</text><text x="1055" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (619.4 vs…</text><path d="M 1025 129 C 1025 297, 975 297, 980 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="977" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1055" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Ataque Poderoso</text><text x="1055" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (618.0 vs…</text><rect x="970" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1055" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 5. Poder do 3º Nível (</text><text x="1055" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Valentão</text><text x="1055" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=67 | Score=629</text><line x1="1375" y1="95" x2="1440" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 1260 129 C 1260 215, 1210 215, 1215 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1212" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1290" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=2: Ataque Poderoso</text><text x="1290" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><path d="M 1260 129 C 1260 297, 1210 297, 1215 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1212" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1290" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Especialização em Arm…</text><text x="1290" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><rect x="1205" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1290" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 6. Poder do 4º Nível (</text><text x="1290" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Aumento de Atributo</text><text x="1290" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=60 | Score=630</text><line x1="1610" y1="95" x2="1675" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 1495 129 C 1495 215, 1445 215, 1450 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1447" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1525" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Especialização em Arm…</text><text x="1525" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><path d="M 1495 129 C 1495 297, 1445 297, 1450 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1447" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1525" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Ataque Poderoso</text><text x="1525" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (618.0 vs…</text><rect x="1440" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1525" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 7. Poder do 5º Nível (</text><text x="1525" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Golpe Pessoal</text><text x="1525" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=56 | Score=630</text><path d="M 1730 129 C 1730 215, 1680 215, 1685 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1682" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1760" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Ataque Poderoso</text><text x="1760" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (626.0 vs…</text><path d="M 1730 129 C 1730 297, 1680 297, 1685 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1682" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1760" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Destruidor</text><text x="1760" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (621.5 vs…</text><rect x="1675" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1760" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 8. Poder do 6º Nível (</text><text x="1760" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Especialização em Ar…</text><text x="1760" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=52 | Score=630</text></svg></div>
 
             <h3 style="color:#FDE047;margin:18px 0 10px 0;font-size:15px;text-transform:uppercase;">
                 Detalhamento Nível a Nível do Caminho Traçado (8 Decisões)
@@ -35468,35 +35744,35 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
             <div class="tree-step-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
                     <div><span class="tag" style="background:#8B1E24;color:#FFF;">MCTS (Seleção UCT)</span> <strong>4. Poder do 2º Nível (#1/5)</strong></div>
-                    <div><span class="tag">Visitas N=83 · Q/N=628.7 · UCT=629.4</span></div>
+                    <div><span class="tag">Visitas N=75 · Q/N=627.8 · UCT=628.4</span></div>
                 </div>
                 <div class="tree-winner-box">
-                    ★ <strong>Escolha Vencedora: Valentão</strong>
-                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Guerreiro] +2 ataque e dano contra alvos caídos, desprevenidos, flanqueados ou indefesos</div>
+                    ★ <strong>Escolha Vencedora: Foco em Arma</strong>
+                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Geral: Combate] Escolha uma arma; recebe +2 em testes de ataque com essa arma (pode ser escolhido várias vezes para armas diferentes).</div>
                 </div>
-                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=2, Score=622.0)] Foco em Arma</strong> — Média MCTS menor (622.0 vs 628.7 em 2 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=3, Score=618.8)] Ataque Poderoso</strong> — Média MCTS menor (618.8 vs 628.7 em 3 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
+                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=7, Score=620.3)] Aumento de Atributo</strong> — Média MCTS menor (620.3 vs 627.8 em 7 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=3, Score=620.3)] Valentão</strong> — Média MCTS menor (620.3 vs 627.8 em 3 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
             </div>
             
             <div class="tree-step-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
                     <div><span class="tag" style="background:#8B1E24;color:#FFF;">MCTS (Seleção UCT)</span> <strong>5. Poder do 3º Nível (#2/5)</strong></div>
-                    <div><span class="tag">Visitas N=78 · Q/N=629.1 · UCT=629.9</span></div>
+                    <div><span class="tag">Visitas N=67 · Q/N=628.8 · UCT=629.8</span></div>
                 </div>
                 <div class="tree-winner-box">
-                    ★ <strong>Escolha Vencedora: Aumento de Atributo</strong>
-                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Todas] +1 em um atributo à escolha</div>
+                    ★ <strong>Escolha Vencedora: Valentão</strong>
+                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Guerreiro] +2 ataque e dano contra alvos caídos, desprevenidos, flanqueados ou indefesos</div>
                 </div>
-                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=622.5)] Foco em Arma</strong> — Média MCTS menor (622.5 vs 629.1 em 1 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=2, Score=619.8)] Ataque Poderoso</strong> — Média MCTS menor (619.8 vs 629.1 em 2 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
+                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=5, Score=619.4)] Aumento de Atributo</strong> — Média MCTS menor (619.4 vs 628.8 em 5 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=618.0)] Ataque Poderoso</strong> — Média MCTS menor (618.0 vs 628.8 em 1 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
             </div>
             
             <div class="tree-step-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
                     <div><span class="tag" style="background:#8B1E24;color:#FFF;">MCTS (Seleção UCT)</span> <strong>6. Poder do 4º Nível (#3/5)</strong></div>
-                    <div><span class="tag">Visitas N=73 · Q/N=629.6 · UCT=630.1</span></div>
+                    <div><span class="tag">Visitas N=60 · Q/N=629.6 · UCT=630.2</span></div>
                 </div>
                 <div class="tree-winner-box">
-                    ★ <strong>Escolha Vencedora: Foco em Arma</strong>
-                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Geral: Combate] Escolha uma arma; recebe +2 em testes de ataque com essa arma (pode ser escolhido várias vezes para armas diferentes).</div>
+                    ★ <strong>Escolha Vencedora: Aumento de Atributo</strong>
+                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Todas] +1 em um atributo à escolha</div>
                 </div>
                 <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=2, Score=622.5)] Ataque Poderoso</strong> — Média MCTS menor (622.5 vs 629.6 em 2 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=622.5)] Especialização em Arma</strong> — Média MCTS menor (622.5 vs 629.6 em 1 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
             </div>
@@ -35504,25 +35780,25 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
             <div class="tree-step-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
                     <div><span class="tag" style="background:#8B1E24;color:#FFF;">MCTS (Seleção UCT)</span> <strong>7. Poder do 5º Nível (#4/5)</strong></div>
-                    <div><span class="tag">Visitas N=66 · Q/N=630.2 · UCT=631.1</span></div>
-                </div>
-                <div class="tree-winner-box">
-                    ★ <strong>Escolha Vencedora: Especialização em Arma</strong>
-                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Guerreiro] +2 no dano com a arma escolhida</div>
-                </div>
-                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=4, Score=624.5)] Ataque Poderoso</strong> — Média MCTS menor (624.5 vs 630.2 em 4 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=621.5)] Golpe Pessoal</strong> — Média MCTS menor (621.5 vs 630.2 em 1 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
-            </div>
-            
-            <div class="tree-step-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-                    <div><span class="tag" style="background:#8B1E24;color:#FFF;">MCTS (Seleção UCT)</span> <strong>8. Poder do 6º Nível (#5/5)</strong></div>
-                    <div><span class="tag">Visitas N=62 · Q/N=630.5 · UCT=631.5</span></div>
+                    <div><span class="tag">Visitas N=56 · Q/N=630.1 · UCT=631.4</span></div>
                 </div>
                 <div class="tree-winner-box">
                     ★ <strong>Escolha Vencedora: Golpe Pessoal</strong>
                     <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Guerreiro] Cria golpe customizado com efeitos escolhidos para uma arma específica</div>
                 </div>
-                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=627.0)] Ataque Poderoso</strong> — Média MCTS menor (627.0 vs 630.5 em 1 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=622.5)] Destruidor</strong> — Média MCTS menor (622.5 vs 630.5 em 1 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
+                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=622.5)] Especialização em Arma</strong> — Média MCTS menor (622.5 vs 630.1 em 1 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=618.0)] Ataque Poderoso</strong> — Média MCTS menor (618.0 vs 630.1 em 1 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
+            </div>
+            
+            <div class="tree-step-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+                    <div><span class="tag" style="background:#8B1E24;color:#FFF;">MCTS (Seleção UCT)</span> <strong>8. Poder do 6º Nível (#5/5)</strong></div>
+                    <div><span class="tag">Visitas N=52 · Q/N=630.5 · UCT=631.6</span></div>
+                </div>
+                <div class="tree-winner-box">
+                    ★ <strong>Escolha Vencedora: Especialização em Arma</strong>
+                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Guerreiro] +2 no dano com a arma escolhida</div>
+                </div>
+                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=626.0)] Ataque Poderoso</strong> — Média MCTS menor (626.0 vs 630.5 em 1 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=621.5)] Destruidor</strong> — Média MCTS menor (621.5 vs 630.5 em 1 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
             </div>
             
         </div>
@@ -35538,12 +35814,12 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                     <h2 class="sheet-title">🌳 Árvore de Escolhas do Algoritmo (CSP + MCTS)</h2>
                     <div style="font-size:13px;color:var(--t20-muted);">
                         Personagem: <strong>Valkir de Tapista</strong> | Arquétipo: <strong>Marcial: Duas Mãos Pesado</strong> |
-                        Iterações MCTS: <strong>90</strong> | Nós Expandidos: <strong>30</strong> |
-                        Podas CSP (AC-3): <strong>3725</strong>
+                        Iterações MCTS: <strong>90</strong> | Nós Expandidos: <strong>40</strong> |
+                        Podas CSP (AC-3): <strong>4991</strong>
                     </div>
                 </div>
                 <div>
-                    <span class="tag" style="font-size:13px;padding:6px 10px;">Score: 405.0 → 751.0</span>
+                    <span class="tag" style="font-size:13px;padding:6px 10px;">Score: 405.0 → 743.7</span>
                 </div>
             </div>
 
@@ -35561,7 +35837,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
                 <stop offset="100%" style="stop-color:#5A1014;stop-opacity:1" />
             </linearGradient>
         </defs>
-        <line x1="200" y1="95" x2="265" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 85 129 C 85 215, 35 215, 40 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="37" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="115" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=0: Arcanista</text><text x="115" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Atrib: INT ou CAR | PV 8+2…</text><path d="M 85 129 C 85 297, 35 297, 40 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="37" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="115" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=0: Bárbaro</text><text x="115" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Atrib: FOR | PV 24+6/nv (S…</text><rect x="30" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="115" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 1. Seleção de Classe</text><text x="115" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Guerreiro</text><text x="115" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">CSP (Domínio Inicial)</text><line x1="435" y1="95" x2="500" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 320 129 C 320 215, 270 215, 275 215" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="272" y="191" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="350" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Hynne</text><text x="350" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Penaliza atributo-chave FO…</text><path d="M 320 129 C 320 297, 270 297, 275 297" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="272" y="273" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="350" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Kliren</text><text x="350" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Penaliza atributo-chave FO…</text><rect x="265" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="350" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 2. Raça &amp; Atributos</text><text x="350" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Minotauro (Base 10 p…</text><text x="350" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">CSP (Consistência AC-3)</text><line x1="670" y1="95" x2="735" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 555 129 C 555 215, 505 215, 510 215" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="507" y="191" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="585" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Allihanna</text><text x="585" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Podado AC-3: exige devoto …</text><path d="M 555 129 C 555 297, 505 297, 510 297" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="507" y="273" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="585" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Hyninn</text><text x="585" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Podado AC-3: exige devoto …</text><rect x="500" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="585" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 3. Origem / Memória Pó</text><text x="585" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Guarda + Devoto de A…</text><text x="585" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">CSP (Consistência de Arco AC-3)</text><line x1="905" y1="95" x2="970" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 790 129 C 790 215, 740 215, 745 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="742" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="820" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=2: Foco em Arma</text><text x="820" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.0 vs…</text><path d="M 790 129 C 790 297, 740 297, 745 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="742" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="820" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=3: Ataque Poderoso</text><text x="820" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (618.8 vs…</text><rect x="735" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="820" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 4. Poder do 2º Nível (</text><text x="820" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Valentão</text><text x="820" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=83 | Score=629</text><line x1="1140" y1="95" x2="1205" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 1025 129 C 1025 215, 975 215, 980 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="977" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1055" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Foco em Arma</text><text x="1055" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><path d="M 1025 129 C 1025 297, 975 297, 980 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="977" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1055" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=2: Ataque Poderoso</text><text x="1055" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (619.8 vs…</text><rect x="970" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1055" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 5. Poder do 3º Nível (</text><text x="1055" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Aumento de Atributo</text><text x="1055" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=78 | Score=629</text><line x1="1375" y1="95" x2="1440" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 1260 129 C 1260 215, 1210 215, 1215 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1212" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1290" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=2: Ataque Poderoso</text><text x="1290" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><path d="M 1260 129 C 1260 297, 1210 297, 1215 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1212" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1290" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Especialização em Arm…</text><text x="1290" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><rect x="1205" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1290" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 6. Poder do 4º Nível (</text><text x="1290" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Foco em Arma</text><text x="1290" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=73 | Score=630</text><line x1="1610" y1="95" x2="1675" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 1495 129 C 1495 215, 1445 215, 1450 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1447" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1525" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=4: Ataque Poderoso</text><text x="1525" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (624.5 vs…</text><path d="M 1495 129 C 1495 297, 1445 297, 1450 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1447" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1525" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Golpe Pessoal</text><text x="1525" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (621.5 vs…</text><rect x="1440" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1525" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 7. Poder do 5º Nível (</text><text x="1525" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Especialização em Ar…</text><text x="1525" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=66 | Score=630</text><path d="M 1730 129 C 1730 215, 1680 215, 1685 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1682" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1760" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Ataque Poderoso</text><text x="1760" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (627.0 vs…</text><path d="M 1730 129 C 1730 297, 1680 297, 1685 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1682" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1760" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Destruidor</text><text x="1760" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><rect x="1675" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1760" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 8. Poder do 6º Nível (</text><text x="1760" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Golpe Pessoal</text><text x="1760" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=62 | Score=630</text></svg></div>
+        <line x1="200" y1="95" x2="265" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 85 129 C 85 215, 35 215, 40 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="37" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="115" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=0: Arcanista</text><text x="115" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Atrib: INT ou CAR | PV 8+2…</text><path d="M 85 129 C 85 297, 35 297, 40 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="37" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="115" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=0: Bárbaro</text><text x="115" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Atrib: FOR | PV 24+6/nv (S…</text><rect x="30" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="115" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 1. Seleção de Classe</text><text x="115" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Guerreiro</text><text x="115" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">CSP (Domínio Inicial)</text><line x1="435" y1="95" x2="500" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 320 129 C 320 215, 270 215, 275 215" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="272" y="191" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="350" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Hynne</text><text x="350" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Penaliza atributo-chave FO…</text><path d="M 320 129 C 320 297, 270 297, 275 297" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="272" y="273" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="350" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Kliren</text><text x="350" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Penaliza atributo-chave FO…</text><rect x="265" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="350" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 2. Raça &amp; Atributos</text><text x="350" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Minotauro (Base 10 p…</text><text x="350" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">CSP (Consistência AC-3)</text><line x1="670" y1="95" x2="735" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 555 129 C 555 215, 505 215, 510 215" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="507" y="191" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="585" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Allihanna</text><text x="585" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Podado AC-3: exige devoto …</text><path d="M 555 129 C 555 297, 505 297, 510 297" fill="none" stroke="#B42318" stroke-width="2" stroke-dasharray="5,4" /><rect x="507" y="273" width="156" height="48" rx="7" fill="#FDECEA" stroke="#B42318" stroke-width="1.8" /><text x="585" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#B42318">✖ CSP: Hyninn</text><text x="585" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Podado AC-3: exige devoto …</text><rect x="500" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="585" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 3. Origem / Memória Pó</text><text x="585" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Guarda + Devoto de A…</text><text x="585" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">CSP (Consistência de Arco AC-3)</text><line x1="905" y1="95" x2="970" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 790 129 C 790 215, 740 215, 745 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="742" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="820" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=7: Aumento de Atributo</text><text x="820" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (620.3 vs…</text><path d="M 790 129 C 790 297, 740 297, 745 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="742" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="820" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=3: Valentão</text><text x="820" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (620.3 vs…</text><rect x="735" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="820" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 4. Poder do 2º Nível (</text><text x="820" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Foco em Arma</text><text x="820" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=75 | Score=628</text><line x1="1140" y1="95" x2="1205" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 1025 129 C 1025 215, 975 215, 980 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="977" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1055" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=5: Aumento de Atributo</text><text x="1055" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (619.4 vs…</text><path d="M 1025 129 C 1025 297, 975 297, 980 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="977" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1055" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Ataque Poderoso</text><text x="1055" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (618.0 vs…</text><rect x="970" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1055" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 5. Poder do 3º Nível (</text><text x="1055" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Valentão</text><text x="1055" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=67 | Score=629</text><line x1="1375" y1="95" x2="1440" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 1260 129 C 1260 215, 1210 215, 1215 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1212" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1290" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=2: Ataque Poderoso</text><text x="1290" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><path d="M 1260 129 C 1260 297, 1210 297, 1215 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1212" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1290" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Especialização em Arm…</text><text x="1290" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><rect x="1205" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1290" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 6. Poder do 4º Nível (</text><text x="1290" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Aumento de Atributo</text><text x="1290" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=60 | Score=630</text><line x1="1610" y1="95" x2="1675" y2="95" stroke="#C89D54" stroke-width="4" /><path d="M 1495 129 C 1495 215, 1445 215, 1450 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1447" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1525" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Especialização em Arm…</text><text x="1525" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (622.5 vs…</text><path d="M 1495 129 C 1495 297, 1445 297, 1450 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1447" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1525" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Ataque Poderoso</text><text x="1525" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (618.0 vs…</text><rect x="1440" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1525" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 7. Poder do 5º Nível (</text><text x="1525" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Golpe Pessoal</text><text x="1525" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=56 | Score=630</text><path d="M 1730 129 C 1730 215, 1680 215, 1685 215" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1682" y="191" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1760" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Ataque Poderoso</text><text x="1760" y="227" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (626.0 vs…</text><path d="M 1730 129 C 1730 297, 1680 297, 1685 297" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="5,4" /><rect x="1682" y="273" width="156" height="48" rx="7" fill="#F1F5F9" stroke="#64748B" stroke-width="1.8" /><text x="1760" y="292" text-anchor="middle" font-size="11" font-weight="bold" fill="#64748B">○ N=1: Destruidor</text><text x="1760" y="309" text-anchor="middle" font-size="9.5" fill="#475569">Média MCTS menor (621.5 vs…</text><rect x="1675" y="59" width="170" height="72" rx="10" fill="url(#gradVencedor)" stroke="#C89D54" stroke-width="2.5" /><text x="1760" y="79" text-anchor="middle" font-size="10" font-weight="bold" fill="#F3E5AB">★ 8. Poder do 6º Nível (</text><text x="1760" y="99" text-anchor="middle" font-size="12" font-weight="bold" fill="#FFFFFF">Especialização em Ar…</text><text x="1760" y="117" text-anchor="middle" font-size="10" fill="#E2E8F0">N=52 | Score=630</text></svg></div>
 
             <h3 style="color:#FDE047;margin:18px 0 10px 0;font-size:15px;text-transform:uppercase;">
                 Detalhamento Nível a Nível do Caminho Traçado (8 Decisões)
@@ -35606,35 +35882,35 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
             <div class="tree-step-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
                     <div><span class="tag" style="background:#8B1E24;color:#FFF;">MCTS (Seleção UCT)</span> <strong>4. Poder do 2º Nível (#1/5)</strong></div>
-                    <div><span class="tag">Visitas N=83 · Q/N=628.7 · UCT=629.4</span></div>
+                    <div><span class="tag">Visitas N=75 · Q/N=627.8 · UCT=628.4</span></div>
                 </div>
                 <div class="tree-winner-box">
-                    ★ <strong>Escolha Vencedora: Valentão</strong>
-                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Guerreiro] +2 ataque e dano contra alvos caídos, desprevenidos, flanqueados ou indefesos</div>
+                    ★ <strong>Escolha Vencedora: Foco em Arma</strong>
+                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Geral: Combate] Escolha uma arma; recebe +2 em testes de ataque com essa arma (pode ser escolhido várias vezes para armas diferentes).</div>
                 </div>
-                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=2, Score=622.0)] Foco em Arma</strong> — Média MCTS menor (622.0 vs 628.7 em 2 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=3, Score=618.8)] Ataque Poderoso</strong> — Média MCTS menor (618.8 vs 628.7 em 3 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
+                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=7, Score=620.3)] Aumento de Atributo</strong> — Média MCTS menor (620.3 vs 627.8 em 7 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=3, Score=620.3)] Valentão</strong> — Média MCTS menor (620.3 vs 627.8 em 3 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
             </div>
             
             <div class="tree-step-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
                     <div><span class="tag" style="background:#8B1E24;color:#FFF;">MCTS (Seleção UCT)</span> <strong>5. Poder do 3º Nível (#2/5)</strong></div>
-                    <div><span class="tag">Visitas N=78 · Q/N=629.1 · UCT=629.9</span></div>
+                    <div><span class="tag">Visitas N=67 · Q/N=628.8 · UCT=629.8</span></div>
                 </div>
                 <div class="tree-winner-box">
-                    ★ <strong>Escolha Vencedora: Aumento de Atributo</strong>
-                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Todas] +1 em um atributo à escolha</div>
+                    ★ <strong>Escolha Vencedora: Valentão</strong>
+                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Guerreiro] +2 ataque e dano contra alvos caídos, desprevenidos, flanqueados ou indefesos</div>
                 </div>
-                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=622.5)] Foco em Arma</strong> — Média MCTS menor (622.5 vs 629.1 em 1 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=2, Score=619.8)] Ataque Poderoso</strong> — Média MCTS menor (619.8 vs 629.1 em 2 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
+                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=5, Score=619.4)] Aumento de Atributo</strong> — Média MCTS menor (619.4 vs 628.8 em 5 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=618.0)] Ataque Poderoso</strong> — Média MCTS menor (618.0 vs 628.8 em 1 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
             </div>
             
             <div class="tree-step-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
                     <div><span class="tag" style="background:#8B1E24;color:#FFF;">MCTS (Seleção UCT)</span> <strong>6. Poder do 4º Nível (#3/5)</strong></div>
-                    <div><span class="tag">Visitas N=73 · Q/N=629.6 · UCT=630.1</span></div>
+                    <div><span class="tag">Visitas N=60 · Q/N=629.6 · UCT=630.2</span></div>
                 </div>
                 <div class="tree-winner-box">
-                    ★ <strong>Escolha Vencedora: Foco em Arma</strong>
-                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Geral: Combate] Escolha uma arma; recebe +2 em testes de ataque com essa arma (pode ser escolhido várias vezes para armas diferentes).</div>
+                    ★ <strong>Escolha Vencedora: Aumento de Atributo</strong>
+                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Todas] +1 em um atributo à escolha</div>
                 </div>
                 <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=2, Score=622.5)] Ataque Poderoso</strong> — Média MCTS menor (622.5 vs 629.6 em 2 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=622.5)] Especialização em Arma</strong> — Média MCTS menor (622.5 vs 629.6 em 1 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
             </div>
@@ -35642,25 +35918,25 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
             <div class="tree-step-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
                     <div><span class="tag" style="background:#8B1E24;color:#FFF;">MCTS (Seleção UCT)</span> <strong>7. Poder do 5º Nível (#4/5)</strong></div>
-                    <div><span class="tag">Visitas N=66 · Q/N=630.2 · UCT=631.1</span></div>
-                </div>
-                <div class="tree-winner-box">
-                    ★ <strong>Escolha Vencedora: Especialização em Arma</strong>
-                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Guerreiro] +2 no dano com a arma escolhida</div>
-                </div>
-                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=4, Score=624.5)] Ataque Poderoso</strong> — Média MCTS menor (624.5 vs 630.2 em 4 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=621.5)] Golpe Pessoal</strong> — Média MCTS menor (621.5 vs 630.2 em 1 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
-            </div>
-            
-            <div class="tree-step-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-                    <div><span class="tag" style="background:#8B1E24;color:#FFF;">MCTS (Seleção UCT)</span> <strong>8. Poder do 6º Nível (#5/5)</strong></div>
-                    <div><span class="tag">Visitas N=62 · Q/N=630.5 · UCT=631.5</span></div>
+                    <div><span class="tag">Visitas N=56 · Q/N=630.1 · UCT=631.4</span></div>
                 </div>
                 <div class="tree-winner-box">
                     ★ <strong>Escolha Vencedora: Golpe Pessoal</strong>
                     <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Guerreiro] Cria golpe customizado com efeitos escolhidos para uma arma específica</div>
                 </div>
-                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=627.0)] Ataque Poderoso</strong> — Média MCTS menor (627.0 vs 630.5 em 1 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=622.5)] Destruidor</strong> — Média MCTS menor (622.5 vs 630.5 em 1 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
+                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=622.5)] Especialização em Arma</strong> — Média MCTS menor (622.5 vs 630.1 em 1 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=618.0)] Ataque Poderoso</strong> — Média MCTS menor (618.0 vs 630.1 em 1 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
+            </div>
+            
+            <div class="tree-step-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+                    <div><span class="tag" style="background:#8B1E24;color:#FFF;">MCTS (Seleção UCT)</span> <strong>8. Poder do 6º Nível (#5/5)</strong></div>
+                    <div><span class="tag">Visitas N=52 · Q/N=630.5 · UCT=631.6</span></div>
+                </div>
+                <div class="tree-winner-box">
+                    ★ <strong>Escolha Vencedora: Especialização em Arma</strong>
+                    <div style="font-size:12px;color:#4A3F35;margin-top:3px;">[Classe: Guerreiro] +2 no dano com a arma escolhida</div>
+                </div>
+                <div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=626.0)] Ataque Poderoso</strong> — Média MCTS menor (626.0 vs 630.5 em 1 visitas)</div><div class="tree-branch-alt"><strong>○ [Ramo Alternativo (N=1, Score=621.5)] Destruidor</strong> — Média MCTS menor (621.5 vs 630.5 em 1 visitas)</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Ambidestria</strong> — Podado CSP: Requer &#x27;Estilo de Duas Armas&#x27; para combater com duas armas sem penalidade</div><div class="tree-branch-pruned"><strong>✖ [Podado pelo CSP] Arqueiro</strong> — Podado CSP: Atributo SAB &gt;= 1 (atual: 0)</div>
             </div>
             
         </div>
@@ -37927,5 +38203,5 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
     <button id="btn-tab-mestre" data-tab-target="tab-mestre" type="button" class="nav-btn " onclick="mostrarAba('tab-mestre');if(typeof renderizarAbaMestreV148JS==='function')renderizarAbaMestreV148JS();"><span>Mestre</span></button>
     <button id="btn-tab-conta" data-tab-target="tab-conta" type="button" class="nav-btn " onclick="mostrarAba('tab-conta');if(typeof renderizarAbaContaT20JS==='function')renderizarAbaContaT20JS();"><span>Conta</span></button>
 </nav>
-<script>(function(){if(!('serviceWorker' in navigator))return;window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').then(function(reg){reg.addEventListener('updatefound',function(){var nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',function(){if(nw.state==='installed'&&navigator.serviceWorker.controller){var b=document.createElement('button');b.textContent='Nova versão do Códice (v152) disponível — toque para atualizar';b.style.cssText='position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:9999;background:#B45309;color:#FFFBEB;border:1px solid #FDE68A;padding:10px 16px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.55);';b.onclick=function(){window.location.reload();};document.body.appendChild(b);}});});}).catch(function(){});});})();</script></body>
+<script>(function(){if(!('serviceWorker' in navigator))return;window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').then(function(reg){reg.addEventListener('updatefound',function(){var nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',function(){if(nw.state==='installed'&&navigator.serviceWorker.controller){var b=document.createElement('button');b.textContent='Nova versão do Códice (v153) disponível — toque para atualizar';b.style.cssText='position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:9999;background:#B45309;color:#FFFBEB;border:1px solid #FDE68A;padding:10px 16px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.55);';b.onclick=function(){window.location.reload();};document.body.appendChild(b);}});});}).catch(function(){});});})();</script></body>
 </html>
