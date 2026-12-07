@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Códice de Arton — Tormenta 20",
+  "short_name": "Códice de Arton",
+  "description": "Criador de Fichas, Atlas de Arton, Arena Tática e Assistente do Mestre — Tormenta20 JdA v1.3",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090D16",
+  "theme_color": "#D97706",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
