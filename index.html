@@ -1798,7 +1798,7 @@ details.t20-collapsible > summary {
 
 </style>
 <script>/* Telemetria interna de build (v150) — injetada pelo empacotador */
-window.__CODICE_BUILD_INFO__ = {"app": "Códice de Arton — Tormenta20 JdA v1.3", "version": "v153.7", "release_label": "Códice de Arton v153.7 (Fechamento do Bloco E / Cap. 7: Motor de Dano & Turnos em Paridade Python/JS, Arena 1v1, Mesa 4vN & Simulador Real)", "built_at_utc": "2026-12-10T02:23:05.574796+00:00", "catalogo_sha256_curto": "e24590de", "contagens_catalogo": {"Racas": 18, "Classes": 14, "Origens": 35, "Deuses": 20, "Pericias": 29, "Poderes_Classe": 283, "Poderes_Gerais": 162, "Itens": 386, "Magias": 192}, "total_registros_catalogo": 1139, "modulos_js": [{"modulo": "01_core_rules_and_treasure.js", "linhas": 6180, "sha256_curto": "3f6be007fc"}, {"modulo": "02_monte_carlo_and_sheet_ui.js", "linhas": 6220, "sha256_curto": "fde0cd2470"}, {"modulo": "03_deep_rl_and_tree_ui.js", "linhas": 3477, "sha256_curto": "a2e765c88d"}, {"modulo": "04_hd2d_sprites_and_audio.js", "linhas": 7016, "sha256_curto": "ecc7a54be8"}, {"modulo": "05_turn_arena_engine.js", "linhas": 9492, "sha256_curto": "3315303eae"}, {"modulo": "06_auth_campanhas_autosave.js", "linhas": 2820, "sha256_curto": "1a82ad66bd"}], "mapa_linhas_js": [{"modulo": "01_core_rules_and_treasure.js", "linha_inicio": 3, "linha_fim": 6186, "linhas": 6184}, {"modulo": "02_monte_carlo_and_sheet_ui.js", "linha_inicio": 6187, "linha_fim": 12411, "linhas": 6225}, {"modulo": "03_deep_rl_and_tree_ui.js", "linha_inicio": 12412, "linha_fim": 15893, "linhas": 3482}, {"modulo": "04_hd2d_sprites_and_audio.js", "linha_inicio": 15894, "linha_fim": 22914, "linhas": 7021}, {"modulo": "05_turn_arena_engine.js", "linha_inicio": 22915, "linha_fim": 32411, "linhas": 9497}, {"modulo": "06_auth_campanhas_autosave.js", "linha_inicio": 32412, "linha_fim": 35236, "linhas": 2825}], "contratos_ok": "8/8", "smoke_etapa1_ok": "6/6", "smoke_etapa2_ok": "8/8", "smoke_etapa3_ok": "5/5", "smoke_etapa4_ok": "5/5", "smoke_etapa5_ok": "5/5", "smoke_etapa6_ok": "5/5", "smoke_etapa7_ok": "6/6", "smoke_etapa8_ok": "6/6", "smoke_etapa8b_ok": "6/6", "smoke_etapa8c_ok": "6/6", "smoke_etapa8d_ok": "6/6", "script_linha_offset": 1799};
+window.__CODICE_BUILD_INFO__ = {"app": "Códice de Arton — Tormenta20 JdA v1.3", "version": "v154.0", "release_label": "Códice de Arton v154.0 (Refatoração 0: 32 Mapas WebP Externos em assets/mapas/, 0 Funções JS Duplicadas & Suíte Modular tests/)", "built_at_utc": "2026-12-11T02:46:36.930788+00:00", "catalogo_sha256_curto": "e24590de", "contagens_catalogo": {"Racas": 18, "Classes": 14, "Origens": 35, "Deuses": 20, "Pericias": 29, "Poderes_Classe": 283, "Poderes_Gerais": 162, "Itens": 386, "Magias": 192}, "total_registros_catalogo": 1139, "modulos_js": [{"modulo": "01_core_rules_and_treasure.js", "linhas": 6183, "sha256_curto": "26dad4dadd"}, {"modulo": "02_monte_carlo_and_sheet_ui.js", "linhas": 6220, "sha256_curto": "fde0cd2470"}, {"modulo": "03_deep_rl_and_tree_ui.js", "linhas": 3477, "sha256_curto": "a2e765c88d"}, {"modulo": "04_hd2d_sprites_and_audio.js", "linhas": 7007, "sha256_curto": "e573466d7b"}, {"modulo": "05_turn_arena_engine.js", "linhas": 8700, "sha256_curto": "131d9bca9e"}, {"modulo": "06_auth_campanhas_autosave.js", "linhas": 2820, "sha256_curto": "1a82ad66bd"}], "mapa_linhas_js": [{"modulo": "01_core_rules_and_treasure.js", "linha_inicio": 3, "linha_fim": 6189, "linhas": 6187}, {"modulo": "02_monte_carlo_and_sheet_ui.js", "linha_inicio": 6190, "linha_fim": 12414, "linhas": 6225}, {"modulo": "03_deep_rl_and_tree_ui.js", "linha_inicio": 12415, "linha_fim": 15896, "linhas": 3482}, {"modulo": "04_hd2d_sprites_and_audio.js", "linha_inicio": 15897, "linha_fim": 22908, "linhas": 7012}, {"modulo": "05_turn_arena_engine.js", "linha_inicio": 22909, "linha_fim": 31613, "linhas": 8705}, {"modulo": "06_auth_campanhas_autosave.js", "linha_inicio": 31614, "linha_fim": 34438, "linhas": 2825}], "contratos_ok": "8/8", "smoke_etapa1_ok": "6/6", "smoke_etapa2_ok": "8/8", "smoke_etapa3_ok": "5/5", "smoke_etapa4_ok": "5/5", "smoke_etapa5_ok": "5/5", "smoke_etapa6_ok": "5/5", "smoke_etapa7_ok": "6/6", "smoke_etapa8_ok": "6/6", "smoke_etapa8b_ok": "6/6", "smoke_etapa8c_ok": "6/6", "smoke_etapa8d_ok": "6/6", "script_linha_offset": 1799};
 
 /* ============================================================================
    MODULE 1/6: 01_core_rules_and_treasure.js
@@ -7139,7 +7139,7 @@ window.avaliarEfeitosAmbienteT20JS = avaliarEfeitosAmbienteT20JS;
 // =============================================================================
 let __MAPA_AVENTURA_STATE__ = null;
 
-// Imagens WebP HD-2D (Mapa-Múndi de Arton 800x600 + 17 mapas regionais reais 640x340 nítidos)
+// Imagens WebP HD-2D externalizadas em assets/mapas/*.webp (32 mapas — Refatoração 0 / v154.0)
 const MAPAS_HD2D_DATA_URI_V121 = {"__EXTERNAL_BASE__":"assets/mapas/"};
 
 // Coordenadas calibradas ao viewBox="0 0 900 600" (3:2) do Pôster Oficial de Arton — TODAS AS 30 REGIÕES (v124)
@@ -7341,7 +7341,7 @@ function _resolverUriMapaV131(chave) {
     const k = String(chave || 'ARTON_WORLD');
     if (typeof MAPAS_HD2D_DATA_URI_V121 !== 'undefined') {
         const val = MAPAS_HD2D_DATA_URI_V121[k];
-        if (val) return val;
+        if (typeof val === 'string' && val) return val;
         if (MAPAS_HD2D_DATA_URI_V121.__EXTERNAL_BASE__) {
             return MAPAS_HD2D_DATA_URI_V121.__EXTERNAL_BASE__ + k + '.webp';
         }
@@ -20048,15 +20048,6 @@ function alternarModoOclusaoAmeacaGiganteJS() {
     if (typeof renderizarMesaOnlineCompletaUI === 'function' && typeof ESTADO_MESA_ONLINE_ATUAL !== 'undefined' && ESTADO_MESA_ONLINE_ATUAL) renderizarMesaOnlineCompletaUI();
 }
 
-function alternarPainelGrid2DArenaVisivelJS() {
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
-    window.__GRID_2D_ARENA_OCULTO__ = !window.__GRID_2D_ARENA_OCULTO__;
-    const box = document.getElementById('arena-tactical-2d-panel');
-    if (box) box.style.display = window.__GRID_2D_ARENA_OCULTO__ ? 'none' : 'block';
-    const btn = document.getElementById('btn-toggle-grid2d-arena-inline');
-    if (btn) btn.innerHTML = window.__GRID_2D_ARENA_OCULTO__ ? '🗺️ Mostrar Grid 2D' : '🗺️ Ocultar Grid 2D';
-}
-
 function calcularOpacidadeAntiOclusaoCriatura2D(crObj, heroisLista) {
     const modo = window.__MODO_OCLUSAO_AMEACA__ || 'AUTO_ANTI_OCLUSAO';
     if (modo === 'OCULTAR_TOKEN') return 0.0;
@@ -31660,172 +31651,6 @@ function executarPoderOuAcaoUnicaHeroiArenaJS(codAcao, nomeExibicao, categoria, 
     renderizarPainelAcoesPersonagemClicadoArenaJS();
 }
 
-function renderizarPainelAcoesPersonagemClicadoArenaJS() {
-    const box = document.getElementById('arena-clicked-character-actions-bar');
-    if (typeof __ARENA_STATE__ === 'undefined' || !__ARENA_STATE__) { if (typeof inicializarArenaVisualSeNecessario === 'function') inicializarArenaVisualSeNecessario(); }
-    if (!box || typeof __ARENA_STATE__ === 'undefined' || !__ARENA_STATE__) return;
-    const a = __ARENA_STATE__;
-    const st = garantirEstadoFichaParaArena();
-    const sel = window.__PERSONAGEM_CLICADO_ARENA__ || { tipo: 'HEROI', id: 'HEROI_PRINCIPAL' };
-    const listaCriaturas = Array.isArray(a.listaCriaturas) ? a.listaCriaturas : [];
-    const focoIdx = Math.min(Math.max(0, Number(a.alvoFocoIdx || 0)), Math.max(0, listaCriaturas.length - 1));
-    const crFoco = listaCriaturas[focoIdx] || null;
-
-    // Barra seletora rápida de quem está inspecionado/controlado no Palco
-    const seletorTokensHTML = `
-        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-            <span style="font-size:10.5px;font-weight:900;color:#93C5FD;">Personagem Clicado:</span>
-            <button type="button" class="btn-roll-inline" style="background:${sel.tipo === 'HEROI' ? '#15803D' : '#1E293B'};border-color:${sel.tipo === 'HEROI' ? '#4ADE80' : '#475569'};font-weight:900;" onclick="selecionarPersonagemNoPalcoParaAcoesJS('HEROI', 'HEROI_PRINCIPAL', 'ARENA')">
-                ${st.nome.slice(0, 14)} (Herói)
-            </button>
-            ${a.aliadoFlanqueadorAtivo ? `
-            <button type="button" class="btn-roll-inline" style="background:${sel.tipo === 'ALIADO' ? '#0369A1' : '#1E293B'};border-color:${sel.tipo === 'ALIADO' ? '#38BDF8' : '#475569'};font-weight:900;" onclick="selecionarPersonagemNoPalcoParaAcoesJS('ALIADO', 'ALIADO_FLANCO', 'ARENA')">
-                Aliado Flanqueador
-            </button>` : ''}
-            ${listaCriaturas.map((cr, idx) => `
-                <button type="button" class="btn-roll-inline" style="background:${(sel.tipo === 'AMEACA' && Number(sel.id) === idx) ? '#991B1B' : '#1E293B'};border-color:${idx === focoIdx ? '#FACC15' : '#EF4444'};font-weight:900;" onclick="selecionarPersonagemNoPalcoParaAcoesJS('AMEACA', ${idx}, 'ARENA')">
-                    ${cr.rotulo} ${cr.nomeCriatura.slice(0, 14)} (${Math.max(0, cr.pvAtual)}/${cr.pvMax})
-                </button>
-            `).join('')}
-        </div>
-    `;
-
-    if (sel.tipo === 'AMEACA' && crFoco) {
-        const priv = a._privadoCriatura;
-        const rep = (priv && Array.isArray(priv.repertorioAcoes)) ? priv.repertorioAcoes : extrairRepertorioAcoesCriaturaJS(priv);
-        const btnsAmeaca = rep.map((ac, idxA) => `
-            <button type="button" class="t20-action-chip-btn" style="background:linear-gradient(135deg,#7F1D1D,#991B1B);border-color:#FACC15;"
-                    onclick="executarTurnoDaCriaturaArenaJS(${idxA})">
-                <span>${ac.icone || ''}</span>
-                <span>${ac.nome.slice(0, 34)}</span>
-            </button>
-        `).join('');
-        box.innerHTML = `
-            <div class="t20-clicked-char-dock">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid rgba(250,204,21,0.3);">
-                    ${seletorTokensHTML}
-                    <div style="font-size:11px;color:#FCA5A5;font-weight:900;">
-                        Ações Possíveis de ${crFoco.nomeCriatura} (ND ${crFoco.ndTexto} · ${crFoco.papel} · ${crFoco.tamanhoCat} ${crFoco.espacoQ}x${crFoco.espacoQ})
-                    </div>
-                </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                    ${btnsAmeaca}
-                    <button type="button" class="t20-action-chip-btn" style="background:#450A0A;border-color:#FCA5A5;" onclick="removerCriaturaDoEncontroArenaJS(${focoIdx})">
-                        Excluir Esta Ameaça
-                    </button>
-                </div>
-            </div>
-        `;
-        return;
-    }
-
-    if (sel.tipo === 'ALIADO') {
-        box.innerHTML = `
-            <div class="t20-clicked-char-dock">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid rgba(56,189,248,0.3);">
-                    ${seletorTokensHTML}
-                    <div style="font-size:11px;color:#7DD3FC;font-weight:900;">Ações Possíveis do Aliado Flanqueador (Toque no chão p/ mover o Aliado!)</div>
-                </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                    <button type="button" class="t20-action-chip-btn" style="background:#0369A1;" onclick="posicionarRapidoArena2DJS('FLANQUEAR_ALIADO')">Cercar Alvo p/ Flanquear (+2 Atq)</button>
-                    <button type="button" class="t20-action-chip-btn" style="background:#047857;" onclick="usarCuraParceiroMedicoArenaJS()">Auxílio Médico (+PV)</button>
-                    <button type="button" class="t20-action-chip-btn" style="background:#1E3A8A;" onclick="selecionarPersonagemNoPalcoParaAcoesJS('HEROI', 'HEROI_PRINCIPAL', 'ARENA')">Voltar p/ Ações do Herói</button>
-                </div>
-            </div>
-        `;
-        return;
-    }
-
-    // Caso padrão: HERÓI CLICADO — monta TODOS os ataques, habilidades de classe/raça, poderes da ficha, magias e manobras com animação única!
-    const armaNome = (st.arma && st.arma.nome) ? st.arma.nome : 'Espada Longa';
-    const todosPods = [
-        ...((st.est.infoOrigem && st.est.infoOrigem.poderesExtras) || []),
-        ...((st.est.infoDevocao && st.est.infoDevocao.poderes) || []),
-        ...(st.poderes || [])
-    ];
-    const magias = st.magias || [];
-
-    const botoesAtaques = `
-        <button type="button" class="t20-action-chip-btn" style="background:linear-gradient(135deg,#991B1B,#B91C1C);"
-                onclick="executarPoderOuAcaoUnicaHeroiArenaJS('ATAQUE_PADRAO', 'Agredir: ${armaNome.replace(/'/g, '')}', 'ATAQUE', '${armaNome.replace(/'/g, '')}')">
-            Agredir (${armaNome})
-        </button>
-        <button type="button" class="t20-action-chip-btn" style="background:linear-gradient(135deg,#9A3412,#C2410C);"
-                onclick="executarPoderOuAcaoUnicaHeroiArenaJS('ATAQUE_ESPECIAL_COMBO', 'Ataque Especial / Hab. Classe', 'PODER', '${armaNome.replace(/'/g, '')}')">
-            Hab. Classe (${st.classe.nome})
-        </button>
-        <button type="button" class="t20-action-chip-btn" style="background:linear-gradient(135deg,#7C2D12,#B45309);"
-                onclick="executarPoderOuAcaoUnicaHeroiArenaJS('INVESTIDA_COMPLETA', 'Investida Completa (+2 Atq)', 'ATAQUE', '${armaNome.replace(/'/g, '')}')">
-            Investida (+2 Atq)
-        </button>
-        <button type="button" class="t20-action-chip-btn" style="background:linear-gradient(135deg,#B45309,#DC2626);border-color:#FEF08A;"
-                onclick="executarPoderOuAcaoUnicaHeroiArenaJS('COMBO_OFENSIVO_TOTAL', 'Combo Ofensivo Máximo', 'PODER', '${armaNome.replace(/'/g, '')}')">
-            Combo Total
-        </button>
-    `;
-
-    const botoesPoderesFicha = todosPods.slice(0, 8).map(p => {
-        const nmP = (p.nome || 'Poder').replace(/'/g, '');
-        return `
-            <button type="button" class="t20-action-chip-btn" style="background:linear-gradient(135deg,#1E3A8A,#312E81);border-color:#93C5FD;"
-                    title="${(p.efeito || p.efeito_resumo || '').replace(/"/g, '&quot;')}"
-                    onclick="executarPoderOuAcaoUnicaHeroiArenaJS('PODER_ATIVO::${nmP}', '${nmP}', 'PODER', '${armaNome.replace(/'/g, '')}')">
-                ${nmP}
-            </button>
-        `;
-    }).join('');
-
-    const botoesMagiasFicha = magias.slice(0, 6).map(m => {
-        const nmM = (m.nome || 'Magia').replace(/'/g, '');
-        return `
-            <button type="button" class="t20-action-chip-btn" style="background:linear-gradient(135deg,#581C87,#7E22CE);border-color:#D8B4FE;"
-                    onclick="executarPoderOuAcaoUnicaHeroiArenaJS('MAGIA_FICHA::${nmM}', 'Magia: ${nmM}', 'MAGIA', 'Cajado')">
-                ${nmM} (${m.circulo}ºC)
-            </button>
-        `;
-    }).join('');
-
-    const botoesMovManobras = `
-        <button type="button" class="t20-action-chip-btn" style="background:#065F46;border-color:#34D399;"
-                onclick="posicionarRapidoArena2DJS('AVANCAR_CAC')">
-            Avançar Corpo a Corpo
-        </button>
-        <button type="button" class="t20-action-chip-btn" style="background:#047857;border-color:#6EE7B7;"
-                onclick="posicionarRapidoArena2DJS('FLANQUEAR_ALIADO')">
-            Flanquear (+2 Atq)
-        </button>
-        <button type="button" class="t20-action-chip-btn" style="background:#1E40AF;border-color:#60A5FA;"
-                onclick="executarPoderOuAcaoUnicaHeroiArenaJS('MANOBRA::Derrubar', 'Manobra Derrubar', 'MANOBRA', '')">
-            Derrubar
-        </button>
-        <button type="button" class="t20-action-chip-btn" style="background:#701A75;border-color:#E879F9;"
-                onclick="executarPoderOuAcaoUnicaHeroiArenaJS('FINTAR_DESPREVENIDO', 'Fintar (Alvo Desprevenido)', 'MANOBRA', '')">
-            Fintar
-        </button>
-        <button type="button" class="t20-action-chip-btn" style="background:#0F766E;border-color:#5EEAD4;"
-                onclick="ajustarRecursoRapidoPersonagemArenaJS('POCAO_CURA')">
-            Poção (+PV)
-        </button>
-    `;
-
-    box.innerHTML = `
-        <div class="t20-clicked-char-dock">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid rgba(250,204,21,0.3);">
-                ${seletorTokensHTML}
-                <div style="font-size:11px;color:#FDE047;font-weight:900;">
-                    Ações Possíveis de ${st.nome} (${st.raca.nome} ${st.classe.nome} Nv ${st.nivel}) — Cada habilidade possui animação única!
-                </div>
-            </div>
-            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-                ${botoesAtaques}
-                ${botoesPoderesFicha}
-                ${botoesMagiasFicha}
-                ${botoesMovManobras}
-            </div>
-        </div>
-    `;
-}
-
 // -----------------------------------------------------------------------------
 // 5. REPERTÓRIO INDIVIDUALIZADO DE AÇÕES E PODERES DE CADA PERSONAGEM NA MESA ONLINE
 //    (AO CLICAR NO PERSONAGEM NO MAPA OU EM TELA CHEIA, EXIBE SUAS AÇÕES ÚNICAS!)
@@ -31983,111 +31808,6 @@ function executarAcaoEspecificaPersonagemMesaOnlineJS(idHeroi, codAcao, nomeAcao
         pillMesa.innerHTML = `<strong>${h.nome}:</strong> executou <strong>${nomeAcao}</strong> [Animação: ${codAnim.replace('ANIM_', '')}]!`;
     }
     renderizarPainelAcoesPersonagemClicadoMesaJS();
-}
-
-function renderizarPainelAcoesPersonagemClicadoMesaJS() {
-    const box = document.getElementById('mesa-clicked-character-actions-bar');
-    if (!ESTADO_MESA_ONLINE_ATUAL && typeof criarEstadoInicialMesaOnline === 'function') ESTADO_MESA_ONLINE_ATUAL = criarEstadoInicialMesaOnline('VALKARIA-2026');
-    if (!box || !ESTADO_MESA_ONLINE_ATUAL) return;
-    const m = ESTADO_MESA_ONLINE_ATUAL;
-    const parts = m.participantes || [];
-    const inimigos = m.listaInimigosMesa || [];
-    if (!HEROI_SELECIONADO_GRID_MESA_ID && parts[0]) {
-        HEROI_SELECIONADO_GRID_MESA_ID = parts[0].idHeroi;
-    }
-    const sel = window.__PERSONAGEM_CLICADO_MESA__ || { tipo: 'HEROI_MESA', id: HEROI_SELECIONADO_GRID_MESA_ID };
-    const heroiAtivo = parts.find(p => p.idHeroi === HEROI_SELECIONADO_GRID_MESA_ID) || parts[0];
-    const focoIdx = Math.min(Math.max(0, Number(m.alvoFocoMesaIdx || 0)), Math.max(0, inimigos.length - 1));
-    const inimFoco = inimigos[focoIdx] || null;
-
-    // Atualiza também a barra superior fixa da Tela Cheia da Mesa Online (#mesa-fullscreen-sticky-hero-stats)
-    const stickyMesa = document.getElementById('mesa-fullscreen-sticky-hero-stats');
-    if (stickyMesa && heroiAtivo) {
-        stickyMesa.innerHTML = `
-            <span style="color:#FDE047;font-weight:900;">${heroiAtivo.nome} (${heroiAtivo.raca || 'Humano'} ${heroiAtivo.classe || 'Guerreiro'} Nv ${heroiAtivo.nivel || 5})</span>
-            <span style="background:#065F46;color:#A7F3D0;padding:2px 6px;border-radius:5px;font-weight:900;">${heroiAtivo.pvAtual}/${heroiAtivo.pvMax} PV</span>
-            <span style="background:#0369A1;color:#E0F2FE;padding:2px 6px;border-radius:5px;font-weight:900;">${heroiAtivo.pmAtual}/${heroiAtivo.pmMax} PM</span>
-            <span style="background:#1E293B;color:#93C5FD;padding:2px 6px;border-radius:5px;font-weight:900;">Def ${heroiAtivo.defesa || 20}</span>
-        `;
-    }
-
-    const seletorTokensMesaHTML = `
-        <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
-            <span style="font-size:10.5px;font-weight:900;color:#93C5FD;">Clique no Personagem:</span>
-            ${parts.map(p => {
-                const ehSel = (sel.tipo === 'HEROI_MESA' && p.idHeroi === HEROI_SELECIONADO_GRID_MESA_ID);
-                return `
-                    <button type="button" class="btn-roll-inline" style="background:${ehSel ? '#15803D' : '#1E293B'};border-color:${ehSel ? '#4ADE80' : '#475569'};font-weight:900;padding:3px 8px;"
-                            onclick="selecionarPersonagemNoPalcoParaAcoesJS('HEROI_MESA', '${p.idHeroi}', 'MESA')">
-                        ${p.nome.slice(0, 11)} (${p.classe ? p.classe.slice(0, 6) : 'Herói'})
-                    </button>
-                `;
-            }).join('')}
-            ${inimigos.map((cr, idx) => {
-                const ehSel = (sel.tipo === 'AMEACA_MESA' && Number(sel.id) === idx);
-                return `
-                    <button type="button" class="btn-roll-inline" style="background:${ehSel ? '#991B1B' : '#1E293B'};border-color:${idx === focoIdx ? '#FACC15' : '#EF4444'};font-weight:900;padding:3px 8px;"
-                            onclick="selecionarPersonagemNoPalcoParaAcoesJS('AMEACA_MESA', ${idx}, 'MESA')">
-                        ${cr.rotulo} ${cr.nome.slice(0, 12)} (${Math.max(0, cr.pvAtual)}/${cr.pvMax})
-                    </button>
-                `;
-            }).join('')}
-        </div>
-    `;
-
-    if (sel.tipo === 'AMEACA_MESA' && inimFoco) {
-        box.innerHTML = `
-            <div class="t20-clicked-char-dock">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid rgba(250,204,21,0.3);">
-                    ${seletorTokensMesaHTML}
-                    <div style="font-size:11px;color:#FCA5A5;font-weight:900;">
-                        Ações Possíveis de ${inimFoco.nome} (ND ${inimFoco.nd} · Def ${inimFoco.defesa} · Atq +${inimFoco.ataque} · Dano ${inimFoco.danoMedio})
-                    </div>
-                </div>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                    <button type="button" class="t20-action-chip-btn" style="background:#7F1D1D;border-color:#FACC15;"
-                            onclick="executarTurnoDoChefeMesaOnlineJS('FOCO_TANQUE');dispararAnimacaoCoreografadaPalco2DJS({tipo:'ANIM_INIMIGO_GARRAS_MORDIDA',ladoAlvo:'HEROI',origem:{gx:${inimFoco.gx||5},gy:${inimFoco.gy||2}},destino:{gx:${heroiAtivo?heroiAtivo.gx:2},gy:${heroiAtivo?heroiAtivo.gy:2}},label:'Ataque: ${inimFoco.nome.slice(0,16)}'})">
-                        Ataque Principal (${inimFoco.ataquesTexto ? inimFoco.ataquesTexto.slice(0, 32) : '+' + inimFoco.ataque})
-                    </button>
-                    <button type="button" class="t20-action-chip-btn" style="background:#9A3412;border-color:#FDE047;"
-                            onclick="executarTurnoDoChefeMesaOnlineJS('AREA_GRUPO');dispararAnimacaoCoreografadaPalco2DJS({tipo:'ANIM_INIMIGO_SOPRO',ladoAlvo:'HEROI',origem:{gx:${inimFoco.gx||5},gy:${inimFoco.gy||2}},destino:{gx:${heroiAtivo?heroiAtivo.gx:2},gy:${heroiAtivo?heroiAtivo.gy:2}},label:'Sopro/Área: ${inimFoco.nome.slice(0,14)}'})">
-                        Habilidade Especial / Sopro em Área (CD ${inimFoco.cdEfeito || 20})
-                    </button>
-                    <button type="button" class="t20-action-chip-btn" style="background:#450A0A;border-color:#FCA5A5;"
-                            onclick="removerCriaturaDoEncontroMesaOnlineJS(${focoIdx})">
-                        Excluir Esta Ameaça
-                    </button>
-                </div>
-            </div>
-        `;
-        return;
-    }
-
-    if (!heroiAtivo) return;
-    const acoesHeroi = obterRepertorioAcoesCompletasPersonagemMesaJS(heroiAtivo);
-    const botoesHTML = acoesHeroi.map(ac => `
-        <button type="button" class="t20-action-chip-btn" style="background:${ac.cor};"
-                title="${(ac.desc || '').replace(/"/g, '&quot;')}"
-                onclick="executarAcaoEspecificaPersonagemMesaOnlineJS('${heroiAtivo.idHeroi}', '${ac.cod.replace(/'/g, '')}', '${ac.nome.replace(/'/g, '')}', ${ac.custoPM || 0}, '${ac.categoria}', '${(ac.arma || '').replace(/'/g, '')}')">
-            <span>${ac.icone}</span>
-            <span>${ac.nome}</span>
-            ${ac.custoPM > 0 ? `<span style="background:rgba(0,0,0,0.45);padding:1px 4px;border-radius:4px;font-size:9.5px;color:#7DD3FC;">${ac.custoPM}PM</span>` : ''}
-        </button>
-    `).join('');
-
-    box.innerHTML = `
-        <div class="t20-clicked-char-dock">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid rgba(250,204,21,0.3);">
-                ${seletorTokensMesaHTML}
-                <div style="font-size:11px;color:#FDE047;font-weight:900;">
-                    Ações Possíveis de ${heroiAtivo.nome} (${heroiAtivo.raca || 'Humano'} ${heroiAtivo.classe || 'Guerreiro'} Nv ${heroiAtivo.nivel || 5} · ${heroiAtivo.pvAtual}/${heroiAtivo.pvMax} · ${heroiAtivo.pmAtual}/${heroiAtivo.pmMax})
-                </div>
-            </div>
-            <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-                ${botoesHTML}
-            </div>
-        </div>
-    `;
 }
 
 // Garante que sempre que a Arena ou a Mesa Online atualizarem, a barra de ações do personagem clicado também seja renderizada!
@@ -32294,145 +32014,7 @@ function montarAcoesEPassivasHeroiV67JS(st) {
     return { ativas, passivas };
 }
 
-// 5. Repertório Estruturado de Ações Ativas (5 Categorias) + Passivas para CRIATURA / AMEAÇA CONTROLADA PELO USUÁRIO
-function montarAcoesEPassivasCriaturaV67JS(crObj, privFallback) {
-    const ativas = { OFENSIVO: [], DEFENSIVO: [], BUFF: [], DEBUFFS: [], CURA: [] };
-    const passivas = [];
-
-    const nomeCr = (crObj && (crObj.nomeCriatura || crObj.nome)) || (privFallback && privFallback.nomeCriatura) || 'Ameaça';
-    const ataquesTxt = (crObj && (crObj.ataquesResumo || crObj.ataquesTexto)) || (privFallback && privFallback.ataquesResumo) || 'Ataque Corpo a Corpo';
-    const habsTxt = (crObj && (crObj.habilidadesResumo || crObj.habilidadesTexto)) || (privFallback && privFallback.habilidadesResumo) || '';
-    const atqBonus = Number((crObj && crObj.ataque) || (privFallback && privFallback.ataque) || 10);
-    const danoMed = Number((crObj && (crObj.danoMedio || crObj.dano_medio)) || (privFallback && privFallback.danoMedio) || 16);
-    const cdEf = Number((crObj && crObj.cdEfeito) || (privFallback && privFallback.cdEfeito) || 18);
-
-    // Extrair ataques oficiais do texto da ficha
-    const partesAtq = String(ataquesTxt).split(/,|;|\bou\b/i).map(s => s.trim()).filter(s => s.length > 3);
-    if (partesAtq.length === 0) partesAtq.push(`Ataque Principal (+${atqBonus}, dano ${danoMed})`);
-    partesAtq.slice(0, 4).forEach((atk, i) => {
-        ativas.OFENSIVO.push({
-            id: `CRIATURA_ATQ_${i}`,
-            nome: atk.slice(0, 38),
-            icone: /sopro|baforada|cone|fogo|raio/i.test(atk) ? '' : (/arco|besta|disparo|pedra/i.test(atk) ? '' : ''),
-            custoPM: 0,
-            cat: 'OFENSIVO',
-            cor: 'linear-gradient(135deg,#7F1D1D,#DC2626)',
-            desc: `Ataque oficial da criatura (+${atqBonus} no teste, dano médio ${danoMed}).`,
-            danoMult: i === 0 ? 1.0 : 0.9,
-            ehArea: /sopro|cone|área|area|explos/i.test(atk)
-        });
-    });
-
-    // Extrair habilidades especiais do texto (separando ativas nas 5 categorias e passivas no Menu Lateral)
-    const partesHab = String(habsTxt).split(/,|;|\./).map(s => s.trim()).filter(s => s.length > 3);
-    partesHab.forEach((hb, i) => {
-        const ehPassivaCr = /(^rd\s*\d+|redução de dano|imunidade|imune|visão|visao|faro|sentidos|resistência|resistencia|vulnerabilidade|deslocamento|voo|natação|escalada)/i.test(hb);
-        if (ehPassivaCr) {
-            passivas.push({ nome: hb.slice(0, 44), origem: `Passiva de ${nomeCr}`, desc: hb });
-        } else {
-            const cat = classificarCategoriaAcaoAtivaV67JS(hb, 'CRIATURA', hb);
-            const corMap = {
-                OFENSIVO: 'linear-gradient(135deg,#991B1B,#EA580C)',
-                DEFENSIVO: 'linear-gradient(135deg,#1E3A8A,#2563EB)',
-                BUFF: 'linear-gradient(135deg,#92400E,#D97706)',
-                DEBUFFS: 'linear-gradient(135deg,#581C87,#9333EA)',
-                CURA: 'linear-gradient(135deg,#065F46,#10B981)'
-            };
-            const icoMap = { OFENSIVO: '', DEFENSIVO: '', BUFF: '', DEBUFFS: '', CURA: '' };
-            ativas[cat].push({
-                id: `CRIATURA_HAB_${i}`,
-                nome: hb.slice(0, 38),
-                icone: icoMap[cat],
-                custoPM: 0,
-                cat,
-                cor: corMap[cat],
-                desc: `Habilidade especial de ${nomeCr} (CD ${cdEf}).`,
-                danoMult: cat === 'OFENSIVO' ? 1.15 : 0.5,
-                ehArea: /sopro|área|area|aura|cone|onda|tempestade/i.test(hb)
-            });
-        }
-    });
-
-    // Garantir ações táticas de criatura em todas as categorias para controle rico pelo usuário
-    if (ativas.DEFENSIVO.length === 0) {
-        ativas.DEFENSIVO.push({
-            id: 'CRIATURA_DEF_TOTAL',
-            nome: 'Postura Defensiva (+4 Def)',
-            icone: '',
-            custoPM: 0,
-            cat: 'DEFENSIVO',
-            cor: 'linear-gradient(135deg,#1E3A8A,#2563EB)',
-            desc: `${nomeCr} protege seus pontos vitais (+4 na Defesa até o próximo turno).`
-        });
-    }
-    if (ativas.BUFF.length === 0) {
-        ativas.BUFF.push({
-            id: 'CRIATURA_BUFF_RUGIDO',
-            nome: 'Rugido / Fúria Predatória (+2 Atq)',
-            icone: '',
-            custoPM: 0,
-            cat: 'BUFF',
-            cor: 'linear-gradient(135deg,#B45309,#F59E0B)',
-            desc: `${nomeCr} acumula ímpeto feroz para o próximo golpe (+2 Ataque e +15% Dano).`
-        });
-    }
-    if (ativas.DEBUFFS.length === 0) {
-        ativas.DEBUFFS.push({
-            id: 'CRIATURA_DEBUFF_TERROR',
-            nome: `Presença Aterradora (CD ${cdEf})`,
-            icone: '',
-            custoPM: 0,
-            cat: 'DEBUFFS',
-            cor: 'linear-gradient(135deg,#581C87,#9333EA)',
-            desc: `Exige teste de Vontade (CD ${cdEf}) ou deixa o alvo Abalado (-2 em testes).`
-        });
-    }
-    if (ativas.CURA.length === 0) {
-        ativas.CURA.push({
-            id: 'CRIATURA_CURA_FOLEGO',
-            nome: 'Recuperar Fôlego / Regenerar (+15% PV)',
-            icone: '',
-            custoPM: 0,
-            cat: 'CURA',
-            cor: 'linear-gradient(135deg,#065F46,#10B981)',
-            desc: `${nomeCr} regenera parte dos seus Pontos de Vida oficiais.`
-        });
-    }
-
-    // Adiciona ficha resumida oficial nas passivas
-    const fort = Number((crObj && crObj.fortitude) || (privFallback && privFallback.fortitude) || 8);
-    const refl = Number((crObj && crObj.reflexos) || (privFallback && privFallback.reflexos) || 8);
-    const vont = Number((crObj && crObj.vontade) || (privFallback && privFallback.vontade) || 6);
-    passivas.unshift({
-        nome: `Estatísticas Oficiais (100% Livro — Sem Redução)`,
-        origem: nomeCr,
-        desc: `Defesa ${crObj ? crObj.defesa : (privFallback ? privFallback.defesa : 20)} | Ataque +${atqBonus} | Dano Médio ${danoMed} | Fort +${fort} / Ref +${refl} / Von +${vont} | CD ${cdEf}`
-    });
-
-    return { ativas, passivas };
-}
-
 // 6. Menu Lateral Retrátil de Habilidades Passivas (Arena e Mesa Online, Normal e Tela Cheia)
-function garantirDrawerPassivasDOMJS() {
-    let drawer = document.getElementById('t20-passives-side-drawer');
-    if (!drawer) {
-        drawer = document.createElement('div');
-        drawer.id = 't20-passives-side-drawer';
-        drawer.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(90deg,#1E1B4B,#0F172A);border-bottom:2px solid #D4AF37;">
-                <div>
-                    <div style="font-size:13.5px;font-weight:900;color:#FACC15;">Habilidades &amp; Poderes Passivos</div>
-                    <div id="t20-passives-drawer-subtitle" style="font-size:10.5px;color:#93C5FD;font-weight:700;">Sempre ativos automaticamente</div>
-                </div>
-                <button type="button" class="btn-roll-inline" style="background:#991B1B;border-color:#FCA5A5;color:#FFF;font-weight:900;padding:4px 9px;" onclick="alternarMenuLateralPassivasJS(null, false)"></button>
-            </div>
-            <div id="t20-passives-drawer-body" style="flex:1;overflow-y:auto;padding:12px;"></div>
-        `;
-        document.body.appendChild(drawer);
-    }
-    return drawer;
-}
-
 function atualizarConteudoMenuLateralPassivasJS(contexto) {
     const drawer = garantirDrawerPassivasDOMJS();
     const body = document.getElementById('t20-passives-drawer-body');
@@ -32479,137 +32061,6 @@ function atualizarConteudoMenuLateralPassivasJS(contexto) {
             <div style="color:#CBD5E1;font-size:11px;">${p.desc}</div>
         </div>
     `).join('') || '<div style="color:#94A3B8;font-size:12px;">Nenhuma habilidade passiva registrada.</div>';
-}
-
-function alternarMenuLateralPassivasJS(contexto, forcarEstado) {
-    if (contexto) window.__PASSIVAS_DRAWER_CONTEXTO_V67__ = contexto;
-    const drawer = garantirDrawerPassivasDOMJS();
-    atualizarConteudoMenuLateralPassivasJS(window.__PASSIVAS_DRAWER_CONTEXTO_V67__);
-    const abrir = (typeof forcarEstado === 'boolean') ? forcarEstado : !drawer.classList.contains('drawer-open');
-    if (abrir) drawer.classList.add('drawer-open');
-    else drawer.classList.remove('drawer-open');
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
-}
-
-// 7. Execução Direta de Habilidade Controlada da CRIATURA pelo Usuário (Arena e Mesa Online)
-function executarHabilidadeControladaCriaturaV67JS(contexto, idxCriatura, acaoId, nomeAcao, catV67, ehArea) {
-    const animCode = obterAnimacaoPropriaCategoriaV67JS(nomeAcao, catV67);
-    try {
-        if (typeof tocarSomPorEfeitoAnimacaoJRPG === 'function') {
-            tocarSomPorEfeitoAnimacaoJRPG(catV67 === 'CURA' ? 'CURA_BUFF' : (catV67 === 'DEFENSIVO' ? 'ESCUDO' : (catV67 === 'DEBUFFS' ? 'MAGIA_TREVAS' : (catV67 === 'BUFF' ? 'BUFF_AURA' : 'IMPACTO_PESADO'))));
-        }
-    } catch(e) {}
-
-    if (contexto === 'MESA' && ESTADO_MESA_ONLINE_ATUAL) {
-        const m = ESTADO_MESA_ONLINE_ATUAL;
-        const cr = (m.listaInimigosMesa || [])[Number(idxCriatura || 0)];
-        const parts = m.participantes || [];
-        const alvoH = parts.find(p => p.idHeroi === HEROI_SELECIONADO_GRID_MESA_ID) || parts[0];
-        if (!cr) return;
-
-        let msg = '';
-        if (catV67 === 'CURA') {
-            const cura = Math.max(8, Math.round(cr.pvMax * 0.15));
-            cr.pvAtual = Math.min(cr.pvMax, cr.pvAtual + cura);
-            msg = `[Criatura Controlada] ${cr.nome} usou ${nomeAcao} e recuperou +${cura} PV (${cr.pvAtual}/${cr.pvMax})!`;
-        } else if (catV67 === 'DEFENSIVO') {
-            cr._bonusDefTempV67 = 4;
-            msg = `[Criatura Controlada] ${cr.nome} assumiu ${nomeAcao} (+4 na Defesa até o próximo turno)!`;
-        } else if (catV67 === 'BUFF') {
-            cr._buffAtqTempV67 = 2;
-            msg = `[Criatura Controlada] ${cr.nome} ativou ${nomeAcao} (+2 Ataque / +15% Dano)!`;
-        } else if (catV67 === 'DEBUFFS') {
-            const cd = Number(cr.cdEfeito || 18);
-            const d20 = Math.floor(Math.random() * 20) + 1;
-            const passou = (d20 + 6) >= cd;
-            msg = `[Criatura Controlada] ${cr.nome} usou ${nomeAcao} (CD ${cd}) em ${alvoH ? alvoH.nome : 'Grupo'}: Resistência d20(${d20})+6=${d20+6} — ${passou ? 'RESISTIU!' : 'FALHOU (Abalado -2)!'}!`;
-        } else {
-            const d20 = Math.floor(Math.random() * 20) + 1;
-            const atqTotal = d20 + Number(cr.ataque || 10) + Number(cr._buffAtqTempV67 || 0);
-            const defAlvo = Number((alvoH && alvoH.defesa) || 20);
-            const danoBruto = Math.max(4, Math.round(Number(cr.danoMedio || 16) * (0.85 + Math.random() * 0.30) * (cr._buffAtqTempV67 ? 1.15 : 1.0)));
-            cr._buffAtqTempV67 = 0;
-            if (ehArea && parts.length > 0) {
-                parts.forEach(p => { p.pvAtual = Math.max(0, p.pvAtual - Math.round(danoBruto * 0.8)); });
-                msg = `[Criatura Controlada] ${cr.nome} disparou ${nomeAcao} em ÁREA causando ${Math.round(danoBruto * 0.8)} de dano ao grupo!`;
-            } else if (alvoH && (d20 === 20 || atqTotal >= defAlvo)) {
-                alvoH.pvAtual = Math.max(0, alvoH.pvAtual - danoBruto);
-                msg = `[Criatura Controlada] ${cr.nome} usou ${nomeAcao} em ${alvoH.nome}: d20(${d20})+${cr.ataque}=${atqTotal} vs Def ${defAlvo} — ACERTOU (${danoBruto} dano)!`;
-            } else {
-                msg = `[Criatura Controlada] ${cr.nome} usou ${nomeAcao} em ${alvoH ? alvoH.nome : 'Herói'}: d20(${d20})+${cr.ataque}=${atqTotal} vs Def ${defAlvo} — ERROU!`;
-            }
-        }
-        if (typeof dispararAnimacaoCoreografadaPalco2DJS === 'function') {
-            dispararAnimacaoCoreografadaPalco2DJS({
-                tipo: animCode,
-                ladoAlvo: (catV67 === 'CURA' || catV67 === 'DEFENSIVO' || catV67 === 'BUFF') ? 'CRIATURA' : 'HEROI',
-                origem: { gx: cr.gx || 6, gy: cr.gy || 2 },
-                destino: (catV67 === 'CURA' || catV67 === 'DEFENSIVO' || catV67 === 'BUFF') ? { gx: cr.gx || 6, gy: cr.gy || 2 } : { gx: alvoH ? alvoH.gx : 2, gy: alvoH ? alvoH.gy : 2 },
-                label: `${cr.nome.slice(0,12)}: ${nomeAcao.slice(0,18)}`
-            });
-        }
-        if (typeof registrarLogMesaOnline === 'function') registrarLogMesaOnline(msg);
-        renderizarMesaOnlineCompletaUI();
-        renderizarPainelAcoesPersonagemClicadoMesaJS();
-        return;
-    }
-
-    // Contexto ARENA
-    if (typeof inicializarArenaVisualSeNecessario === 'function') inicializarArenaVisualSeNecessario();
-    const a = __ARENA_STATE__;
-    if (!a) return;
-    const cr = (a.listaCriaturas || [])[Number(idxCriatura || 0)];
-    const priv = a._privadoCriatura;
-    if (!cr || !priv) return;
-
-    let msgArena = '';
-    if (catV67 === 'CURA') {
-        const cura = Math.max(10, Math.round(cr.pvMax * 0.15));
-        cr.pvAtual = Math.min(cr.pvMax, cr.pvAtual + cura);
-        priv.pvAtual = cr.pvAtual;
-        msgArena = `<strong>[Criatura Controlada]</strong> <strong>${cr.nomeCriatura}</strong> usou <strong>${nomeAcao}</strong> e regenerou <strong>+${cura} PV</strong> (${cr.pvAtual}/${cr.pvMax} PV)!`;
-    } else if (catV67 === 'DEFENSIVO') {
-        cr._bonusDefTempV67 = 4;
-        msgArena = `<strong>[Criatura Controlada]</strong> <strong>${cr.nomeCriatura}</strong> assumiu <strong>${nomeAcao}</strong> (+4 na Defesa até o próximo turno)!`;
-    } else if (catV67 === 'BUFF') {
-        cr._buffAtqTempV67 = 2;
-        msgArena = `<strong>[Criatura Controlada]</strong> <strong>${cr.nomeCriatura}</strong> ativou <strong>${nomeAcao}</strong> (+2 Ataque e +15% Dano no próximo golpe)!`;
-    } else if (catV67 === 'DEBUFFS') {
-        const cd = Number(cr.cdEfeito || priv.cdEfeito || 18);
-        const d20 = Math.floor(Math.random() * 20) + 1;
-        const resH = d20 + 6;
-        const falhou = resH < cd;
-        msgArena = `<strong>[Criatura Controlada]</strong> <strong>${cr.nomeCriatura}</strong> usou <strong>${nomeAcao}</strong> (CD ${cd}): Herói rolou d20(${d20})+6=${resH} — <strong>${falhou ? 'FALHOU (Condição Aplicada!)' : 'RESISTIU!'}</strong>`;
-    } else {
-        const d20 = Math.floor(Math.random() * 20) + 1;
-        const bonusAtq = Number(cr.ataque || priv.ataque || 10) + Number(cr._buffAtqTempV67 || 0);
-        const totalAtq = d20 + bonusAtq;
-        const defH = Number(a.defHeroiBase || 18) + Number(a._bonusDefHeroiTempV67 || 0);
-        const danoBruto = Math.max(4, Math.round(Number(cr.danoMedio || priv.danoMedio || 16) * (0.85 + Math.random() * 0.30) * (cr._buffAtqTempV67 ? 1.15 : 1.0)));
-        cr._buffAtqTempV67 = 0;
-        if (d20 === 20 || totalAtq >= defH) {
-            const danoFinal = d20 === 20 ? Math.round(danoBruto * 1.5) : danoBruto;
-            a.pvHeroi = Math.max(0, a.pvHeroi - danoFinal);
-            msgArena = `<strong>[Criatura Controlada]</strong> <strong>${cr.nomeCriatura}</strong> usou <strong>${nomeAcao}</strong>: d20(${d20})+${bonusAtq}=${totalAtq} vs Def ${defH} — <strong>${d20 === 20 ? 'CRÍTICO!' : 'ACERTOU!'} (${danoFinal} dano oficial)</strong> | Herói: ${a.pvHeroi}/${a.pvHeroiMax} PV`;
-        } else {
-            msgArena = `<strong>[Criatura Controlada]</strong> <strong>${cr.nomeCriatura}</strong> usou <strong>${nomeAcao}</strong>: d20(${d20})+${bonusAtq}=${totalAtq} vs Def ${defH} — <strong>ERROU!</strong>`;
-        }
-    }
-
-    if (typeof dispararAnimacaoCoreografadaPalco2DJS === 'function') {
-        dispararAnimacaoCoreografadaPalco2DJS({
-            tipo: animCode,
-            ladoAlvo: (catV67 === 'CURA' || catV67 === 'DEFENSIVO' || catV67 === 'BUFF') ? 'CRIATURA' : 'HEROI',
-            origem: { gx: cr.gx || 6, gy: cr.gy || 2 },
-            destino: (catV67 === 'CURA' || catV67 === 'DEFENSIVO' || catV67 === 'BUFF') ? { gx: cr.gx || 6, gy: cr.gy || 2 } : (a.posHeroi || { gx: 2, gy: 2 }),
-            label: `${cr.nomeCriatura.slice(0,14)}: ${nomeAcao.slice(0,18)}`
-        });
-    }
-    if (typeof registrarLinhaLogArena === 'function') registrarLinhaLogArena(msgArena);
-    const pill = document.getElementById('arena-fullscreen-live-roll-pill');
-    if (pill) pill.innerHTML = msgArena.replace(/<[^>]+>/g, '').slice(0, 110);
-    if (typeof atualizarPlacarVisualArena === 'function') atualizarPlacarVisualArena();
-    renderizarPainelAcoesPersonagemClicadoArenaJS();
 }
 
 // 8. Execução de Ação Categorizada do HERÓI na Arena com Animação Própria da Categoria
@@ -32666,218 +32117,9 @@ function selecionarCategoriaAcaoV67JS(contexto, novaCat) {
     }
 }
 
-// 10. Override do Dock de Ações da ARENA (v67): Apenas Ativas separadas em 5 Categorias + Botão Menu Lateral de Passivas + Controle de Criaturas!
-function renderizarPainelAcoesPersonagemClicadoArenaJS() {
-    if (typeof __ARENA_STATE__ === 'undefined' || !__ARENA_STATE__) {
-        if (typeof inicializarArenaVisualSeNecessario === 'function') inicializarArenaVisualSeNecessario();
-    }
-    const box = document.getElementById('arena-clicked-character-actions-bar');
-    if (!box || typeof __ARENA_STATE__ === 'undefined' || !__ARENA_STATE__) return;
-
-    const a = __ARENA_STATE__;
-    const st = garantirEstadoFichaParaArena();
-    const sel = window.__PERSONAGEM_CLICADO_ARENA__ || { tipo: 'HEROI', id: 'HEROI_PRINCIPAL' };
-    const listaCriaturas = Array.isArray(a.listaCriaturas) ? a.listaCriaturas : [];
-    const focoIdx = Math.min(Math.max(0, Number(a.alvoFocoIdx || 0)), Math.max(0, listaCriaturas.length - 1));
-    const crFoco = listaCriaturas[focoIdx] || null;
-    const catAtiva = window.__CATEGORIA_ACAO_ARENA_V67__ || 'OFENSIVO';
-
-    const seletorTokensHTML = `
-        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
-            <span style="font-size:10.5px;font-weight:900;color:#93C5FD;">Controlar:</span>
-            <button type="button" class="btn-roll-inline" style="background:${sel.tipo === 'HEROI' ? '#15803D' : '#1E293B'};border-color:${sel.tipo === 'HEROI' ? '#4ADE80' : '#475569'};font-weight:900;padding:3px 8px;" onclick="selecionarPersonagemNoPalcoParaAcoesJS('HEROI', 'HEROI_PRINCIPAL', 'ARENA')">
-                ${st.nome.slice(0, 14)}
-            </button>
-            ${listaCriaturas.map((cr, idx) => `
-                <button type="button" class="btn-roll-inline" style="background:${(sel.tipo === 'AMEACA' && Number(sel.id) === idx) ? '#991B1B' : '#1E293B'};border-color:${(sel.tipo === 'AMEACA' && Number(sel.id) === idx) ? '#FACC15' : '#EF4444'};font-weight:900;padding:3px 8px;" onclick="selecionarPersonagemNoPalcoParaAcoesJS('AMEACA', ${idx}, 'ARENA')">
-                    ${cr.rotulo} ${cr.nomeCriatura.slice(0, 14)} (${Math.max(0, cr.pvAtual)}/${cr.pvMax})
-                </button>
-            `).join('')}
-        </div>
-    `;
-
-    const ehCriaturaControlada = (sel.tipo === 'AMEACA' && crFoco);
-    const dados = ehCriaturaControlada
-        ? montarAcoesEPassivasCriaturaV67JS(crFoco, a._privadoCriatura)
-        : montarAcoesEPassivasHeroiV67JS(st);
-
-    const catsMeta = [
-        { k: 'OFENSIVO', label: 'Ofensivo' },
-        { k: 'DEFENSIVO', label: 'Defensivo' },
-        { k: 'BUFF', label: 'Buff' },
-        { k: 'DEBUFFS', label: 'Debuffs' },
-        { k: 'CURA', label: 'Cura' }
-    ];
-
-    const tabsHTML = catsMeta.map(c => `
-        <button type="button" class="t20-v67-cat-btn ${catAtiva === c.k ? 'cat-active-' + c.k : ''}"
-                onclick="selecionarCategoriaAcaoV67JS('ARENA', '${c.k}')">
-            <span>${c.label}</span>
-            <span class="t20-v67-cat-count">${(dados.ativas[c.k] || []).length}</span>
-        </button>
-    `).join('');
-
-    const listaAcoesCat = dados.ativas[catAtiva] || [];
-    const armaNome = (st.arma && st.arma.nome) ? st.arma.nome.replace(/'/g, '') : 'Espada Longa';
-
-    const cardsHTML = listaAcoesCat.map(ac => {
-        const nmSafe = String(ac.nome || '').replace(/'/g, '');
-        const idSafe = String(ac.id || '').replace(/'/g, '');
-        const onClickCode = ehCriaturaControlada
-            ? `executarHabilidadeControladaCriaturaV67JS('ARENA', ${focoIdx}, '${idSafe}', '${nmSafe}', '${catAtiva}', ${Boolean(ac.ehArea)})`
-            : `executarAcaoCategorizadaHeroiArenaV67JS('${idSafe}', '${nmSafe}', '${catAtiva}', '${armaNome}')`;
-        return `
-            <button type="button" class="t20-v67-action-card" style="background:${ac.cor};" title="${String(ac.desc || '').replace(/"/g, '&quot;')}" onclick="${onClickCode}">
-                <span>${ac.icone}</span>
-                <span>${ac.nome}</span>
-                ${ac.custoPM > 0 ? `<span class="t20-v67-pm-badge">${ac.custoPM} PM</span>` : ''}
-            </button>
-        `;
-    }).join('') || '<span style="color:#94A3B8;font-size:11.5px;">Nenhuma ação ativa nesta categoria.</span>';
-
-    box.innerHTML = `
-        <div class="t20-clicked-char-dock">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-                ${seletorTokensHTML}
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                    <span style="font-size:10.5px;color:${ehCriaturaControlada ? '#FCA5A5' : '#FDE047'};font-weight:900;">
-                        ${ehCriaturaControlada ? `Controlando ${crFoco.nomeCriatura} (ND ${crFoco.ndTexto} · 100% Stats Oficiais — Toque no grid p/ mover!)` : `${st.nome} (Ativas em destaque)`}
-                    </span>
-                    <button type="button" class="t20-passives-toggle-btn" onclick="alternarMenuLateralPassivasJS('ARENA')">
-                        Passivas (${dados.passivas.length})
-                    </button>
-                </div>
-            </div>
-            <div class="t20-v67-cat-tabs">${tabsHTML}</div>
-            <div class="t20-v67-actions-grid">${cardsHTML}</div>
-        </div>
-    `;
-
-    // Atualiza o drawer lateral se estiver aberto
-    const dr = document.getElementById('t20-passives-side-drawer');
-    if (dr && dr.classList.contains('drawer-open')) atualizarConteudoMenuLateralPassivasJS('ARENA');
-}
-
-// 11. Override do Dock de Ações da MESA ONLINE (v67): Apenas Ativas em 5 Categorias + Menu Lateral de Passivas + Controle Direto de Criaturas!
-function renderizarPainelAcoesPersonagemClicadoMesaJS() {
-    if (!ESTADO_MESA_ONLINE_ATUAL && typeof criarEstadoInicialMesaOnline === 'function') {
-        ESTADO_MESA_ONLINE_ATUAL = criarEstadoInicialMesaOnline('VALKARIA-2026');
-    }
-    const box = document.getElementById('mesa-clicked-character-actions-bar');
-    if (!box || !ESTADO_MESA_ONLINE_ATUAL) return;
-
-    const m = ESTADO_MESA_ONLINE_ATUAL;
-    const parts = m.participantes || [];
-    const inimigos = m.listaInimigosMesa || [];
-    if (!HEROI_SELECIONADO_GRID_MESA_ID && parts[0]) HEROI_SELECIONADO_GRID_MESA_ID = parts[0].idHeroi;
-
-    const sel = window.__PERSONAGEM_CLICADO_MESA__ || { tipo: 'HEROI_MESA', id: HEROI_SELECIONADO_GRID_MESA_ID };
-    const heroiAtivo = parts.find(p => p.idHeroi === HEROI_SELECIONADO_GRID_MESA_ID) || parts[0];
-    const focoIdx = Math.min(Math.max(0, Number(m.alvoFocoMesaIdx || 0)), Math.max(0, inimigos.length - 1));
-    const inimFoco = inimigos[focoIdx] || null;
-    const catAtiva = window.__CATEGORIA_ACAO_MESA_V67__ || 'OFENSIVO';
-
-    const stickyMesa = document.getElementById('mesa-fullscreen-sticky-hero-stats');
-    if (stickyMesa) {
-        const ehCr = (sel.tipo === 'AMEACA_MESA' && inimFoco);
-        stickyMesa.innerHTML = ehCr
-            ? `<span style="color:#FCA5A5;font-weight:900;">Controlando ${inimFoco.nome} (ND ${inimFoco.nd} · 100% Oficial)</span>
-               <span style="background:#7F1D1D;color:#FECACA;padding:2px 6px;border-radius:5px;font-weight:900;">${inimFoco.pvAtual}/${inimFoco.pvMax} PV</span>
-               <span style="background:#1E293B;color:#93C5FD;padding:2px 6px;border-radius:5px;font-weight:900;">Def ${inimFoco.defesa}</span>`
-            : (heroiAtivo ? `<span style="color:#FDE047;font-weight:900;">${heroiAtivo.nome} (${heroiAtivo.classe || 'Herói'})</span>
-               <span style="background:#065F46;color:#A7F3D0;padding:2px 6px;border-radius:5px;font-weight:900;">${heroiAtivo.pvAtual}/${heroiAtivo.pvMax} PV</span>
-               <span style="background:#0369A1;color:#E0F2FE;padding:2px 6px;border-radius:5px;font-weight:900;">${heroiAtivo.pmAtual}/${heroiAtivo.pmMax} PM</span>` : '');
-    }
-
-    const seletorTokensMesaHTML = `
-        <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">
-            <span style="font-size:10.5px;font-weight:900;color:#93C5FD;">Controlar:</span>
-            ${parts.map(p => {
-                const ehSel = (sel.tipo === 'HEROI_MESA' && p.idHeroi === HEROI_SELECIONADO_GRID_MESA_ID);
-                return `<button type="button" class="btn-roll-inline" style="background:${ehSel ? '#15803D' : '#1E293B'};border-color:${ehSel ? '#4ADE80' : '#475569'};font-weight:900;padding:3px 7px;" onclick="selecionarPersonagemNoPalcoParaAcoesJS('HEROI_MESA', '${p.idHeroi}', 'MESA')">${p.nome.slice(0, 11)}</button>`;
-            }).join('')}
-            ${inimigos.map((cr, idx) => {
-                const ehSel = (sel.tipo === 'AMEACA_MESA' && Number(sel.id) === idx);
-                return `<button type="button" class="btn-roll-inline" style="background:${ehSel ? '#991B1B' : '#1E293B'};border-color:${ehSel ? '#FACC15' : '#EF4444'};font-weight:900;padding:3px 7px;" onclick="selecionarPersonagemNoPalcoParaAcoesJS('AMEACA_MESA', ${idx}, 'MESA')">${cr.rotulo} ${cr.nome.slice(0, 11)} (${Math.max(0, cr.pvAtual)}/${cr.pvMax})</button>`;
-            }).join('')}
-        </div>
-    `;
-
-    const ehCriaturaControlada = (sel.tipo === 'AMEACA_MESA' && inimFoco);
-    let dados;
-    if (ehCriaturaControlada) {
-        dados = montarAcoesEPassivasCriaturaV67JS(inimFoco, null);
-    } else {
-        const ativasH = { OFENSIVO: [], DEFENSIVO: [], BUFF: [], DEBUFFS: [], CURA: [] };
-        const acoesBase = (heroiAtivo && typeof obterRepertorioAcoesCompletasPersonagemMesaJS === 'function')
-            ? obterRepertorioAcoesCompletasPersonagemMesaJS(heroiAtivo) : [];
-        acoesBase.forEach(ac => {
-            const cat = classificarCategoriaAcaoAtivaV67JS(ac.nome, ac.categoria, ac.desc);
-            ativasH[cat].push({ id: ac.cod, nome: ac.nome, icone: ac.icone, custoPM: ac.custoPM || 0, cat, cor: ac.cor, desc: ac.desc || '', arma: ac.arma || '' });
-        });
-        if (ativasH.DEFENSIVO.length === 0) ativasH.DEFENSIVO.push({ id: 'DEFESA_TOTAL', nome: 'Defesa Total (+4 Def)', icone: '', custoPM: 0, cat: 'DEFENSIVO', cor: 'linear-gradient(135deg,#1E3A8A,#2563EB)', desc: '+4 Defesa até o próximo turno.' });
-        if (ativasH.BUFF.length === 0) ativasH.BUFF.push({ id: 'BUFF_INSPIRACAO', nome: 'Inspirar / Foco Tático (+2 Atq)', icone: '', custoPM: 1, cat: 'BUFF', cor: 'linear-gradient(135deg,#B45309,#F59E0B)', desc: 'Concede bônus de ataque para o grupo.' });
-        if (ativasH.DEBUFFS.length === 0) ativasH.DEBUFFS.push({ id: 'DEBUFF_DERRUBAR', nome: 'Derrubar / Fintar (-5 Def)', icone: '', custoPM: 0, cat: 'DEBUFFS', cor: 'linear-gradient(135deg,#581C87,#9333EA)', desc: 'Aplica condição tática no inimigo.' });
-        if (ativasH.CURA.length === 0) ativasH.CURA.push({ id: 'CURA_POCAO', nome: 'Poção de Cura (+PV)', icone: '', custoPM: 0, cat: 'CURA', cor: 'linear-gradient(135deg,#065F46,#10B981)', desc: 'Recupera PV imediatamente.' });
-        dados = { ativas: ativasH, passivas: [{ nome: 'Passivas da Ficha', origem: heroiAtivo ? heroiAtivo.classe : 'Herói', desc: 'Traços raciais e poderes passivos aplicados automaticamente.' }] };
-    }
-
-    const catsMeta = [
-        { k: 'OFENSIVO', label: 'Ofensivo' },
-        { k: 'DEFENSIVO', label: 'Defensivo' },
-        { k: 'BUFF', label: 'Buff' },
-        { k: 'DEBUFFS', label: 'Debuffs' },
-        { k: 'CURA', label: 'Cura' }
-    ];
-    const tabsHTML = catsMeta.map(c => `
-        <button type="button" class="t20-v67-cat-btn ${catAtiva === c.k ? 'cat-active-' + c.k : ''}"
-                onclick="selecionarCategoriaAcaoV67JS('MESA', '${c.k}')">
-            <span>${c.label}</span>
-            <span class="t20-v67-cat-count">${(dados.ativas[c.k] || []).length}</span>
-        </button>
-    `).join('');
-
-    const listaAcoesCat = dados.ativas[catAtiva] || [];
-    const cardsHTML = listaAcoesCat.map(ac => {
-        const nmSafe = String(ac.nome || '').replace(/'/g, '');
-        const idSafe = String(ac.id || '').replace(/'/g, '');
-        const onClickCode = ehCriaturaControlada
-            ? `executarHabilidadeControladaCriaturaV67JS('MESA', ${focoIdx}, '${idSafe}', '${nmSafe}', '${catAtiva}', ${Boolean(ac.ehArea)})`
-            : `executarAcaoEspecificaPersonagemMesaOnlineJS('${heroiAtivo ? heroiAtivo.idHeroi : ''}', '${idSafe}', '${nmSafe}', ${ac.custoPM || 0}, '${catAtiva}', '${String(ac.arma || '').replace(/'/g, '')}')`;
-        return `
-            <button type="button" class="t20-v67-action-card" style="background:${ac.cor};" title="${String(ac.desc || '').replace(/"/g, '&quot;')}" onclick="${onClickCode}">
-                <span>${ac.icone}</span>
-                <span>${ac.nome}</span>
-                ${ac.custoPM > 0 ? `<span class="t20-v67-pm-badge">${ac.custoPM} PM</span>` : ''}
-            </button>
-        `;
-    }).join('');
-
-    box.innerHTML = `
-        <div class="t20-clicked-char-dock">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-                ${seletorTokensMesaHTML}
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                    <span style="font-size:10.5px;color:${ehCriaturaControlada ? '#FCA5A5' : '#FDE047'};font-weight:900;">
-                        ${ehCriaturaControlada ? `Controlando ${inimFoco.nome} (Toque no grid p/ mover!)` : (heroiAtivo ? `${heroiAtivo.nome} (Ativas em destaque)` : '')}
-                    </span>
-                    <button type="button" class="t20-passives-toggle-btn" onclick="alternarMenuLateralPassivasJS('MESA')">
-                        Passivas (${dados.passivas.length})
-                    </button>
-                </div>
-            </div>
-            <div class="t20-v67-cat-tabs">${tabsHTML}</div>
-            <div class="t20-v67-actions-grid">${cardsHTML}</div>
-        </div>
-    `;
-
-    const dr = document.getElementById('t20-passives-side-drawer');
-    if (dr && dr.classList.contains('drawer-open')) atualizarConteudoMenuLateralPassivasJS('MESA');
-}
-
 // 12. Permitir mover a CRIATURA CONTROLADA ao clicar no Grid da Arena ou da Mesa Online!
 const __MOVER_ARENA_ORIG_V66__ = (typeof moverHeroiParaCelulaGridArenaJS === 'function') ? moverHeroiParaCelulaGridArenaJS : null;
-function moverHeroiParaCelulaGridArenaJS(gx, gy) {
+moverHeroiParaCelulaGridArenaJS = function(gx, gy) {
     const sel = window.__PERSONAGEM_CLICADO_ARENA__;
     if (sel && sel.tipo === 'AMEACA' && typeof __ARENA_STATE__ !== 'undefined' && __ARENA_STATE__) {
         const a = __ARENA_STATE__;
@@ -32904,10 +32146,10 @@ function moverHeroiParaCelulaGridArenaJS(gx, gy) {
         }
     }
     if (__MOVER_ARENA_ORIG_V66__) return __MOVER_ARENA_ORIG_V66__(gx, gy);
-}
+};
 
 const __MOVER_MESA_ORIG_V66__ = (typeof clicarCelulaGrid2DMesaOnlineJS === 'function') ? clicarCelulaGrid2DMesaOnlineJS : null;
-function clicarCelulaGrid2DMesaOnlineJS(gx, gy) {
+clicarCelulaGrid2DMesaOnlineJS = function(gx, gy) {
     const sel = window.__PERSONAGEM_CLICADO_MESA__;
     if (sel && sel.tipo === 'AMEACA_MESA' && ESTADO_MESA_ONLINE_ATUAL) {
         const cr = (ESTADO_MESA_ONLINE_ATUAL.listaInimigosMesa || [])[Number(sel.id || 0)];
@@ -32932,7 +32174,7 @@ function clicarCelulaGrid2DMesaOnlineJS(gx, gy) {
         }
     }
     if (__MOVER_MESA_ORIG_V66__) return __MOVER_MESA_ORIG_V66__(gx, gy);
-}
+};
 
 // Exports globais v67
 window.ehHabilidadePassivaT20JS = ehHabilidadePassivaT20JS;
@@ -33017,24 +32259,6 @@ function garantirDrawerPassivasDOMJS() {
         host.appendChild(drawer);
     }
     return drawer;
-}
-
-function alternarMenuLateralPassivasJS(contexto, forcarEstado) {
-    if (contexto) window.__PASSIVAS_DRAWER_CONTEXTO_V67__ = contexto;
-    const drawer = garantirDrawerPassivasDOMJS();
-    const backdrop = document.getElementById('t20-passives-backdrop');
-    if (typeof atualizarConteudoMenuLateralPassivasJS === 'function') {
-        atualizarConteudoMenuLateralPassivasJS(window.__PASSIVAS_DRAWER_CONTEXTO_V67__);
-    }
-    const abrir = (typeof forcarEstado === 'boolean') ? forcarEstado : !drawer.classList.contains('drawer-open');
-    if (abrir) {
-        drawer.classList.add('drawer-open');
-        if (backdrop) backdrop.classList.add('drawer-open');
-    } else {
-        drawer.classList.remove('drawer-open');
-        if (backdrop) backdrop.classList.remove('drawer-open');
-    }
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
 }
 
 // --- 2. PARSER LIMPO DE AÇÕES DE CRIATURAS (SEM CORTES CONFUSOS NO MEIO DE PARÊNTESES) ---
@@ -33680,31 +32904,6 @@ function montarHtmlBarraVTTV68JS(contexto, alvoObj) {
                 ${vtt.ultimoDadoVTT ? `<span style="font-size:10px;font-weight:900;color:#4ADE80;margin-left:3px;">${vtt.ultimoDadoVTT}</span>` : ''}
             </div>
         </div>
-    `;
-}
-
-function renderizarCardHabilidadePolidoV68JS(ac, onClickCode) {
-    const bgIconPorCat = {
-        OFENSIVO: 'linear-gradient(135deg,#991B1B,#DC2626)',
-        DEFENSIVO: 'linear-gradient(135deg,#1E3A8A,#2563EB)',
-        BUFF: 'linear-gradient(135deg,#B45309,#EAB308)',
-        DEBUFFS: 'linear-gradient(135deg,#581C87,#9333EA)',
-        CURA: 'linear-gradient(135deg,#065F46,#10B981)'
-    };
-    const p1 = ac.metaPill1 || (ac.cat === 'OFENSIVO' ? 'Ação Padrão' : (ac.cat === 'CURA' ? 'Recuperação' : ac.cat));
-    const p2 = ac.metaPill2 || '';
-    return `
-        <button type="button" class="t20-v68-skill-card" title="${String(ac.desc || '').replace(/"/g, '&quot;')}" onclick="${onClickCode}">
-            <div class="t20-v68-skill-icon" style="background:${bgIconPorCat[ac.cat] || bgIconPorCat.OFENSIVO};">${ac.icone || ''}</div>
-            <div class="t20-v68-skill-body">
-                <div class="t20-v68-skill-title">${ac.nome}</div>
-                <div class="t20-v68-skill-meta">
-                    <span class="t20-v68-pill ${ac.cat === 'OFENSIVO' ? 't20-v68-pill-atk' : (ac.cat === 'DEBUFFS' ? 't20-v68-pill-cd' : (ac.cat === 'CURA' ? 't20-v68-pill-heal' : ''))}">${p1}</span>
-                    ${p2 ? `<span class="t20-v68-pill">${p2}</span>` : ''}
-                    ${ac.custoPM > 0 ? `<span class="t20-v68-pill t20-v68-pill-pm">${ac.custoPM} PM</span>` : ''}
-                </div>
-            </div>
-        </button>
     `;
 }
 
@@ -37049,7 +36248,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
             <ellipse cx="32" cy="32" rx="2.2" ry="4.2" fill="#E3BE6D"/>
         </svg>
         <div>
-            <h1>Códice de Arton <button type="button" id="btn-sobre-build-v150" onclick="if(typeof abrirModalSobreBuildV150JS==='function')abrirModalSobreBuildV150JS()" title="Clique para ver detalhes, data de compilação e contagem das 9 abas desta Build" style="cursor:pointer;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(201,155,66,0.55);background:rgba(15,23,42,0.82);color:#FDE68A;vertical-align:middle;-webkit-text-fill-color:#FDE68A;">v153.7 ⓘ</button></h1>
+            <h1>Códice de Arton <button type="button" id="btn-sobre-build-v150" onclick="if(typeof abrirModalSobreBuildV150JS==='function')abrirModalSobreBuildV150JS()" title="Clique para ver detalhes, data de compilação e contagem das 9 abas desta Build" style="cursor:pointer;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(201,155,66,0.55);background:rgba(15,23,42,0.82);color:#FDE68A;vertical-align:middle;-webkit-text-fill-color:#FDE68A;">v154.0 ⓘ</button></h1>
             <div class="subtitle">Teste_Bloco1B · Humano Bardo Nv. 5 · Tormenta20 Jogo do Ano · Catálogo #e24590de</div>
         </div>
     </div>
@@ -39883,5 +39082,5 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
     <button id="btn-tab-mestre" data-tab-target="tab-mestre" type="button" class="nav-btn " onclick="mostrarAba('tab-mestre');if(typeof renderizarAbaMestreV148JS==='function')renderizarAbaMestreV148JS();"><span>Mestre</span></button>
     <button id="btn-tab-conta" data-tab-target="tab-conta" type="button" class="nav-btn " onclick="mostrarAba('tab-conta');if(typeof renderizarAbaContaT20JS==='function')renderizarAbaContaT20JS();"><span>Conta</span></button>
 </nav>
-<script>(function(){if(!('serviceWorker' in navigator))return;window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').then(function(reg){reg.addEventListener('updatefound',function(){var nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',function(){if(nw.state==='installed'&&navigator.serviceWorker.controller){var b=document.createElement('button');b.textContent='Nova versão do Códice (v153.7) disponível — toque para atualizar';b.style.cssText='position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:9999;background:#B45309;color:#FFFBEB;border:1px solid #FDE68A;padding:10px 16px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.55);';b.onclick=function(){window.location.reload();};document.body.appendChild(b);}});});}).catch(function(){});});})();</script></body>
+<script>(function(){if(!('serviceWorker' in navigator))return;window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').then(function(reg){reg.addEventListener('updatefound',function(){var nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',function(){if(nw.state==='installed'&&navigator.serviceWorker.controller){var b=document.createElement('button');b.textContent='Nova versão do Códice (v154.0) disponível — toque para atualizar';b.style.cssText='position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:9999;background:#B45309;color:#FFFBEB;border:1px solid #FDE68A;padding:10px 16px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.55);';b.onclick=function(){window.location.reload();};document.body.appendChild(b);}});});}).catch(function(){});});})();</script></body>
 </html>
