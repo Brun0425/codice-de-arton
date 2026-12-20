@@ -1798,7 +1798,7 @@ details.t20-collapsible > summary {
 
 </style>
 <script>/* Telemetria interna de build (v150) — injetada pelo empacotador */
-window.__CODICE_BUILD_INFO__ = {"app": "Códice de Arton — Tormenta20 JdA v1.3", "version": "v154.9", "release_label": "Códice de Arton v154.9 (Refatoração Final — Apresentação Modular, Guarda [JS-CONST-LET], Artefatos Cap. 8, Itens Vestidos X/4–5, Carapaça JS & tests/test_presentation_spa.py)", "built_at_utc": "2026-12-20T06:02:22.155704+00:00", "catalogo_sha256_curto": "e24590de", "contagens_catalogo": {"Racas": 18, "Classes": 14, "Origens": 35, "Deuses": 20, "Pericias": 29, "Poderes_Classe": 283, "Poderes_Gerais": 162, "Itens": 386, "Magias": 192}, "total_registros_catalogo": 1139, "modulos_js": [{"modulo": "01_core_rules_and_treasure.js", "linhas": 6493, "sha256_curto": "a951a70cc0"}, {"modulo": "02_monte_carlo_and_sheet_ui.js", "linhas": 6300, "sha256_curto": "f6033dc8e2"}, {"modulo": "03_deep_rl_and_tree_ui.js", "linhas": 3504, "sha256_curto": "c56b7d9aee"}, {"modulo": "04_hd2d_sprites_and_audio.js", "linhas": 7015, "sha256_curto": "797b185fb0"}, {"modulo": "05_turn_arena_engine.js", "linhas": 8700, "sha256_curto": "131d9bca9e"}, {"modulo": "06_auth_campanhas_autosave.js", "linhas": 2845, "sha256_curto": "f4e278f4e9"}], "mapa_linhas_js": [{"modulo": "01_core_rules_and_treasure.js", "linha_inicio": 3, "linha_fim": 6499, "linhas": 6497, "offset_conteudo": 4}, {"modulo": "02_monte_carlo_and_sheet_ui.js", "linha_inicio": 6500, "linha_fim": 12804, "linhas": 6305, "offset_conteudo": 5}, {"modulo": "03_deep_rl_and_tree_ui.js", "linha_inicio": 12805, "linha_fim": 16313, "linhas": 3509, "offset_conteudo": 5}, {"modulo": "04_hd2d_sprites_and_audio.js", "linha_inicio": 16314, "linha_fim": 23333, "linhas": 7020, "offset_conteudo": 5}, {"modulo": "05_turn_arena_engine.js", "linha_inicio": 23334, "linha_fim": 32038, "linhas": 8705, "offset_conteudo": 5}, {"modulo": "06_auth_campanhas_autosave.js", "linha_inicio": 32039, "linha_fim": 34888, "linhas": 2850, "offset_conteudo": 5}], "contratos_ok": "8/8", "smoke_etapa1_ok": "6/6", "smoke_etapa2_ok": "8/8", "smoke_etapa3_ok": "5/5", "smoke_etapa4_ok": "5/5", "smoke_etapa5_ok": "5/5", "smoke_etapa6_ok": "5/5", "smoke_etapa7_ok": "6/6", "smoke_etapa8_ok": "6/6", "smoke_etapa8b_ok": "6/6", "smoke_etapa8c_ok": "6/6", "smoke_etapa8d_ok": "6/6", "smoke_cap1_modular_ok": "7/7", "smoke_cap2_modular_ok": "7/7", "smoke_cap3_modular_ok": "7/7", "smoke_cap4_modular_ok": "7/7", "smoke_cap5_modular_ok": "7/7", "smoke_cap7_modular_ok": "7/7", "smoke_cap8_modular_ok": "7/7", "smoke_cap9_modular_ok": "8/8", "smoke_presentation_spa_ok": "7/7", "smoke_persistencia_ok": "5/5", "script_linha_offset": 1799};
+window.__CODICE_BUILD_INFO__ = {"app": "Códice de Arton — Tormenta20 JdA v1.3", "version": "v154.10", "release_label": "Códice de Arton v154.10 (Melhoria Estrutural, Persistência Completa SQLite/Autosave, html_sections, build_guards & Higienização Profunda)", "built_at_utc": "2026-12-20T06:28:18.043895+00:00", "catalogo_sha256_curto": "e24590de", "contagens_catalogo": {"Racas": 18, "Classes": 14, "Origens": 35, "Deuses": 20, "Pericias": 29, "Poderes_Classe": 283, "Poderes_Gerais": 162, "Itens": 386, "Magias": 192}, "total_registros_catalogo": 1139, "modulos_js": [{"modulo": "01_core_rules_and_treasure.js", "linhas": 6493, "sha256_curto": "e14523d460"}, {"modulo": "02_monte_carlo_and_sheet_ui.js", "linhas": 6583, "sha256_curto": "7b4c46bfd8"}, {"modulo": "03_deep_rl_and_tree_ui.js", "linhas": 3504, "sha256_curto": "de5e6b8019"}, {"modulo": "04_hd2d_sprites_and_audio.js", "linhas": 7015, "sha256_curto": "9aaffafc47"}, {"modulo": "05_turn_arena_engine.js", "linhas": 8708, "sha256_curto": "1d3ecee31e"}, {"modulo": "06_auth_campanhas_autosave.js", "linhas": 2845, "sha256_curto": "20a94316f0"}], "mapa_linhas_js": [{"modulo": "01_core_rules_and_treasure.js", "linha_inicio": 3, "linha_fim": 6499, "linhas": 6497, "offset_conteudo": 4}, {"modulo": "02_monte_carlo_and_sheet_ui.js", "linha_inicio": 6500, "linha_fim": 13087, "linhas": 6588, "offset_conteudo": 5}, {"modulo": "03_deep_rl_and_tree_ui.js", "linha_inicio": 13088, "linha_fim": 16596, "linhas": 3509, "offset_conteudo": 5}, {"modulo": "04_hd2d_sprites_and_audio.js", "linha_inicio": 16597, "linha_fim": 23616, "linhas": 7020, "offset_conteudo": 5}, {"modulo": "05_turn_arena_engine.js", "linha_inicio": 23617, "linha_fim": 32329, "linhas": 8713, "offset_conteudo": 5}, {"modulo": "06_auth_campanhas_autosave.js", "linha_inicio": 32330, "linha_fim": 35179, "linhas": 2850, "offset_conteudo": 5}], "contratos_ok": "8/8", "smoke_etapa1_ok": "6/6", "smoke_etapa2_ok": "8/8", "smoke_etapa3_ok": "5/5", "smoke_etapa4_ok": "5/5", "smoke_etapa5_ok": "5/5", "smoke_etapa6_ok": "5/5", "smoke_etapa7_ok": "6/6", "smoke_etapa8_ok": "6/6", "smoke_etapa8b_ok": "6/6", "smoke_etapa8c_ok": "6/6", "smoke_etapa8d_ok": "6/6", "smoke_cap1_modular_ok": "7/7", "smoke_cap2_modular_ok": "7/7", "smoke_cap3_modular_ok": "7/7", "smoke_cap4_modular_ok": "7/7", "smoke_cap5_modular_ok": "7/7", "smoke_cap7_modular_ok": "7/7", "smoke_cap8_modular_ok": "7/7", "smoke_cap9_modular_ok": "8/8", "smoke_presentation_spa_ok": "7/7", "smoke_persistencia_ok": "5/5", "script_linha_offset": 1799};
 
 /* ============================================================================
    MODULE 1/6: 01_core_rules_and_treasure.js
@@ -1824,7 +1824,7 @@ if (typeof window !== 'undefined' && !window.__CODICE_ERROR_GUARD_V150__) {
             } else {
                 prompt('Copie o erro abaixo:', payload);
             }
-        } catch (_e) {}
+        } catch (_e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     };
     window.registrarErroRuntimeV150JS = function(origem, errOrMsg, lineno) {
         try {
@@ -1857,7 +1857,7 @@ if (typeof window !== 'undefined' && !window.__CODICE_ERROR_GUARD_V150__) {
                     `<button type="button" onclick="if(typeof copiarUltimoErroRuntimeV150JS==='function')copiarUltimoErroRuntimeV150JS()" style="margin-left:8px;padding:2px 8px;border-radius:6px;border:1px solid #FDE68A;background:#92400E;color:#FFFBEB;font-size:11px;cursor:pointer;">📋 Copiar Erro</button>` +
                     `<button type="button" onclick="if(typeof abrirModalSobreBuildV150JS==='function')abrirModalSobreBuildV150JS()" style="margin-left:6px;padding:2px 8px;border-radius:6px;border:1px solid #FCA5A5;background:#7F1D1D;color:#FEF2F2;font-size:11px;cursor:pointer;">Ver Diagnóstico</button>`;
             }
-        } catch (_e) {}
+        } catch (_e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     };
     window.addEventListener('error', function(ev) {
         window.registrarErroRuntimeV150JS('window.onerror', (ev && (ev.error || ev.message)) || 'Erro de script', ev && ev.lineno);
@@ -1871,10 +1871,10 @@ if (typeof window !== 'undefined' && !window.__CODICE_ERROR_GUARD_V150__) {
 function mostrarAba(idAba) {
     document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-    var alvo = document.getElementById(idAba);
+    const alvo = document.getElementById(idAba);
     if (alvo) alvo.classList.add('active');
     document.querySelectorAll('[data-tab-target="' + idAba + '"]').forEach(b => b.classList.add('active'));
-    var btn = document.getElementById('btn-' + idAba);
+    const btn = document.getElementById('btn-' + idAba);
     if (btn) btn.classList.add('active');
     if (idAba === 'tab-movimento' && typeof renderizarAbaMovimentoV88JS === 'function') {
         renderizarAbaMovimentoV88JS();
@@ -1895,7 +1895,7 @@ function mostrarAba(idAba) {
 }
 
 function exibirMensagemStatus(msg) {
-    var box = document.getElementById('status-banner-box');
+    const box = document.getElementById('status-banner-box');
     if (box) {
         box.style.display = 'block';
         box.innerHTML = '' + msg;
@@ -7510,7 +7510,7 @@ function _obterSpriteHeroiMapaV121() {
     try {
         let stFicha = (typeof window !== 'undefined' && window.__ULTIMO_ESTADO_FICHA__) ? window.__ULTIMO_ESTADO_FICHA__ : null;
         if (!stFicha && typeof garantirEstadoFichaParaArena === 'function') {
-            try { stFicha = garantirEstadoFichaParaArena(); } catch (_e) {}
+            try { stFicha = garantirEstadoFichaParaArena(); } catch (_e) { if (typeof window !== 'undefined' && typeof window.registrarErroRuntimeV150JS === 'function') window.registrarErroRuntimeV150JS('01_core_rules_and_treasure:L5711', _e); }
         }
         if (typeof construirSpriteSVGHeroiJRPG === 'function') {
             const fakeHero = stFicha || { nome: 'Herói', nivel: 5, raca: { nome: 'Humano' }, classe: { nome: 'Guerreiro' }, arma: { nome: 'Espada Longa' }, poderes: [] };
@@ -7564,7 +7564,7 @@ function obterEstiloMapaArtonV151JS() {
     try {
         const salvo = (typeof localStorage !== 'undefined') ? localStorage.getItem('codice_arton_estilo_mapa_v151') : null;
         if (salvo === 'ATLAS' || salvo === 'PIXEL16') return salvo;
-    } catch (_e) {}
+    } catch (_e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     if (__MAPA_AVENTURA_STATE__ && (__MAPA_AVENTURA_STATE__.estiloMapa === 'ATLAS' || __MAPA_AVENTURA_STATE__.estiloMapa === 'PIXEL16')) {
         return __MAPA_AVENTURA_STATE__.estiloMapa;
     }
@@ -7576,7 +7576,7 @@ function definirEstiloMapaArtonV151JS(novoEstilo) {
     const est = (String(novoEstilo || '').toUpperCase() === 'PIXEL16') ? 'PIXEL16' : 'ATLAS';
     try {
         if (typeof localStorage !== 'undefined') localStorage.setItem('codice_arton_estilo_mapa_v151', est);
-    } catch (_e) {}
+    } catch (_e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     if (!__MAPA_AVENTURA_STATE__) criarEstadoExpedicaoArtonJS('DEHEON', 4);
     __MAPA_AVENTURA_STATE__.estiloMapa = est;
     renderizarAbaMapaAventurasJS();
@@ -9981,8 +9981,8 @@ function executarOtimizadorIAMobileOffline(formData, abaDestinoOpcional) {
     const acharItem = (n) => CATALOGO_T20.itens.find(i => i.nome.toLowerCase() === n.toLowerCase()) || null;
     const atrOvV73Pre = formData.get('_v73_atr_override');
     const livOvV73Pre = formData.get('_v73_livres_override');
-    if (atrOvV73Pre) { try { atrBase = JSON.parse(atrOvV73Pre); } catch(e) {} }
-    if (livOvV73Pre) { try { livres = JSON.parse(livOvV73Pre); } catch(e) {} }
+    if (atrOvV73Pre) { try { atrBase = JSON.parse(atrOvV73Pre); } catch (e) { if (typeof window !== 'undefined' && typeof window.registrarErroRuntimeV150JS === 'function') window.registrarErroRuntimeV150JS('02_monte_carlo_and_sheet_ui:L1684', e); } }
+    if (livOvV73Pre) { try { livres = JSON.parse(livOvV73Pre); } catch (e) { if (typeof window !== 'undefined' && typeof window.registrarErroRuntimeV150JS === 'function') window.registrarErroRuntimeV150JS('02_monte_carlo_and_sheet_ui:L1685', e); } }
     if (typeof normalizarAtributosLivresRacaJS === 'function') {
         livres = normalizarAtributosLivresRacaJS(racaObj, livres, [atribChave, 'CON', 'DES', 'SAB', 'INT', 'FOR', 'CAR']).aplicados;
     }
@@ -13312,7 +13312,290 @@ window.renderizarAbaMovimentoV88JS = renderizarAbaMovimentoV88JS;
  * separadamente o impacto de itens comuns, superiores, mágicos e combinados.
  */
 
-const EQUIPMENT_BENCHMARK_MATRIX = [["Arcanista",1,"Osteon","Cajado arcano",8.2,8.2,0,8.2,0,8.2,0,3.56,3.56,49.5,49.5],["Arcanista",2,"Osteon","Cajado arcano",12.5,14.5,16,14.5,16,14.5,16,5.21,5.21,116.7,143.1],["Arcanista",3,"Osteon","Cajado arcano",20.7,22.7,9.7,22.7,9.7,22.7,9.7,5.76,5.76,191.6,218],["Arcanista",4,"Osteon","Cajado arcano",31.5,31.5,0,31.5,0,31.5,0,7.05,7.3,237.2,237.9],["Arcanista",5,"Osteon","Cajado arcano",64.3,64.3,0,64.3,0,64.3,0,7.6,7.89,380.9,381.8],["Arcanista",6,"Humano","Cajado arcano",120.3,120.3,0,120.3,0,120.3,0,9.83,10.21,552.9,554.1],["Arcanista",7,"Anão","Cajado arcano",124.4,129.9,4.4,129.9,4.4,129.9,4.4,12.9,12.9,603.2,639.4],["Arcanista",8,"Anão","Cajado arcano",153.3,155.3,1.3,155.3,1.3,155.3,1.3,14.45,14.45,697.4,723.8],["Arcanista",9,"Anão","Cajado arcano",167.1,169.1,1.2,169.1,1.2,169.1,1.2,15.25,15.43,750,776.9],["Arcanista",10,"Anão","Cajado arcano",172.8,174.8,1.2,174.8,1.2,174.8,1.2,16.8,17,825.5,852.5],["Arcanista",11,"Anão","Cajado arcano",187,192.5,2.9,192.5,2.9,192.5,2.9,17.6,17.82,880.7,917.5],["Arcanista",12,"Anão","Cajado arcano",191.1,196.6,2.9,198.6,3.9,198.6,3.9,19.65,19.88,940.7,1004],["Arcanista",13,"Anão","Cajado arcano",205.7,213.2,3.6,215.2,4.6,215.2,4.6,20.45,21.71,997,1089.8],["Arcanista",14,"Anão","Cajado arcano",210.1,217.6,3.6,219.6,4.5,219.6,4.5,28.3,37.3,1043,1159],["Arcanista",15,"Anão","Cajado arcano",225.2,232.7,3.3,234.7,4.2,234.7,4.2,31,34.55,1106.5,1206.2],["Arcanista",16,"Anão","Cajado arcano",222.7,230.2,3.4,232.2,4.3,232.2,4.3,38.49,48.51,1133.3,1252.4],["Arcanista",17,"Anão","Cajado arcano",222.8,230.3,3.4,236.3,6.1,236.3,6.1,39.96,50.16,1153.4,1325.8],["Arcanista",18,"Anão","Cajado arcano",242.9,250.4,3.1,252.4,3.9,252.4,3.9,43.03,53.41,1231.9,1359.3],["Arcanista",19,"Anão","Cajado arcano",243,250.5,3.1,252.5,3.9,252.5,3.9,45.44,67.46,1249.4,1411.6],["Arcanista",20,"Anão","Cajado arcano",263.8,271.3,2.8,273.3,3.6,273.3,3.6,48.69,71.11,1330.4,1493.8],["Bárbaro",1,"Osteon","Montante",18.9,18.9,0,18.9,0,18.9,0,6.05,6.05,97.8,97.8],["Bárbaro",2,"Osteon","Montante",33.4,34.2,2.4,33.4,0,34.2,2.4,7.91,7.91,166.9,170.6],["Bárbaro",3,"Osteon","Montante",48.4,49.6,2.5,48.4,0,49.6,2.5,9.01,9.01,237.1,242.6],["Bárbaro",4,"Minotauro","Montante",67.1,68.6,2.2,67.1,0,68.6,2.2,11.12,11.12,326.2,332.9],["Bárbaro",5,"Minotauro","Montante",82.1,84,2.3,82.1,0,84,2.3,12.39,12.39,396.5,405],["Bárbaro",6,"Minotauro","Machado de batalha",88.4,93.7,6,88.4,0,93.7,6,21.58,21.58,446.1,470.1],["Bárbaro",7,"Minotauro","Montante",113.3,123.8,9.3,113.3,0,123.8,9.3,17.37,17.37,550.2,597.5],["Bárbaro",8,"Minotauro","Montante",122.4,133.5,9.1,122.4,0,133.5,9.1,26.42,26.42,609.5,659.6],["Bárbaro",9,"Minotauro","Montante",127.4,144,13,127.4,0,144,13,27.71,27.71,635,709.9],["Bárbaro",10,"Minotauro","Montante",135,152.4,12.9,141.3,4.7,159.5,18.1,29.75,29.75,673.8,784.1],["Bárbaro",11,"Trog","Montante",140,142.6,1.9,153.2,9.4,155.8,11.3,32.97,32.97,703.5,774.6],["Bárbaro",12,"Qareen","Montante",143.9,162.3,12.8,157.2,9.2,177.1,23.1,30.72,30.72,716.8,866.2],["Bárbaro",13,"Qareen","Montante",147.8,147.8,0,174.4,18,174.4,18,31.84,31.84,737.4,856.9],["Bárbaro",14,"Qareen","Montante",153.6,173.1,12.7,188.3,22.6,210.3,36.9,33.71,33.71,769.1,1024.1],["Bárbaro",15,"Qareen","Montante",158.8,178.9,12.7,194.4,22.4,217,36.6,40.58,41.4,806.9,1070.2],["Bárbaro",16,"Qareen","Montante",168.5,189.6,12.5,208.1,23.5,235.7,39.9,47.07,47.94,863.8,1167.9],["Bárbaro",17,"Qareen","Montante",173.9,195.5,12.4,214.3,23.2,242.5,39.4,48.69,56.61,891.7,1216.6],["Bárbaro",18,"Qareen","Montante",181.9,204.5,12.4,231.8,27.4,262,44,51.06,60,933.2,1311.4],["Bárbaro",19,"Qareen","Montante",181.9,204.5,12.4,231.8,27.4,262,44,56.87,66.17,945.3,1324.2],["Bárbaro",20,"Qareen","Montante",184.6,207.5,12.4,234.9,27.2,265.5,43.8,66.46,88.91,977.1,1386],["Bardo",1,"Osteon","Florete",8.2,8.2,0,8.2,0,8.2,0,4.28,4.28,62,62],["Bardo",2,"Osteon","Florete",12.5,14.5,16,14.5,16,14.5,16,5.92,5.92,126.3,152.7],["Bardo",3,"Osteon","Florete",18.7,20.7,10.7,20.7,10.7,20.7,10.7,6.68,6.68,177.8,204.2],["Bardo",4,"Osteon","Florete",21.4,21.4,0,21.4,0,21.4,0,8.43,8.75,218.6,219.5],["Bardo",5,"Osteon","Florete",31.5,31.5,0,31.5,0,31.5,0,9.23,9.6,271.2,272.3],["Bardo",6,"Humano","Florete",84.6,84.6,0,84.6,0,84.6,0,11.82,12.28,420.1,421.5],["Bardo",7,"Humano","Florete",126.2,131.3,4,131.3,4,131.3,4,14.26,14.26,575.8,610.9],["Bardo",8,"Anão","Florete",99.2,101.2,2,101.2,2,101.2,2,17.73,17.73,531.7,558.1],["Bardo",9,"Anão","Florete",150.6,152.6,1.3,152.6,1.3,152.6,1.3,18.81,19.23,700.6,728.2],["Bardo",10,"Anão","Florete",154,156,1.3,156,1.3,156,1.3,23.55,24.09,748.1,776.1],["Bardo",11,"Anão","Florete",168.2,173.7,3.3,173.7,3.3,173.7,3.3,24.87,25.47,800.4,838.4],["Bardo",12,"Anão","Florete",172.1,177.6,3.2,179.6,4.4,179.6,4.4,29.52,30.16,837.2,901.7],["Bardo",13,"Anão","Florete",169.3,176.8,4.4,178.8,5.6,178.8,5.6,36.2,38.28,867,962.3],["Bardo",14,"Anão","Florete",187.6,195.1,4,197.1,5.1,197.1,5.1,38.77,47.99,937.5,1054.2],["Bardo",15,"Anão","Florete",189.4,196.9,4,198.9,5,198.9,5,42.08,46.04,960.6,1061.5],["Bardo",16,"Anão","Florete",208.5,216,3.6,218,4.6,218,4.6,44.65,55.02,1033.1,1153.2],["Bardo",17,"Anão","Florete",212.1,219.6,3.5,225.6,6.4,225.6,6.4,46.47,57.03,1064.9,1238.4],["Bardo",18,"Anão","Florete",232,239.5,3.2,241.5,4.1,241.5,4.1,49.04,59.8,1139.8,1268.3],["Bardo",19,"Anão","Florete",232.3,239.8,3.2,241.8,4.1,241.8,4.1,52.83,75.75,1154.9,1319.9],["Bardo",20,"Anão","Florete",252.9,260.4,3,262.4,3.8,262.4,3.8,55.5,78.86,1232.1,1398.4],["Bucaneiro",1,"Osteon","Pistola",5.1,5.1,0,5.1,0,5.1,0,5.81,5.81,35.2,35.2],["Bucaneiro",2,"Osteon","Pistola",11.9,12.2,2.5,11.9,0,12.2,2.5,7.4,7.4,69.5,70.8],["Bucaneiro",3,"Osteon","Pistola",20.5,21,2.4,20.5,0,21,2.4,8.25,8.25,110.1,112.3],["Bucaneiro",4,"Qareen","Pistola",14,14,0,14,0,14,0,12.77,12.77,92.7,92.7],["Bucaneiro",5,"Qareen","Florete",17,17,0,17,0,17,0,14.09,14.09,113.2,113.2],["Bucaneiro",6,"Qareen","Florete",20,20,0,20,0,20,0,17.51,17.51,134,134],["Bucaneiro",7,"Qareen","Florete",23,23,0,23,0,23,0,21.74,21.74,156.4,156.4],["Bucaneiro",8,"Qareen","Florete",26,26,0,26,0,26,0,24.14,24.14,177.1,177.1],["Bucaneiro",9,"Qareen","Florete",29,29,0,29,0,29,0,25.78,25.78,196,196],["Bucaneiro",10,"Qareen","Florete",32,32,0,32,0,32,0,28.59,28.59,215.6,215.6],["Bucaneiro",11,"Qareen","Florete",35,35,0,35,0,35,0,30.73,30.73,233.8,233.8],["Bucaneiro",12,"Qareen","Florete",38,38,0,38,0,38,0,33.19,33.19,252.7,252.7],["Bucaneiro",13,"Qareen","Florete",41,41,0,41,0,41,0,34.91,34.91,270.2,270.2],["Bucaneiro",14,"Qareen","Florete",44,44,0,44,0,44,0,37.38,37.38,289.1,289.1],["Bucaneiro",15,"Qareen","Florete",47,47,0,47,0,47,0,40.6,41.19,309.5,310.7],["Bucaneiro",16,"Qareen","Florete",50,50,0,50,0,50,0,43.06,43.7,328.4,329.6],["Bucaneiro",17,"Qareen","Florete",53,53,0,53,0,53,0,44.78,52.45,345.8,361.1],["Bucaneiro",18,"Qareen","Florete",56,56,0,56,0,56,0,47.25,55.65,364.7,381.5],["Bucaneiro",19,"Qareen","Florete",59,59,0,59,0,59,0,48.97,57.45,382.1,399.1],["Bucaneiro",20,"Qareen","Florete",62,62,0,62,0,62,0,51.44,70.85,401,439.8],["Caçador",1,"Osteon","Arco longo",6.1,6.1,0,6.1,0,6.1,0,6.56,6.56,41,41],["Caçador",2,"Osteon","Arco longo",13.1,13.5,3.1,13.1,0,13.5,3.1,8.15,8.15,76.6,78.1],["Caçador",3,"Osteon","Arco longo",24.9,25.6,2.8,24.9,0,25.6,2.8,9,9,132,135],["Caçador",4,"Osteon","Azagaia",21.3,21.8,2.3,21.3,0,21.8,2.3,10.85,10.85,122.3,124.6],["Caçador",5,"Minotauro","Cimitarra",24.4,25,2.5,24.4,0,25,2.5,18.92,18.92,153.1,155.9],["Caçador",6,"Qareen","Cimitarra",20,20,0,20,0,20,0,16.64,16.64,135.8,135.8],["Caçador",7,"Qareen","Cimitarra",23,23,0,23,0,23,0,20.96,20.96,158.6,158.6],["Caçador",8,"Qareen","Cimitarra",26,26,0,26,0,26,0,23.18,23.18,179.2,179.2],["Caçador",9,"Qareen","Cimitarra",29,29,0,29,0,29,0,24.64,24.64,198,198],["Caçador",10,"Qareen","Cimitarra",32,32,0,32,0,32,0,26.86,26.86,218.4,218.4],["Caçador",11,"Qareen","Cimitarra",35,35,0,35,0,35,0,28.77,28.77,236.3,236.3],["Caçador",12,"Qareen","Cimitarra",38,38,0,38,0,38,0,31.51,31.51,256.1,256.1],["Caçador",13,"Qareen","Cimitarra",41,41,0,41,0,41,0,33.57,33.57,274.4,274.4],["Caçador",14,"Qareen","Cimitarra",44,44,0,44,0,44,0,35.9,35.9,293.3,293.3],["Caçador",15,"Qareen","Cimitarra",47,47,0,47,0,47,0,38.97,39.57,313.6,314.8],["Caçador",16,"Qareen","Cimitarra",50,50,0,50,0,50,0,41.3,41.92,332.5,333.8],["Caçador",17,"Qareen","Cimitarra",53,53,0,53,0,53,0,42.87,50.54,349.8,365.1],["Caçador",18,"Qareen","Cimitarra",56,56,0,56,0,56,0,45.19,53.6,368.7,385.5],["Caçador",19,"Qareen","Cimitarra",59,59,0,59,0,59,0,46.77,55.24,386,402.9],["Caçador",20,"Qareen","Cimitarra",62,62,0,62,0,62,0,49.09,68.51,404.9,443.8],["Cavaleiro",1,"Osteon","Alabarda",14.1,14.1,0,14.1,0,14.1,0,5.04,5.04,90.2,90.2],["Cavaleiro",2,"Osteon","Alabarda",17.3,17.7,2.3,17.3,0,17.7,2.3,13.84,13.84,225.9,226.4],["Cavaleiro",3,"Osteon","Alabarda",17.3,17.7,2.3,17.3,0,17.7,2.3,21.89,21.89,347.3,347.7],["Cavaleiro",4,"Osteon","Alabarda",17.7,18.2,2.8,17.7,0,18.2,2.8,25.5,25.5,402.4,402.8],["Cavaleiro",5,"Minotauro","Alabarda",19.6,20.1,2.6,19.6,0,20.1,2.6,28.84,28.84,455,455.5],["Cavaleiro",6,"Minotauro","Alabarda",20.1,22.1,10,20.1,0,22.1,10,29.56,29.56,479.9,481.9],["Cavaleiro",7,"Qareen","Alabarda",23,25.2,9.6,23,0,25.2,9.6,30.62,30.62,501.9,504.1],["Cavaleiro",8,"Qareen","Espada longa",26,26,0,26,0,26,0,33.48,33.48,548.3,548.3],["Cavaleiro",9,"Qareen","Alabarda",29,29,0,29,0,29,0,34.55,34.55,572.5,572.5],["Cavaleiro",10,"Qareen","Alabarda",32,32,0,32,0,32,0,36.73,36.73,612.7,612.7],["Cavaleiro",11,"Qareen","Espada longa",35,35,0,35,0,35,0,39.09,39.09,651.6,651.6],["Cavaleiro",12,"Qareen","Espada longa",38,38,0,38,0,38,0,48.34,48.34,793.9,793.9],["Cavaleiro",13,"Qareen","Espada longa",41,41,0,41,0,41,0,49.84,49.84,819.9,819.9],["Cavaleiro",14,"Qareen","Espada longa",44,44,0,44,0,44,0,52.09,52.09,857.3,857.3],["Cavaleiro",15,"Qareen","Espada longa",47,47,0,47,0,47,0,54.1,54.7,890.8,899.9],["Cavaleiro",16,"Qareen","Espada longa",50,50,0,50,0,50,0,56.35,56.99,928.2,937.8],["Cavaleiro",17,"Qareen","Espada longa",53,53,0,53,0,53,0,57.85,65.53,954.2,1069.4],["Cavaleiro",18,"Qareen","Espada longa",56,56,0,56,0,56,0,60.1,68.53,991.5,1118],["Cavaleiro",19,"Qareen","Espada longa",59,59,0,59,0,59,0,61.6,70.11,1017.6,1145.2],["Cavaleiro",20,"Qareen","Espada longa",62,62,0,62,0,62,0,63.86,83.37,1054.9,1347.6],["Clérigo",1,"Osteon","Maça",5,5,0,5,0,5,0,5.51,5.51,92.7,92.7],["Clérigo",2,"Osteon","Maça",6,8,33.3,8,33.3,8,33.3,7.18,7.18,490.4,499.8],["Clérigo",3,"Osteon","Maça",11,13,18.2,13,18.2,13,18.2,8.43,8.43,621.9,631.3],["Clérigo",4,"Osteon","Maça",12,12,0,12,0,12,0,9.96,10.34,800.2,802.1],["Clérigo",5,"Osteon","Maça",36.6,36.6,0,36.6,0,36.6,0,11.27,11.72,1079.2,1081.4],["Clérigo",6,"Anão","Maça",37.5,37.5,0,37.5,0,37.5,0,15.73,16.4,1192.9,1196.2],["Clérigo",7,"Anão","Maça",100,105.3,5.3,105.3,5.3,105.3,5.3,19.37,19.37,1401.1,1413.2],["Clérigo",8,"Anão","Maça",112.3,114.3,1.8,114.3,1.8,114.3,1.8,21.59,21.59,1481.8,1491.2],["Clérigo",9,"Anão","Maça",42.5,44.5,4.7,44.5,4.7,44.5,4.7,23.06,23.53,1556.5,1568.2],["Clérigo",10,"Anão","Maça",39.4,41.4,5.1,41.4,5.1,41.4,5.1,28.36,28.88,1624.6,1636.6],["Clérigo",11,"Anão","Maça",39.4,44.9,14,44.9,14,44.9,14,34.44,35.1,1762.5,1778],["Clérigo",12,"Anão","Maça",44.3,49.8,12.4,51.8,16.9,51.8,16.9,37.28,37.99,1826.7,1851.9],["Clérigo",13,"Anão","Maça",62.2,69.7,12.1,71.7,15.3,71.7,15.3,39.37,41.67,1959.1,2001.5],["Clérigo",14,"Anão","Maça",191.4,198.9,3.9,200.9,5,200.9,5,43.85,53.31,2115.3,2193.5],["Clérigo",15,"Anão","Maça",199.5,207,3.8,209,4.8,209,4.8,53.16,57.53,2275.9,2328.7],["Clérigo",16,"Anão","Maça",71.5,79,10.5,81,13.3,81,13.3,57.42,68.12,2225.2,2309.7],["Clérigo",17,"Anão","Maça",74.5,82,10.1,88,18.1,88,18.1,60.05,70.97,2349.4,2453.8],["Clérigo",18,"Anão","Maça",78.2,85.7,9.6,87.7,12.1,87.7,12.1,63.43,74.57,2399.7,2489.1],["Clérigo",19,"Anão","Maça",81.4,88.9,9.2,90.9,11.7,90.9,11.7,66.06,89.86,2523,2675.7],["Clérigo",20,"Anão","Maça",84.6,92.1,8.9,94.1,11.2,94.1,11.2,69.44,93.73,2572.9,2728],["Druida",1,"Osteon","Cimitarra",3.9,3.9,0,3.9,0,3.9,0,5.92,5.92,93.3,93.3],["Druida",2,"Osteon","Cimitarra",6,8,33.3,8,33.3,8,33.3,7.56,7.56,491.2,500.6],["Druida",3,"Osteon","Bordão",53.3,54.8,2.8,54.8,2.8,54.8,2.8,8.77,8.77,655.8,664.8],["Druida",4,"Osteon","Bordão",67.4,67.4,0,67.4,0,67.4,0,10.93,11.31,739.2,741.1],["Druida",5,"Osteon","Bordão",74.6,74.6,0,74.6,0,74.6,0,11.83,12.27,863.8,866],["Druida",6,"Anão","Bordão",99.7,99.7,0,99.7,0,99.7,0,14.82,15.48,1060.3,1063.7],["Druida",7,"Anão","Bordão",101.3,106.4,5,106.4,5,106.4,5,20.23,20.23,1090.3,1102.1],["Druida",8,"Anão","Bordão",112.4,114.2,1.6,114.2,1.6,114.2,1.6,24.95,24.95,1230.3,1239.6],["Druida",9,"Anão","Bordão",125.2,127.1,1.5,127.1,1.5,127.1,1.5,27.76,28.31,1284,1296.1],["Druida",10,"Anão","Bordão",71.4,73.4,2.8,73.4,2.8,73.4,2.8,35.13,35.73,1385.3,1397.8],["Druida",11,"Anão","Bordão",79.4,84.9,6.9,84.9,6.9,84.9,6.9,37.38,38.04,1432.4,1447.9],["Druida",12,"Anão","Cimitarra",80,82.4,3,84.4,5.5,84.4,5.5,43.61,44.33,1573.8,1596.4],["Druida",13,"Anão","Cimitarra",89.4,92.4,3.4,93.2,4.3,93.2,4.3,46.11,48.4,1623.2,1661.1],["Druida",14,"Anão","Cimitarra",134.2,141.7,5.6,143.7,7.1,143.7,7.1,49.77,59.22,1785.9,1864.2],["Druida",15,"Anão","Cimitarra",135.9,143.4,5.5,145.4,7,145.4,7,55.03,59.4,1841.9,1894.7],["Druida",16,"Anão","Cimitarra",148.2,155.7,5.1,157.7,6.4,157.7,6.4,58.42,69.12,1977.3,2061.8],["Druida",17,"Anão","Cimitarra",152.1,159.6,4.9,165.6,8.9,165.6,8.9,62.03,72.95,2026.8,2131.2],["Druida",18,"Anão","Cimitarra",165.1,172.6,4.5,174.6,5.8,174.6,5.8,65.46,76.6,2162.9,2252.3],["Druida",19,"Anão","Cimitarra",169.1,176.6,4.4,178.6,5.6,178.6,5.6,68.15,91.95,2207.9,2360.6],["Druida",20,"Anão","Cimitarra",182.5,190,4.1,192,5.2,192,5.2,71.58,95.87,2344.5,2499.6],["Guerreiro",1,"Osteon","Montante",17.3,17.3,0,17.3,0,17.3,0,4.79,4.79,87.8,87.8],["Guerreiro",2,"Osteon","Montante",25.3,25.9,2.4,25.3,0,25.9,2.4,6.59,6.59,127.8,130.6],["Guerreiro",3,"Osteon","Arco longo",31.8,32.6,2.5,31.8,0,32.6,2.5,9.51,9.51,163.4,167.1],["Guerreiro",4,"Minotauro","Montante",43.7,44.7,2.3,43.7,0,44.7,2.3,10.03,10.03,221,225.6],["Guerreiro",5,"Humano","Arco longo",105.4,107.7,2.2,105.4,0,107.7,2.2,13.7,13.7,504.2,514.4],["Guerreiro",6,"Humano","Arco longo",125.7,134.4,6.9,125.7,0,134.4,6.9,15.76,15.76,600.2,639.3],["Guerreiro",7,"Qareen","Arco longo",137.6,161.7,17.5,137.6,0,161.7,17.5,16.04,16.04,654.6,763],["Guerreiro",8,"Qareen","Arco longo",149.8,175.8,17.4,149.8,0,175.8,17.4,18.13,18.13,716.5,833.4],["Guerreiro",9,"Qareen","Arco longo",176.4,206.5,17.1,176.4,0,206.5,17.1,19.31,19.31,839,974.5],["Guerreiro",10,"Qareen","Arco longo",186.3,217.8,16.9,197,5.7,230.2,23.6,21.24,21.24,887.6,1085.4],["Guerreiro",11,"Qareen","Arco longo",192.8,196.1,1.7,215.1,11.6,218.6,13.4,22.42,22.42,920,1036],["Guerreiro",12,"Qareen","Arco longo",200,233.7,16.9,222.8,11.4,259.9,29.9,24.34,24.34,958.4,1228],["Guerreiro",13,"Qareen","Arco longo",222.1,222.1,0,261.9,17.9,261.9,17.9,33.06,33.06,1074.2,1253],["Guerreiro",14,"Qareen","Arco longo",225.7,263.2,16.6,278.6,23.4,321.9,42.6,39.77,39.77,1104,1536.8],["Guerreiro",15,"Qareen","Arco longo",232.8,271.3,16.5,286.9,23.2,331.4,42.4,46,46.74,1148.8,1593.9],["Guerreiro",16,"Qareen","Arco longo",236.3,275.4,16.5,344.5,45.8,407.1,72.3,51.64,52.43,1176.4,1946.6],["Guerreiro",17,"Qareen","Arco longo",261.1,303.9,16.4,373.1,42.9,440.2,68.6,57.4,65.23,1300.1,2121.5],["Guerreiro",18,"Qareen","Arco longo",264.9,308.3,16.4,393,48.4,463.2,74.9,62,70.76,1328.5,2238.2],["Guerreiro",19,"Qareen","Arco longo",269.5,313.5,16.3,399.2,48.1,470.4,74.5,54.36,62.87,1339.7,2261],["Guerreiro",20,"Qareen","Arco longo",273.3,317.9,16.3,404.4,48,476.5,74.4,57.66,77.17,1363.9,2317.2],["Inventor",1,"Osteon","Mosquete",7.1,7.1,0,7.1,0,7.1,0,4.6,4.6,41.9,41.9],["Inventor",2,"Osteon","Mosquete",16,16,0,16,0,16,0,6.01,6.01,93.1,93.1],["Inventor",3,"Osteon","Mosquete",20,20,0,20,0,20,0,6.67,6.67,117.6,117.6],["Inventor",4,"Qareen","Besta leve",34,34,0,34,0,34,0,8.02,8.02,186.2,186.2],["Inventor",5,"Qareen","Mosquete",37,37,0,37,0,37,0,8.79,8.79,205.7,205.7],["Inventor",6,"Qareen","Mosquete",40,40,0,40,0,40,0,12.37,12.37,227,227],["Inventor",7,"Qareen","Mosquete",43,43,0,43,0,43,0,16.66,16.66,249.7,249.7],["Inventor",8,"Qareen","Mosquete",46,46,0,46,0,46,0,20.47,20.47,271.5,271.5],["Inventor",9,"Qareen","Mosquete",49,49,0,49,0,49,0,23.69,23.69,292,292],["Inventor",10,"Qareen","Mosquete",52,52,0,52,0,52,0,26.01,26.01,312.7,312.7],["Inventor",11,"Qareen","Besta leve",55,55,0,55,0,55,0,29.33,29.33,333.2,333.2],["Inventor",12,"Qareen","Besta leve",58,58,0,58,0,58,0,31.8,31.8,354.2,354.2],["Inventor",13,"Qareen","Besta leve",61,61,0,61,0,61,0,34.03,34.03,372.8,372.8],["Inventor",14,"Qareen","Besta leve",64,64,0,64,0,64,0,37.07,37.07,393,393],["Inventor",15,"Qareen","Besta leve",67,67,0,67,0,67,0,40.36,40.94,413.7,414.9],["Inventor",16,"Qareen","Besta leve",70,70,0,70,0,70,0,42.9,43.52,432.9,434.2],["Inventor",17,"Qareen","Espada longa",73,73,0,73,0,73,0,43.19,50.85,447.6,462.9],["Inventor",18,"Qareen","Espada longa",76,76,0,76,0,76,0,47.11,55.49,471.2,488],["Inventor",19,"Qareen","Espada longa",79,79,0,79,0,79,0,48.97,57.42,489.1,506],["Inventor",20,"Qareen","Espada longa",82,82,0,82,0,82,0,51.58,70.91,508.4,547.1],["Ladino",1,"Osteon","Arco curto",9,9,0,9,0,9,0,5.43,5.43,52,52],["Ladino",2,"Osteon","Espada curta",16.7,17.2,3,16.7,0,17.2,3,6.86,6.86,90,92.3],["Ladino",3,"Osteon","Arco curto",39,40,2.6,39,0,40,2.6,7.54,7.54,192.4,197.1],["Ladino",4,"Osteon","Arco curto",47.8,49,2.5,47.8,0,49,2.5,9.43,9.43,238.7,244],["Ladino",5,"Osteon","Arco curto",64,65.6,2.5,64,0,65.6,2.5,10.14,10.14,313.9,320.8],["Ladino",6,"Humano","Arco curto",65.6,70.5,7.5,65.6,0,70.5,7.5,23.62,23.62,348.4,370.5],["Ladino",7,"Goblin","Espada curta",87,92.4,6.2,87,0,92.4,6.2,25.68,25.68,449.6,473.7],["Ladino",8,"Goblin","Espada curta",93.8,99.4,6,93.8,0,99.4,6,27.17,27.17,483.9,509],["Ladino",9,"Goblin","Espada curta",111.9,117.9,5.4,111.9,0,117.9,5.4,28.14,28.14,567.6,594.8],["Ladino",10,"Goblin","Espada curta",117.2,123.4,5.3,122.6,4.6,129.1,10.2,29.92,29.92,595.6,649.3],["Ladino",11,"Trog","Espada curta",146.1,149.2,2.1,158.4,8.4,161.7,10.7,30.99,30.99,730.2,800.3],["Ladino",12,"Trog","Espada curta",149.2,156.5,4.9,161.7,8.4,169.5,13.6,36.66,36.66,756.3,847.5],["Ladino",13,"Trog","Espada curta",170.4,170.4,0,194.2,14,194.2,14,38.35,38.35,855.8,962.7],["Ladino",14,"Trog","Espada curta",174,181.7,4.4,205.2,17.9,214.1,23,43.03,43.03,881.6,1062.1],["Ladino",15,"Trog","Espada curta",208,216.5,4.1,241.9,16.3,251.5,20.9,45.93,46.51,1041.1,1238.1],["Ladino",16,"Trog","Espada curta",219.6,228.4,4,268.9,22.4,290.4,32.2,48.07,48.69,1098.5,1418],["Ladino",17,"Trog","Espada curta",240.7,249.8,3.8,293,21.7,316,31.3,52.58,60.23,1202.9,1557],["Ladino",18,"Trog","Espada curta",245,254.2,3.8,306.5,25.1,330.3,34.8,54.86,63.24,1231.2,1632],["Ladino",19,"Trog","Espada curta",266.4,276,3.6,331.3,24.4,356.7,33.9,57.13,65.58,1332.7,1756.2],["Ladino",20,"Anão","Espada curta",260.5,269.8,3.6,324.8,24.7,349.8,34.3,66.57,87.21,1329.6,1772.6],["Lutador",1,"Osteon","Manopla",19.9,19.9,0,19.9,0,19.9,0,5.34,5.34,100.9,100.9],["Lutador",2,"Humano","Manopla",33.7,34.6,2.7,33.7,0,34.6,2.7,7.1,7.1,166.9,170.8],["Lutador",3,"Minotauro","Manopla",47.7,48.8,2.3,47.7,0,48.8,2.3,7.77,7.77,231.4,236.5],["Lutador",4,"Minotauro","Manopla",54.6,55.9,2.4,54.6,0,55.9,2.4,16.54,16.54,280.7,286.3],["Lutador",5,"Minotauro","Manopla",66.2,67.7,2.3,66.2,0,67.7,2.3,17.7,17.7,338.1,344.7],["Lutador",6,"Qareen","Manopla",83.7,89.9,7.4,83.7,0,89.9,7.4,17.98,17.98,417.6,445.6],["Lutador",7,"Qareen","Manopla",99.5,110.4,11,99.5,0,110.4,11,20.33,20.33,493.8,542.9],["Lutador",8,"Qareen","Manopla",114.2,125.6,10,114.2,0,125.6,10,21.93,21.93,563.8,614.9],["Lutador",9,"Qareen","Manopla",130.7,143.2,9.6,130.7,0,143.2,9.6,22.79,22.79,640.2,696.5],["Lutador",10,"Qareen","Manopla",64.9,64.9,0,64.9,0,64.9,0,34.27,34.27,374.8,374.8],["Lutador",11,"Qareen","Manopla",70.6,70.6,0,70.6,0,70.6,0,36.53,36.53,405.8,405.8],["Lutador",12,"Qareen","Manopla",78.5,78.5,0,78.5,0,78.5,0,39.02,39.02,446.6,446.6],["Lutador",13,"Qareen","Manopla",84.4,84.4,0,84.4,0,84.4,0,40.77,40.77,477.3,477.3],["Lutador",14,"Qareen","Manopla",92.8,92.8,0,92.8,0,96.3,3.8,43.26,43.26,520.4,536.4],["Lutador",15,"Qareen","Manopla",98.8,98.8,0,98.8,0,99.8,1,46.5,47.24,554.6,560.5],["Lutador",16,"Qareen","Manopla",107.8,107.8,0,107.8,0,107.8,0,48.99,49.78,600.4,602],["Lutador",17,"Qareen","Manopla",182.5,205.6,12.7,243.2,33.3,274.2,50.2,49.07,56.9,937.2,1365.4],["Lutador",18,"Qareen","Manopla",123.4,123.4,0,125.4,1.6,138,11.8,53.23,61.98,680.1,763.1],["Lutador",19,"Qareen","Manopla",130.9,145.4,11.1,181.4,38.6,199.6,52.5,54.97,63.82,717.4,1044.3],["Lutador",20,"Qareen","Manopla",139.7,139.7,0,139.7,0,140.1,0.3,57.46,78.24,762.8,806.2],["Nobre",1,"Osteon","Espada longa",4.1,4.1,0,4.1,0,4.1,0,4.73,4.73,32.9,32.9],["Nobre",2,"Osteon","Espada longa",12,12.3,2.5,12,0,12.3,2.5,6.56,6.56,72.3,73.9],["Nobre",3,"Osteon","Espada longa",14.7,15.1,2.7,14.7,0,15.1,2.7,7.88,7.88,90.2,92],["Nobre",4,"Qareen","Espada longa",18.6,19.1,2.7,18.6,0,19.1,2.7,9.54,9.54,111.8,114],["Nobre",5,"Qareen","Espada longa",17,17,0,17,0,17,0,12.93,12.93,132,132],["Nobre",6,"Qareen","Espada longa",20,20,0,20,0,20,0,15.2,15.2,159.9,159.9],["Nobre",7,"Qareen","Espada longa",23,23,0,23,0,23,0,18.41,18.41,184.3,184.3],["Nobre",8,"Qareen","Espada longa",26,26,0,26,0,26,0,25.3,25.3,208.4,208.4],["Nobre",9,"Qareen","Espada longa",29,29,0,29,0,29,0,29.07,29.07,234.1,234.1],["Nobre",10,"Qareen","Espada longa",32,32,0,32,0,32,0,32.08,32.08,258.2,258.2],["Nobre",11,"Qareen","Espada longa",35,35,0,35,0,35,0,35.33,35.33,280.4,280.4],["Nobre",12,"Qareen","Espada longa",38,38,0,38,0,38,0,39.5,39.5,302.9,302.9],["Nobre",13,"Qareen","Espada longa",41,41,0,41,0,41,0,41.92,41.92,327.9,327.9],["Nobre",14,"Qareen","Espada longa",44,44,0,44,0,44,0,45.09,45.09,350,350],["Nobre",15,"Qareen","Espada longa",47,47,0,47,0,47,0,49.01,49.67,372,373.3],["Nobre",16,"Qareen","Espada longa",50,50,0,50,0,50,0,52.17,52.88,392.4,393.8],["Nobre",17,"Qareen","Espada longa",53,53,0,53,0,53,0,54.59,62.34,415.5,431],["Nobre",18,"Qareen","Espada longa",56,56,0,56,0,56,0,57.76,66.33,436,453.1],["Nobre",19,"Qareen","Espada longa",59,59,0,59,0,59,0,60.18,68.83,455,472.3],["Nobre",20,"Qareen","Espada longa",62,62,0,62,0,62,0,63.35,83.4,475.4,515.5],["Paladino",1,"Osteon","Montante",22.1,22.1,0,22.1,0,22.1,0,4.44,4.44,109.5,109.5],["Paladino",2,"Osteon","Montante",30.8,31.5,2.3,30.8,0,31.5,2.3,6.09,6.09,152.3,155.5],["Paladino",3,"Osteon","Montante",38.9,39.8,2.3,38.9,0,39.8,2.3,6.98,6.98,191.2,195.2],["Paladino",4,"Minotauro","Montante",48.1,49.2,2.3,48.1,0,49.2,2.3,9.22,9.22,239.7,244.4],["Paladino",5,"Minotauro","Montante",62.5,63.8,2.1,62.5,0,63.8,2.1,10.31,10.31,307,312.8],["Paladino",6,"Minotauro","Montante",71.4,74.5,4.3,71.4,0,74.5,4.3,12.16,12.16,351,365.1],["Paladino",7,"Minotauro","Montante",78.2,83.7,7,78.2,0,83.7,7,14.83,14.83,387.8,412.2],["Paladino",8,"Minotauro","Montante",82.9,88.5,6.8,82.9,0,88.5,6.8,16.73,16.73,413,438.5],["Paladino",9,"Medusa","Florete",107.4,114.3,6.4,107.4,0,114.3,6.4,18.46,18.46,527.4,558.4],["Paladino",10,"Medusa","Florete",111.7,118.8,6.4,117.2,4.9,124.6,11.5,20.57,20.57,551.6,609.4],["Paladino",11,"Medusa","Florete",114.3,116.5,1.9,125.5,9.8,127.8,11.8,21.61,21.61,567.5,627.9],["Paladino",12,"Medusa","Florete",116.5,123.8,6.3,127.8,9.7,135.7,16.5,28.09,28.09,590.7,677.1],["Paladino",13,"Medusa","Florete",130.8,130.8,0,154.1,17.8,154.1,17.8,29.49,29.49,664.3,769.2],["Paladino",14,"Trog","Florete",140,148.2,5.9,170.4,21.7,179.7,28.4,41.19,41.19,723.4,902.1],["Paladino",15,"Trog","Florete",145.2,153.5,5.7,176.3,21.4,185.9,28,44.21,44.95,759,943.7],["Paladino",16,"Trog","Florete",147.7,156.1,5.7,185.8,25.8,201.9,36.7,46.97,47.76,781.4,1026.5],["Paladino",17,"Trog","Florete",163.1,171.8,5.3,203.3,24.6,220.5,35.2,50.65,58.48,859.9,1134],["Paladino",18,"Trog","Florete",165.9,174.7,5.3,213.8,28.9,231.7,39.7,53.5,62.25,882.7,1196.3],["Paladino",19,"Anão","Florete",155.9,164.1,5.3,202.6,30,219.8,41,60.52,69.55,855.9,1161.3],["Paladino",20,"Anão","Florete",158.6,166.9,5.2,205.8,29.8,223.2,40.7,63.58,85.04,876.7,1210.1]];
+// Matriz de referência consolidada (14 classes × níveis 1–20 = 280 construções):
+// [classe, nivel, raca, arma, dprBase, dprSup, deltaSupPct, dprMag, deltaMagPct, dprComb, deltaCombPct, ehpBase, ehpComb, scoreBase, scoreComb]
+const EQUIPMENT_BENCHMARK_MATRIX = [
+    ["Arcanista", 1, "Osteon", "Cajado arcano", 8.2, 8.2, 0, 8.2, 0, 8.2, 0, 3.56, 3.56, 49.5, 49.5],
+    ["Arcanista", 2, "Osteon", "Cajado arcano", 12.5, 14.5, 16, 14.5, 16, 14.5, 16, 5.21, 5.21, 116.7, 143.1],
+    ["Arcanista", 3, "Osteon", "Cajado arcano", 20.7, 22.7, 9.7, 22.7, 9.7, 22.7, 9.7, 5.76, 5.76, 191.6, 218],
+    ["Arcanista", 4, "Osteon", "Cajado arcano", 31.5, 31.5, 0, 31.5, 0, 31.5, 0, 7.05, 7.3, 237.2, 237.9],
+    ["Arcanista", 5, "Osteon", "Cajado arcano", 64.3, 64.3, 0, 64.3, 0, 64.3, 0, 7.6, 7.89, 380.9, 381.8],
+    ["Arcanista", 6, "Humano", "Cajado arcano", 120.3, 120.3, 0, 120.3, 0, 120.3, 0, 9.83, 10.21, 552.9, 554.1],
+    ["Arcanista", 7, "Anão", "Cajado arcano", 124.4, 129.9, 4.4, 129.9, 4.4, 129.9, 4.4, 12.9, 12.9, 603.2, 639.4],
+    ["Arcanista", 8, "Anão", "Cajado arcano", 153.3, 155.3, 1.3, 155.3, 1.3, 155.3, 1.3, 14.45, 14.45, 697.4, 723.8],
+    ["Arcanista", 9, "Anão", "Cajado arcano", 167.1, 169.1, 1.2, 169.1, 1.2, 169.1, 1.2, 15.25, 15.43, 750, 776.9],
+    ["Arcanista", 10, "Anão", "Cajado arcano", 172.8, 174.8, 1.2, 174.8, 1.2, 174.8, 1.2, 16.8, 17, 825.5, 852.5],
+    ["Arcanista", 11, "Anão", "Cajado arcano", 187, 192.5, 2.9, 192.5, 2.9, 192.5, 2.9, 17.6, 17.82, 880.7, 917.5],
+    ["Arcanista", 12, "Anão", "Cajado arcano", 191.1, 196.6, 2.9, 198.6, 3.9, 198.6, 3.9, 19.65, 19.88, 940.7, 1004],
+    ["Arcanista", 13, "Anão", "Cajado arcano", 205.7, 213.2, 3.6, 215.2, 4.6, 215.2, 4.6, 20.45, 21.71, 997, 1089.8],
+    ["Arcanista", 14, "Anão", "Cajado arcano", 210.1, 217.6, 3.6, 219.6, 4.5, 219.6, 4.5, 28.3, 37.3, 1043, 1159],
+    ["Arcanista", 15, "Anão", "Cajado arcano", 225.2, 232.7, 3.3, 234.7, 4.2, 234.7, 4.2, 31, 34.55, 1106.5, 1206.2],
+    ["Arcanista", 16, "Anão", "Cajado arcano", 222.7, 230.2, 3.4, 232.2, 4.3, 232.2, 4.3, 38.49, 48.51, 1133.3, 1252.4],
+    ["Arcanista", 17, "Anão", "Cajado arcano", 222.8, 230.3, 3.4, 236.3, 6.1, 236.3, 6.1, 39.96, 50.16, 1153.4, 1325.8],
+    ["Arcanista", 18, "Anão", "Cajado arcano", 242.9, 250.4, 3.1, 252.4, 3.9, 252.4, 3.9, 43.03, 53.41, 1231.9, 1359.3],
+    ["Arcanista", 19, "Anão", "Cajado arcano", 243, 250.5, 3.1, 252.5, 3.9, 252.5, 3.9, 45.44, 67.46, 1249.4, 1411.6],
+    ["Arcanista", 20, "Anão", "Cajado arcano", 263.8, 271.3, 2.8, 273.3, 3.6, 273.3, 3.6, 48.69, 71.11, 1330.4, 1493.8],
+    ["Bárbaro", 1, "Osteon", "Montante", 18.9, 18.9, 0, 18.9, 0, 18.9, 0, 6.05, 6.05, 97.8, 97.8],
+    ["Bárbaro", 2, "Osteon", "Montante", 33.4, 34.2, 2.4, 33.4, 0, 34.2, 2.4, 7.91, 7.91, 166.9, 170.6],
+    ["Bárbaro", 3, "Osteon", "Montante", 48.4, 49.6, 2.5, 48.4, 0, 49.6, 2.5, 9.01, 9.01, 237.1, 242.6],
+    ["Bárbaro", 4, "Minotauro", "Montante", 67.1, 68.6, 2.2, 67.1, 0, 68.6, 2.2, 11.12, 11.12, 326.2, 332.9],
+    ["Bárbaro", 5, "Minotauro", "Montante", 82.1, 84, 2.3, 82.1, 0, 84, 2.3, 12.39, 12.39, 396.5, 405],
+    ["Bárbaro", 6, "Minotauro", "Machado de batalha", 88.4, 93.7, 6, 88.4, 0, 93.7, 6, 21.58, 21.58, 446.1, 470.1],
+    ["Bárbaro", 7, "Minotauro", "Montante", 113.3, 123.8, 9.3, 113.3, 0, 123.8, 9.3, 17.37, 17.37, 550.2, 597.5],
+    ["Bárbaro", 8, "Minotauro", "Montante", 122.4, 133.5, 9.1, 122.4, 0, 133.5, 9.1, 26.42, 26.42, 609.5, 659.6],
+    ["Bárbaro", 9, "Minotauro", "Montante", 127.4, 144, 13, 127.4, 0, 144, 13, 27.71, 27.71, 635, 709.9],
+    ["Bárbaro", 10, "Minotauro", "Montante", 135, 152.4, 12.9, 141.3, 4.7, 159.5, 18.1, 29.75, 29.75, 673.8, 784.1],
+    ["Bárbaro", 11, "Trog", "Montante", 140, 142.6, 1.9, 153.2, 9.4, 155.8, 11.3, 32.97, 32.97, 703.5, 774.6],
+    ["Bárbaro", 12, "Qareen", "Montante", 143.9, 162.3, 12.8, 157.2, 9.2, 177.1, 23.1, 30.72, 30.72, 716.8, 866.2],
+    ["Bárbaro", 13, "Qareen", "Montante", 147.8, 147.8, 0, 174.4, 18, 174.4, 18, 31.84, 31.84, 737.4, 856.9],
+    ["Bárbaro", 14, "Qareen", "Montante", 153.6, 173.1, 12.7, 188.3, 22.6, 210.3, 36.9, 33.71, 33.71, 769.1, 1024.1],
+    ["Bárbaro", 15, "Qareen", "Montante", 158.8, 178.9, 12.7, 194.4, 22.4, 217, 36.6, 40.58, 41.4, 806.9, 1070.2],
+    ["Bárbaro", 16, "Qareen", "Montante", 168.5, 189.6, 12.5, 208.1, 23.5, 235.7, 39.9, 47.07, 47.94, 863.8, 1167.9],
+    ["Bárbaro", 17, "Qareen", "Montante", 173.9, 195.5, 12.4, 214.3, 23.2, 242.5, 39.4, 48.69, 56.61, 891.7, 1216.6],
+    ["Bárbaro", 18, "Qareen", "Montante", 181.9, 204.5, 12.4, 231.8, 27.4, 262, 44, 51.06, 60, 933.2, 1311.4],
+    ["Bárbaro", 19, "Qareen", "Montante", 181.9, 204.5, 12.4, 231.8, 27.4, 262, 44, 56.87, 66.17, 945.3, 1324.2],
+    ["Bárbaro", 20, "Qareen", "Montante", 184.6, 207.5, 12.4, 234.9, 27.2, 265.5, 43.8, 66.46, 88.91, 977.1, 1386],
+    ["Bardo", 1, "Osteon", "Florete", 8.2, 8.2, 0, 8.2, 0, 8.2, 0, 4.28, 4.28, 62, 62],
+    ["Bardo", 2, "Osteon", "Florete", 12.5, 14.5, 16, 14.5, 16, 14.5, 16, 5.92, 5.92, 126.3, 152.7],
+    ["Bardo", 3, "Osteon", "Florete", 18.7, 20.7, 10.7, 20.7, 10.7, 20.7, 10.7, 6.68, 6.68, 177.8, 204.2],
+    ["Bardo", 4, "Osteon", "Florete", 21.4, 21.4, 0, 21.4, 0, 21.4, 0, 8.43, 8.75, 218.6, 219.5],
+    ["Bardo", 5, "Osteon", "Florete", 31.5, 31.5, 0, 31.5, 0, 31.5, 0, 9.23, 9.6, 271.2, 272.3],
+    ["Bardo", 6, "Humano", "Florete", 84.6, 84.6, 0, 84.6, 0, 84.6, 0, 11.82, 12.28, 420.1, 421.5],
+    ["Bardo", 7, "Humano", "Florete", 126.2, 131.3, 4, 131.3, 4, 131.3, 4, 14.26, 14.26, 575.8, 610.9],
+    ["Bardo", 8, "Anão", "Florete", 99.2, 101.2, 2, 101.2, 2, 101.2, 2, 17.73, 17.73, 531.7, 558.1],
+    ["Bardo", 9, "Anão", "Florete", 150.6, 152.6, 1.3, 152.6, 1.3, 152.6, 1.3, 18.81, 19.23, 700.6, 728.2],
+    ["Bardo", 10, "Anão", "Florete", 154, 156, 1.3, 156, 1.3, 156, 1.3, 23.55, 24.09, 748.1, 776.1],
+    ["Bardo", 11, "Anão", "Florete", 168.2, 173.7, 3.3, 173.7, 3.3, 173.7, 3.3, 24.87, 25.47, 800.4, 838.4],
+    ["Bardo", 12, "Anão", "Florete", 172.1, 177.6, 3.2, 179.6, 4.4, 179.6, 4.4, 29.52, 30.16, 837.2, 901.7],
+    ["Bardo", 13, "Anão", "Florete", 169.3, 176.8, 4.4, 178.8, 5.6, 178.8, 5.6, 36.2, 38.28, 867, 962.3],
+    ["Bardo", 14, "Anão", "Florete", 187.6, 195.1, 4, 197.1, 5.1, 197.1, 5.1, 38.77, 47.99, 937.5, 1054.2],
+    ["Bardo", 15, "Anão", "Florete", 189.4, 196.9, 4, 198.9, 5, 198.9, 5, 42.08, 46.04, 960.6, 1061.5],
+    ["Bardo", 16, "Anão", "Florete", 208.5, 216, 3.6, 218, 4.6, 218, 4.6, 44.65, 55.02, 1033.1, 1153.2],
+    ["Bardo", 17, "Anão", "Florete", 212.1, 219.6, 3.5, 225.6, 6.4, 225.6, 6.4, 46.47, 57.03, 1064.9, 1238.4],
+    ["Bardo", 18, "Anão", "Florete", 232, 239.5, 3.2, 241.5, 4.1, 241.5, 4.1, 49.04, 59.8, 1139.8, 1268.3],
+    ["Bardo", 19, "Anão", "Florete", 232.3, 239.8, 3.2, 241.8, 4.1, 241.8, 4.1, 52.83, 75.75, 1154.9, 1319.9],
+    ["Bardo", 20, "Anão", "Florete", 252.9, 260.4, 3, 262.4, 3.8, 262.4, 3.8, 55.5, 78.86, 1232.1, 1398.4],
+    ["Bucaneiro", 1, "Osteon", "Pistola", 5.1, 5.1, 0, 5.1, 0, 5.1, 0, 5.81, 5.81, 35.2, 35.2],
+    ["Bucaneiro", 2, "Osteon", "Pistola", 11.9, 12.2, 2.5, 11.9, 0, 12.2, 2.5, 7.4, 7.4, 69.5, 70.8],
+    ["Bucaneiro", 3, "Osteon", "Pistola", 20.5, 21, 2.4, 20.5, 0, 21, 2.4, 8.25, 8.25, 110.1, 112.3],
+    ["Bucaneiro", 4, "Qareen", "Pistola", 14, 14, 0, 14, 0, 14, 0, 12.77, 12.77, 92.7, 92.7],
+    ["Bucaneiro", 5, "Qareen", "Florete", 17, 17, 0, 17, 0, 17, 0, 14.09, 14.09, 113.2, 113.2],
+    ["Bucaneiro", 6, "Qareen", "Florete", 20, 20, 0, 20, 0, 20, 0, 17.51, 17.51, 134, 134],
+    ["Bucaneiro", 7, "Qareen", "Florete", 23, 23, 0, 23, 0, 23, 0, 21.74, 21.74, 156.4, 156.4],
+    ["Bucaneiro", 8, "Qareen", "Florete", 26, 26, 0, 26, 0, 26, 0, 24.14, 24.14, 177.1, 177.1],
+    ["Bucaneiro", 9, "Qareen", "Florete", 29, 29, 0, 29, 0, 29, 0, 25.78, 25.78, 196, 196],
+    ["Bucaneiro", 10, "Qareen", "Florete", 32, 32, 0, 32, 0, 32, 0, 28.59, 28.59, 215.6, 215.6],
+    ["Bucaneiro", 11, "Qareen", "Florete", 35, 35, 0, 35, 0, 35, 0, 30.73, 30.73, 233.8, 233.8],
+    ["Bucaneiro", 12, "Qareen", "Florete", 38, 38, 0, 38, 0, 38, 0, 33.19, 33.19, 252.7, 252.7],
+    ["Bucaneiro", 13, "Qareen", "Florete", 41, 41, 0, 41, 0, 41, 0, 34.91, 34.91, 270.2, 270.2],
+    ["Bucaneiro", 14, "Qareen", "Florete", 44, 44, 0, 44, 0, 44, 0, 37.38, 37.38, 289.1, 289.1],
+    ["Bucaneiro", 15, "Qareen", "Florete", 47, 47, 0, 47, 0, 47, 0, 40.6, 41.19, 309.5, 310.7],
+    ["Bucaneiro", 16, "Qareen", "Florete", 50, 50, 0, 50, 0, 50, 0, 43.06, 43.7, 328.4, 329.6],
+    ["Bucaneiro", 17, "Qareen", "Florete", 53, 53, 0, 53, 0, 53, 0, 44.78, 52.45, 345.8, 361.1],
+    ["Bucaneiro", 18, "Qareen", "Florete", 56, 56, 0, 56, 0, 56, 0, 47.25, 55.65, 364.7, 381.5],
+    ["Bucaneiro", 19, "Qareen", "Florete", 59, 59, 0, 59, 0, 59, 0, 48.97, 57.45, 382.1, 399.1],
+    ["Bucaneiro", 20, "Qareen", "Florete", 62, 62, 0, 62, 0, 62, 0, 51.44, 70.85, 401, 439.8],
+    ["Caçador", 1, "Osteon", "Arco longo", 6.1, 6.1, 0, 6.1, 0, 6.1, 0, 6.56, 6.56, 41, 41],
+    ["Caçador", 2, "Osteon", "Arco longo", 13.1, 13.5, 3.1, 13.1, 0, 13.5, 3.1, 8.15, 8.15, 76.6, 78.1],
+    ["Caçador", 3, "Osteon", "Arco longo", 24.9, 25.6, 2.8, 24.9, 0, 25.6, 2.8, 9, 9, 132, 135],
+    ["Caçador", 4, "Osteon", "Azagaia", 21.3, 21.8, 2.3, 21.3, 0, 21.8, 2.3, 10.85, 10.85, 122.3, 124.6],
+    ["Caçador", 5, "Minotauro", "Cimitarra", 24.4, 25, 2.5, 24.4, 0, 25, 2.5, 18.92, 18.92, 153.1, 155.9],
+    ["Caçador", 6, "Qareen", "Cimitarra", 20, 20, 0, 20, 0, 20, 0, 16.64, 16.64, 135.8, 135.8],
+    ["Caçador", 7, "Qareen", "Cimitarra", 23, 23, 0, 23, 0, 23, 0, 20.96, 20.96, 158.6, 158.6],
+    ["Caçador", 8, "Qareen", "Cimitarra", 26, 26, 0, 26, 0, 26, 0, 23.18, 23.18, 179.2, 179.2],
+    ["Caçador", 9, "Qareen", "Cimitarra", 29, 29, 0, 29, 0, 29, 0, 24.64, 24.64, 198, 198],
+    ["Caçador", 10, "Qareen", "Cimitarra", 32, 32, 0, 32, 0, 32, 0, 26.86, 26.86, 218.4, 218.4],
+    ["Caçador", 11, "Qareen", "Cimitarra", 35, 35, 0, 35, 0, 35, 0, 28.77, 28.77, 236.3, 236.3],
+    ["Caçador", 12, "Qareen", "Cimitarra", 38, 38, 0, 38, 0, 38, 0, 31.51, 31.51, 256.1, 256.1],
+    ["Caçador", 13, "Qareen", "Cimitarra", 41, 41, 0, 41, 0, 41, 0, 33.57, 33.57, 274.4, 274.4],
+    ["Caçador", 14, "Qareen", "Cimitarra", 44, 44, 0, 44, 0, 44, 0, 35.9, 35.9, 293.3, 293.3],
+    ["Caçador", 15, "Qareen", "Cimitarra", 47, 47, 0, 47, 0, 47, 0, 38.97, 39.57, 313.6, 314.8],
+    ["Caçador", 16, "Qareen", "Cimitarra", 50, 50, 0, 50, 0, 50, 0, 41.3, 41.92, 332.5, 333.8],
+    ["Caçador", 17, "Qareen", "Cimitarra", 53, 53, 0, 53, 0, 53, 0, 42.87, 50.54, 349.8, 365.1],
+    ["Caçador", 18, "Qareen", "Cimitarra", 56, 56, 0, 56, 0, 56, 0, 45.19, 53.6, 368.7, 385.5],
+    ["Caçador", 19, "Qareen", "Cimitarra", 59, 59, 0, 59, 0, 59, 0, 46.77, 55.24, 386, 402.9],
+    ["Caçador", 20, "Qareen", "Cimitarra", 62, 62, 0, 62, 0, 62, 0, 49.09, 68.51, 404.9, 443.8],
+    ["Cavaleiro", 1, "Osteon", "Alabarda", 14.1, 14.1, 0, 14.1, 0, 14.1, 0, 5.04, 5.04, 90.2, 90.2],
+    ["Cavaleiro", 2, "Osteon", "Alabarda", 17.3, 17.7, 2.3, 17.3, 0, 17.7, 2.3, 13.84, 13.84, 225.9, 226.4],
+    ["Cavaleiro", 3, "Osteon", "Alabarda", 17.3, 17.7, 2.3, 17.3, 0, 17.7, 2.3, 21.89, 21.89, 347.3, 347.7],
+    ["Cavaleiro", 4, "Osteon", "Alabarda", 17.7, 18.2, 2.8, 17.7, 0, 18.2, 2.8, 25.5, 25.5, 402.4, 402.8],
+    ["Cavaleiro", 5, "Minotauro", "Alabarda", 19.6, 20.1, 2.6, 19.6, 0, 20.1, 2.6, 28.84, 28.84, 455, 455.5],
+    ["Cavaleiro", 6, "Minotauro", "Alabarda", 20.1, 22.1, 10, 20.1, 0, 22.1, 10, 29.56, 29.56, 479.9, 481.9],
+    ["Cavaleiro", 7, "Qareen", "Alabarda", 23, 25.2, 9.6, 23, 0, 25.2, 9.6, 30.62, 30.62, 501.9, 504.1],
+    ["Cavaleiro", 8, "Qareen", "Espada longa", 26, 26, 0, 26, 0, 26, 0, 33.48, 33.48, 548.3, 548.3],
+    ["Cavaleiro", 9, "Qareen", "Alabarda", 29, 29, 0, 29, 0, 29, 0, 34.55, 34.55, 572.5, 572.5],
+    ["Cavaleiro", 10, "Qareen", "Alabarda", 32, 32, 0, 32, 0, 32, 0, 36.73, 36.73, 612.7, 612.7],
+    ["Cavaleiro", 11, "Qareen", "Espada longa", 35, 35, 0, 35, 0, 35, 0, 39.09, 39.09, 651.6, 651.6],
+    ["Cavaleiro", 12, "Qareen", "Espada longa", 38, 38, 0, 38, 0, 38, 0, 48.34, 48.34, 793.9, 793.9],
+    ["Cavaleiro", 13, "Qareen", "Espada longa", 41, 41, 0, 41, 0, 41, 0, 49.84, 49.84, 819.9, 819.9],
+    ["Cavaleiro", 14, "Qareen", "Espada longa", 44, 44, 0, 44, 0, 44, 0, 52.09, 52.09, 857.3, 857.3],
+    ["Cavaleiro", 15, "Qareen", "Espada longa", 47, 47, 0, 47, 0, 47, 0, 54.1, 54.7, 890.8, 899.9],
+    ["Cavaleiro", 16, "Qareen", "Espada longa", 50, 50, 0, 50, 0, 50, 0, 56.35, 56.99, 928.2, 937.8],
+    ["Cavaleiro", 17, "Qareen", "Espada longa", 53, 53, 0, 53, 0, 53, 0, 57.85, 65.53, 954.2, 1069.4],
+    ["Cavaleiro", 18, "Qareen", "Espada longa", 56, 56, 0, 56, 0, 56, 0, 60.1, 68.53, 991.5, 1118],
+    ["Cavaleiro", 19, "Qareen", "Espada longa", 59, 59, 0, 59, 0, 59, 0, 61.6, 70.11, 1017.6, 1145.2],
+    ["Cavaleiro", 20, "Qareen", "Espada longa", 62, 62, 0, 62, 0, 62, 0, 63.86, 83.37, 1054.9, 1347.6],
+    ["Clérigo", 1, "Osteon", "Maça", 5, 5, 0, 5, 0, 5, 0, 5.51, 5.51, 92.7, 92.7],
+    ["Clérigo", 2, "Osteon", "Maça", 6, 8, 33.3, 8, 33.3, 8, 33.3, 7.18, 7.18, 490.4, 499.8],
+    ["Clérigo", 3, "Osteon", "Maça", 11, 13, 18.2, 13, 18.2, 13, 18.2, 8.43, 8.43, 621.9, 631.3],
+    ["Clérigo", 4, "Osteon", "Maça", 12, 12, 0, 12, 0, 12, 0, 9.96, 10.34, 800.2, 802.1],
+    ["Clérigo", 5, "Osteon", "Maça", 36.6, 36.6, 0, 36.6, 0, 36.6, 0, 11.27, 11.72, 1079.2, 1081.4],
+    ["Clérigo", 6, "Anão", "Maça", 37.5, 37.5, 0, 37.5, 0, 37.5, 0, 15.73, 16.4, 1192.9, 1196.2],
+    ["Clérigo", 7, "Anão", "Maça", 100, 105.3, 5.3, 105.3, 5.3, 105.3, 5.3, 19.37, 19.37, 1401.1, 1413.2],
+    ["Clérigo", 8, "Anão", "Maça", 112.3, 114.3, 1.8, 114.3, 1.8, 114.3, 1.8, 21.59, 21.59, 1481.8, 1491.2],
+    ["Clérigo", 9, "Anão", "Maça", 42.5, 44.5, 4.7, 44.5, 4.7, 44.5, 4.7, 23.06, 23.53, 1556.5, 1568.2],
+    ["Clérigo", 10, "Anão", "Maça", 39.4, 41.4, 5.1, 41.4, 5.1, 41.4, 5.1, 28.36, 28.88, 1624.6, 1636.6],
+    ["Clérigo", 11, "Anão", "Maça", 39.4, 44.9, 14, 44.9, 14, 44.9, 14, 34.44, 35.1, 1762.5, 1778],
+    ["Clérigo", 12, "Anão", "Maça", 44.3, 49.8, 12.4, 51.8, 16.9, 51.8, 16.9, 37.28, 37.99, 1826.7, 1851.9],
+    ["Clérigo", 13, "Anão", "Maça", 62.2, 69.7, 12.1, 71.7, 15.3, 71.7, 15.3, 39.37, 41.67, 1959.1, 2001.5],
+    ["Clérigo", 14, "Anão", "Maça", 191.4, 198.9, 3.9, 200.9, 5, 200.9, 5, 43.85, 53.31, 2115.3, 2193.5],
+    ["Clérigo", 15, "Anão", "Maça", 199.5, 207, 3.8, 209, 4.8, 209, 4.8, 53.16, 57.53, 2275.9, 2328.7],
+    ["Clérigo", 16, "Anão", "Maça", 71.5, 79, 10.5, 81, 13.3, 81, 13.3, 57.42, 68.12, 2225.2, 2309.7],
+    ["Clérigo", 17, "Anão", "Maça", 74.5, 82, 10.1, 88, 18.1, 88, 18.1, 60.05, 70.97, 2349.4, 2453.8],
+    ["Clérigo", 18, "Anão", "Maça", 78.2, 85.7, 9.6, 87.7, 12.1, 87.7, 12.1, 63.43, 74.57, 2399.7, 2489.1],
+    ["Clérigo", 19, "Anão", "Maça", 81.4, 88.9, 9.2, 90.9, 11.7, 90.9, 11.7, 66.06, 89.86, 2523, 2675.7],
+    ["Clérigo", 20, "Anão", "Maça", 84.6, 92.1, 8.9, 94.1, 11.2, 94.1, 11.2, 69.44, 93.73, 2572.9, 2728],
+    ["Druida", 1, "Osteon", "Cimitarra", 3.9, 3.9, 0, 3.9, 0, 3.9, 0, 5.92, 5.92, 93.3, 93.3],
+    ["Druida", 2, "Osteon", "Cimitarra", 6, 8, 33.3, 8, 33.3, 8, 33.3, 7.56, 7.56, 491.2, 500.6],
+    ["Druida", 3, "Osteon", "Bordão", 53.3, 54.8, 2.8, 54.8, 2.8, 54.8, 2.8, 8.77, 8.77, 655.8, 664.8],
+    ["Druida", 4, "Osteon", "Bordão", 67.4, 67.4, 0, 67.4, 0, 67.4, 0, 10.93, 11.31, 739.2, 741.1],
+    ["Druida", 5, "Osteon", "Bordão", 74.6, 74.6, 0, 74.6, 0, 74.6, 0, 11.83, 12.27, 863.8, 866],
+    ["Druida", 6, "Anão", "Bordão", 99.7, 99.7, 0, 99.7, 0, 99.7, 0, 14.82, 15.48, 1060.3, 1063.7],
+    ["Druida", 7, "Anão", "Bordão", 101.3, 106.4, 5, 106.4, 5, 106.4, 5, 20.23, 20.23, 1090.3, 1102.1],
+    ["Druida", 8, "Anão", "Bordão", 112.4, 114.2, 1.6, 114.2, 1.6, 114.2, 1.6, 24.95, 24.95, 1230.3, 1239.6],
+    ["Druida", 9, "Anão", "Bordão", 125.2, 127.1, 1.5, 127.1, 1.5, 127.1, 1.5, 27.76, 28.31, 1284, 1296.1],
+    ["Druida", 10, "Anão", "Bordão", 71.4, 73.4, 2.8, 73.4, 2.8, 73.4, 2.8, 35.13, 35.73, 1385.3, 1397.8],
+    ["Druida", 11, "Anão", "Bordão", 79.4, 84.9, 6.9, 84.9, 6.9, 84.9, 6.9, 37.38, 38.04, 1432.4, 1447.9],
+    ["Druida", 12, "Anão", "Cimitarra", 80, 82.4, 3, 84.4, 5.5, 84.4, 5.5, 43.61, 44.33, 1573.8, 1596.4],
+    ["Druida", 13, "Anão", "Cimitarra", 89.4, 92.4, 3.4, 93.2, 4.3, 93.2, 4.3, 46.11, 48.4, 1623.2, 1661.1],
+    ["Druida", 14, "Anão", "Cimitarra", 134.2, 141.7, 5.6, 143.7, 7.1, 143.7, 7.1, 49.77, 59.22, 1785.9, 1864.2],
+    ["Druida", 15, "Anão", "Cimitarra", 135.9, 143.4, 5.5, 145.4, 7, 145.4, 7, 55.03, 59.4, 1841.9, 1894.7],
+    ["Druida", 16, "Anão", "Cimitarra", 148.2, 155.7, 5.1, 157.7, 6.4, 157.7, 6.4, 58.42, 69.12, 1977.3, 2061.8],
+    ["Druida", 17, "Anão", "Cimitarra", 152.1, 159.6, 4.9, 165.6, 8.9, 165.6, 8.9, 62.03, 72.95, 2026.8, 2131.2],
+    ["Druida", 18, "Anão", "Cimitarra", 165.1, 172.6, 4.5, 174.6, 5.8, 174.6, 5.8, 65.46, 76.6, 2162.9, 2252.3],
+    ["Druida", 19, "Anão", "Cimitarra", 169.1, 176.6, 4.4, 178.6, 5.6, 178.6, 5.6, 68.15, 91.95, 2207.9, 2360.6],
+    ["Druida", 20, "Anão", "Cimitarra", 182.5, 190, 4.1, 192, 5.2, 192, 5.2, 71.58, 95.87, 2344.5, 2499.6],
+    ["Guerreiro", 1, "Osteon", "Montante", 17.3, 17.3, 0, 17.3, 0, 17.3, 0, 4.79, 4.79, 87.8, 87.8],
+    ["Guerreiro", 2, "Osteon", "Montante", 25.3, 25.9, 2.4, 25.3, 0, 25.9, 2.4, 6.59, 6.59, 127.8, 130.6],
+    ["Guerreiro", 3, "Osteon", "Arco longo", 31.8, 32.6, 2.5, 31.8, 0, 32.6, 2.5, 9.51, 9.51, 163.4, 167.1],
+    ["Guerreiro", 4, "Minotauro", "Montante", 43.7, 44.7, 2.3, 43.7, 0, 44.7, 2.3, 10.03, 10.03, 221, 225.6],
+    ["Guerreiro", 5, "Humano", "Arco longo", 105.4, 107.7, 2.2, 105.4, 0, 107.7, 2.2, 13.7, 13.7, 504.2, 514.4],
+    ["Guerreiro", 6, "Humano", "Arco longo", 125.7, 134.4, 6.9, 125.7, 0, 134.4, 6.9, 15.76, 15.76, 600.2, 639.3],
+    ["Guerreiro", 7, "Qareen", "Arco longo", 137.6, 161.7, 17.5, 137.6, 0, 161.7, 17.5, 16.04, 16.04, 654.6, 763],
+    ["Guerreiro", 8, "Qareen", "Arco longo", 149.8, 175.8, 17.4, 149.8, 0, 175.8, 17.4, 18.13, 18.13, 716.5, 833.4],
+    ["Guerreiro", 9, "Qareen", "Arco longo", 176.4, 206.5, 17.1, 176.4, 0, 206.5, 17.1, 19.31, 19.31, 839, 974.5],
+    ["Guerreiro", 10, "Qareen", "Arco longo", 186.3, 217.8, 16.9, 197, 5.7, 230.2, 23.6, 21.24, 21.24, 887.6, 1085.4],
+    ["Guerreiro", 11, "Qareen", "Arco longo", 192.8, 196.1, 1.7, 215.1, 11.6, 218.6, 13.4, 22.42, 22.42, 920, 1036],
+    ["Guerreiro", 12, "Qareen", "Arco longo", 200, 233.7, 16.9, 222.8, 11.4, 259.9, 29.9, 24.34, 24.34, 958.4, 1228],
+    ["Guerreiro", 13, "Qareen", "Arco longo", 222.1, 222.1, 0, 261.9, 17.9, 261.9, 17.9, 33.06, 33.06, 1074.2, 1253],
+    ["Guerreiro", 14, "Qareen", "Arco longo", 225.7, 263.2, 16.6, 278.6, 23.4, 321.9, 42.6, 39.77, 39.77, 1104, 1536.8],
+    ["Guerreiro", 15, "Qareen", "Arco longo", 232.8, 271.3, 16.5, 286.9, 23.2, 331.4, 42.4, 46, 46.74, 1148.8, 1593.9],
+    ["Guerreiro", 16, "Qareen", "Arco longo", 236.3, 275.4, 16.5, 344.5, 45.8, 407.1, 72.3, 51.64, 52.43, 1176.4, 1946.6],
+    ["Guerreiro", 17, "Qareen", "Arco longo", 261.1, 303.9, 16.4, 373.1, 42.9, 440.2, 68.6, 57.4, 65.23, 1300.1, 2121.5],
+    ["Guerreiro", 18, "Qareen", "Arco longo", 264.9, 308.3, 16.4, 393, 48.4, 463.2, 74.9, 62, 70.76, 1328.5, 2238.2],
+    ["Guerreiro", 19, "Qareen", "Arco longo", 269.5, 313.5, 16.3, 399.2, 48.1, 470.4, 74.5, 54.36, 62.87, 1339.7, 2261],
+    ["Guerreiro", 20, "Qareen", "Arco longo", 273.3, 317.9, 16.3, 404.4, 48, 476.5, 74.4, 57.66, 77.17, 1363.9, 2317.2],
+    ["Inventor", 1, "Osteon", "Mosquete", 7.1, 7.1, 0, 7.1, 0, 7.1, 0, 4.6, 4.6, 41.9, 41.9],
+    ["Inventor", 2, "Osteon", "Mosquete", 16, 16, 0, 16, 0, 16, 0, 6.01, 6.01, 93.1, 93.1],
+    ["Inventor", 3, "Osteon", "Mosquete", 20, 20, 0, 20, 0, 20, 0, 6.67, 6.67, 117.6, 117.6],
+    ["Inventor", 4, "Qareen", "Besta leve", 34, 34, 0, 34, 0, 34, 0, 8.02, 8.02, 186.2, 186.2],
+    ["Inventor", 5, "Qareen", "Mosquete", 37, 37, 0, 37, 0, 37, 0, 8.79, 8.79, 205.7, 205.7],
+    ["Inventor", 6, "Qareen", "Mosquete", 40, 40, 0, 40, 0, 40, 0, 12.37, 12.37, 227, 227],
+    ["Inventor", 7, "Qareen", "Mosquete", 43, 43, 0, 43, 0, 43, 0, 16.66, 16.66, 249.7, 249.7],
+    ["Inventor", 8, "Qareen", "Mosquete", 46, 46, 0, 46, 0, 46, 0, 20.47, 20.47, 271.5, 271.5],
+    ["Inventor", 9, "Qareen", "Mosquete", 49, 49, 0, 49, 0, 49, 0, 23.69, 23.69, 292, 292],
+    ["Inventor", 10, "Qareen", "Mosquete", 52, 52, 0, 52, 0, 52, 0, 26.01, 26.01, 312.7, 312.7],
+    ["Inventor", 11, "Qareen", "Besta leve", 55, 55, 0, 55, 0, 55, 0, 29.33, 29.33, 333.2, 333.2],
+    ["Inventor", 12, "Qareen", "Besta leve", 58, 58, 0, 58, 0, 58, 0, 31.8, 31.8, 354.2, 354.2],
+    ["Inventor", 13, "Qareen", "Besta leve", 61, 61, 0, 61, 0, 61, 0, 34.03, 34.03, 372.8, 372.8],
+    ["Inventor", 14, "Qareen", "Besta leve", 64, 64, 0, 64, 0, 64, 0, 37.07, 37.07, 393, 393],
+    ["Inventor", 15, "Qareen", "Besta leve", 67, 67, 0, 67, 0, 67, 0, 40.36, 40.94, 413.7, 414.9],
+    ["Inventor", 16, "Qareen", "Besta leve", 70, 70, 0, 70, 0, 70, 0, 42.9, 43.52, 432.9, 434.2],
+    ["Inventor", 17, "Qareen", "Espada longa", 73, 73, 0, 73, 0, 73, 0, 43.19, 50.85, 447.6, 462.9],
+    ["Inventor", 18, "Qareen", "Espada longa", 76, 76, 0, 76, 0, 76, 0, 47.11, 55.49, 471.2, 488],
+    ["Inventor", 19, "Qareen", "Espada longa", 79, 79, 0, 79, 0, 79, 0, 48.97, 57.42, 489.1, 506],
+    ["Inventor", 20, "Qareen", "Espada longa", 82, 82, 0, 82, 0, 82, 0, 51.58, 70.91, 508.4, 547.1],
+    ["Ladino", 1, "Osteon", "Arco curto", 9, 9, 0, 9, 0, 9, 0, 5.43, 5.43, 52, 52],
+    ["Ladino", 2, "Osteon", "Espada curta", 16.7, 17.2, 3, 16.7, 0, 17.2, 3, 6.86, 6.86, 90, 92.3],
+    ["Ladino", 3, "Osteon", "Arco curto", 39, 40, 2.6, 39, 0, 40, 2.6, 7.54, 7.54, 192.4, 197.1],
+    ["Ladino", 4, "Osteon", "Arco curto", 47.8, 49, 2.5, 47.8, 0, 49, 2.5, 9.43, 9.43, 238.7, 244],
+    ["Ladino", 5, "Osteon", "Arco curto", 64, 65.6, 2.5, 64, 0, 65.6, 2.5, 10.14, 10.14, 313.9, 320.8],
+    ["Ladino", 6, "Humano", "Arco curto", 65.6, 70.5, 7.5, 65.6, 0, 70.5, 7.5, 23.62, 23.62, 348.4, 370.5],
+    ["Ladino", 7, "Goblin", "Espada curta", 87, 92.4, 6.2, 87, 0, 92.4, 6.2, 25.68, 25.68, 449.6, 473.7],
+    ["Ladino", 8, "Goblin", "Espada curta", 93.8, 99.4, 6, 93.8, 0, 99.4, 6, 27.17, 27.17, 483.9, 509],
+    ["Ladino", 9, "Goblin", "Espada curta", 111.9, 117.9, 5.4, 111.9, 0, 117.9, 5.4, 28.14, 28.14, 567.6, 594.8],
+    ["Ladino", 10, "Goblin", "Espada curta", 117.2, 123.4, 5.3, 122.6, 4.6, 129.1, 10.2, 29.92, 29.92, 595.6, 649.3],
+    ["Ladino", 11, "Trog", "Espada curta", 146.1, 149.2, 2.1, 158.4, 8.4, 161.7, 10.7, 30.99, 30.99, 730.2, 800.3],
+    ["Ladino", 12, "Trog", "Espada curta", 149.2, 156.5, 4.9, 161.7, 8.4, 169.5, 13.6, 36.66, 36.66, 756.3, 847.5],
+    ["Ladino", 13, "Trog", "Espada curta", 170.4, 170.4, 0, 194.2, 14, 194.2, 14, 38.35, 38.35, 855.8, 962.7],
+    ["Ladino", 14, "Trog", "Espada curta", 174, 181.7, 4.4, 205.2, 17.9, 214.1, 23, 43.03, 43.03, 881.6, 1062.1],
+    ["Ladino", 15, "Trog", "Espada curta", 208, 216.5, 4.1, 241.9, 16.3, 251.5, 20.9, 45.93, 46.51, 1041.1, 1238.1],
+    ["Ladino", 16, "Trog", "Espada curta", 219.6, 228.4, 4, 268.9, 22.4, 290.4, 32.2, 48.07, 48.69, 1098.5, 1418],
+    ["Ladino", 17, "Trog", "Espada curta", 240.7, 249.8, 3.8, 293, 21.7, 316, 31.3, 52.58, 60.23, 1202.9, 1557],
+    ["Ladino", 18, "Trog", "Espada curta", 245, 254.2, 3.8, 306.5, 25.1, 330.3, 34.8, 54.86, 63.24, 1231.2, 1632],
+    ["Ladino", 19, "Trog", "Espada curta", 266.4, 276, 3.6, 331.3, 24.4, 356.7, 33.9, 57.13, 65.58, 1332.7, 1756.2],
+    ["Ladino", 20, "Anão", "Espada curta", 260.5, 269.8, 3.6, 324.8, 24.7, 349.8, 34.3, 66.57, 87.21, 1329.6, 1772.6],
+    ["Lutador", 1, "Osteon", "Manopla", 19.9, 19.9, 0, 19.9, 0, 19.9, 0, 5.34, 5.34, 100.9, 100.9],
+    ["Lutador", 2, "Humano", "Manopla", 33.7, 34.6, 2.7, 33.7, 0, 34.6, 2.7, 7.1, 7.1, 166.9, 170.8],
+    ["Lutador", 3, "Minotauro", "Manopla", 47.7, 48.8, 2.3, 47.7, 0, 48.8, 2.3, 7.77, 7.77, 231.4, 236.5],
+    ["Lutador", 4, "Minotauro", "Manopla", 54.6, 55.9, 2.4, 54.6, 0, 55.9, 2.4, 16.54, 16.54, 280.7, 286.3],
+    ["Lutador", 5, "Minotauro", "Manopla", 66.2, 67.7, 2.3, 66.2, 0, 67.7, 2.3, 17.7, 17.7, 338.1, 344.7],
+    ["Lutador", 6, "Qareen", "Manopla", 83.7, 89.9, 7.4, 83.7, 0, 89.9, 7.4, 17.98, 17.98, 417.6, 445.6],
+    ["Lutador", 7, "Qareen", "Manopla", 99.5, 110.4, 11, 99.5, 0, 110.4, 11, 20.33, 20.33, 493.8, 542.9],
+    ["Lutador", 8, "Qareen", "Manopla", 114.2, 125.6, 10, 114.2, 0, 125.6, 10, 21.93, 21.93, 563.8, 614.9],
+    ["Lutador", 9, "Qareen", "Manopla", 130.7, 143.2, 9.6, 130.7, 0, 143.2, 9.6, 22.79, 22.79, 640.2, 696.5],
+    ["Lutador", 10, "Qareen", "Manopla", 64.9, 64.9, 0, 64.9, 0, 64.9, 0, 34.27, 34.27, 374.8, 374.8],
+    ["Lutador", 11, "Qareen", "Manopla", 70.6, 70.6, 0, 70.6, 0, 70.6, 0, 36.53, 36.53, 405.8, 405.8],
+    ["Lutador", 12, "Qareen", "Manopla", 78.5, 78.5, 0, 78.5, 0, 78.5, 0, 39.02, 39.02, 446.6, 446.6],
+    ["Lutador", 13, "Qareen", "Manopla", 84.4, 84.4, 0, 84.4, 0, 84.4, 0, 40.77, 40.77, 477.3, 477.3],
+    ["Lutador", 14, "Qareen", "Manopla", 92.8, 92.8, 0, 92.8, 0, 96.3, 3.8, 43.26, 43.26, 520.4, 536.4],
+    ["Lutador", 15, "Qareen", "Manopla", 98.8, 98.8, 0, 98.8, 0, 99.8, 1, 46.5, 47.24, 554.6, 560.5],
+    ["Lutador", 16, "Qareen", "Manopla", 107.8, 107.8, 0, 107.8, 0, 107.8, 0, 48.99, 49.78, 600.4, 602],
+    ["Lutador", 17, "Qareen", "Manopla", 182.5, 205.6, 12.7, 243.2, 33.3, 274.2, 50.2, 49.07, 56.9, 937.2, 1365.4],
+    ["Lutador", 18, "Qareen", "Manopla", 123.4, 123.4, 0, 125.4, 1.6, 138, 11.8, 53.23, 61.98, 680.1, 763.1],
+    ["Lutador", 19, "Qareen", "Manopla", 130.9, 145.4, 11.1, 181.4, 38.6, 199.6, 52.5, 54.97, 63.82, 717.4, 1044.3],
+    ["Lutador", 20, "Qareen", "Manopla", 139.7, 139.7, 0, 139.7, 0, 140.1, 0.3, 57.46, 78.24, 762.8, 806.2],
+    ["Nobre", 1, "Osteon", "Espada longa", 4.1, 4.1, 0, 4.1, 0, 4.1, 0, 4.73, 4.73, 32.9, 32.9],
+    ["Nobre", 2, "Osteon", "Espada longa", 12, 12.3, 2.5, 12, 0, 12.3, 2.5, 6.56, 6.56, 72.3, 73.9],
+    ["Nobre", 3, "Osteon", "Espada longa", 14.7, 15.1, 2.7, 14.7, 0, 15.1, 2.7, 7.88, 7.88, 90.2, 92],
+    ["Nobre", 4, "Qareen", "Espada longa", 18.6, 19.1, 2.7, 18.6, 0, 19.1, 2.7, 9.54, 9.54, 111.8, 114],
+    ["Nobre", 5, "Qareen", "Espada longa", 17, 17, 0, 17, 0, 17, 0, 12.93, 12.93, 132, 132],
+    ["Nobre", 6, "Qareen", "Espada longa", 20, 20, 0, 20, 0, 20, 0, 15.2, 15.2, 159.9, 159.9],
+    ["Nobre", 7, "Qareen", "Espada longa", 23, 23, 0, 23, 0, 23, 0, 18.41, 18.41, 184.3, 184.3],
+    ["Nobre", 8, "Qareen", "Espada longa", 26, 26, 0, 26, 0, 26, 0, 25.3, 25.3, 208.4, 208.4],
+    ["Nobre", 9, "Qareen", "Espada longa", 29, 29, 0, 29, 0, 29, 0, 29.07, 29.07, 234.1, 234.1],
+    ["Nobre", 10, "Qareen", "Espada longa", 32, 32, 0, 32, 0, 32, 0, 32.08, 32.08, 258.2, 258.2],
+    ["Nobre", 11, "Qareen", "Espada longa", 35, 35, 0, 35, 0, 35, 0, 35.33, 35.33, 280.4, 280.4],
+    ["Nobre", 12, "Qareen", "Espada longa", 38, 38, 0, 38, 0, 38, 0, 39.5, 39.5, 302.9, 302.9],
+    ["Nobre", 13, "Qareen", "Espada longa", 41, 41, 0, 41, 0, 41, 0, 41.92, 41.92, 327.9, 327.9],
+    ["Nobre", 14, "Qareen", "Espada longa", 44, 44, 0, 44, 0, 44, 0, 45.09, 45.09, 350, 350],
+    ["Nobre", 15, "Qareen", "Espada longa", 47, 47, 0, 47, 0, 47, 0, 49.01, 49.67, 372, 373.3],
+    ["Nobre", 16, "Qareen", "Espada longa", 50, 50, 0, 50, 0, 50, 0, 52.17, 52.88, 392.4, 393.8],
+    ["Nobre", 17, "Qareen", "Espada longa", 53, 53, 0, 53, 0, 53, 0, 54.59, 62.34, 415.5, 431],
+    ["Nobre", 18, "Qareen", "Espada longa", 56, 56, 0, 56, 0, 56, 0, 57.76, 66.33, 436, 453.1],
+    ["Nobre", 19, "Qareen", "Espada longa", 59, 59, 0, 59, 0, 59, 0, 60.18, 68.83, 455, 472.3],
+    ["Nobre", 20, "Qareen", "Espada longa", 62, 62, 0, 62, 0, 62, 0, 63.35, 83.4, 475.4, 515.5],
+    ["Paladino", 1, "Osteon", "Montante", 22.1, 22.1, 0, 22.1, 0, 22.1, 0, 4.44, 4.44, 109.5, 109.5],
+    ["Paladino", 2, "Osteon", "Montante", 30.8, 31.5, 2.3, 30.8, 0, 31.5, 2.3, 6.09, 6.09, 152.3, 155.5],
+    ["Paladino", 3, "Osteon", "Montante", 38.9, 39.8, 2.3, 38.9, 0, 39.8, 2.3, 6.98, 6.98, 191.2, 195.2],
+    ["Paladino", 4, "Minotauro", "Montante", 48.1, 49.2, 2.3, 48.1, 0, 49.2, 2.3, 9.22, 9.22, 239.7, 244.4],
+    ["Paladino", 5, "Minotauro", "Montante", 62.5, 63.8, 2.1, 62.5, 0, 63.8, 2.1, 10.31, 10.31, 307, 312.8],
+    ["Paladino", 6, "Minotauro", "Montante", 71.4, 74.5, 4.3, 71.4, 0, 74.5, 4.3, 12.16, 12.16, 351, 365.1],
+    ["Paladino", 7, "Minotauro", "Montante", 78.2, 83.7, 7, 78.2, 0, 83.7, 7, 14.83, 14.83, 387.8, 412.2],
+    ["Paladino", 8, "Minotauro", "Montante", 82.9, 88.5, 6.8, 82.9, 0, 88.5, 6.8, 16.73, 16.73, 413, 438.5],
+    ["Paladino", 9, "Medusa", "Florete", 107.4, 114.3, 6.4, 107.4, 0, 114.3, 6.4, 18.46, 18.46, 527.4, 558.4],
+    ["Paladino", 10, "Medusa", "Florete", 111.7, 118.8, 6.4, 117.2, 4.9, 124.6, 11.5, 20.57, 20.57, 551.6, 609.4],
+    ["Paladino", 11, "Medusa", "Florete", 114.3, 116.5, 1.9, 125.5, 9.8, 127.8, 11.8, 21.61, 21.61, 567.5, 627.9],
+    ["Paladino", 12, "Medusa", "Florete", 116.5, 123.8, 6.3, 127.8, 9.7, 135.7, 16.5, 28.09, 28.09, 590.7, 677.1],
+    ["Paladino", 13, "Medusa", "Florete", 130.8, 130.8, 0, 154.1, 17.8, 154.1, 17.8, 29.49, 29.49, 664.3, 769.2],
+    ["Paladino", 14, "Trog", "Florete", 140, 148.2, 5.9, 170.4, 21.7, 179.7, 28.4, 41.19, 41.19, 723.4, 902.1],
+    ["Paladino", 15, "Trog", "Florete", 145.2, 153.5, 5.7, 176.3, 21.4, 185.9, 28, 44.21, 44.95, 759, 943.7],
+    ["Paladino", 16, "Trog", "Florete", 147.7, 156.1, 5.7, 185.8, 25.8, 201.9, 36.7, 46.97, 47.76, 781.4, 1026.5],
+    ["Paladino", 17, "Trog", "Florete", 163.1, 171.8, 5.3, 203.3, 24.6, 220.5, 35.2, 50.65, 58.48, 859.9, 1134],
+    ["Paladino", 18, "Trog", "Florete", 165.9, 174.7, 5.3, 213.8, 28.9, 231.7, 39.7, 53.5, 62.25, 882.7, 1196.3],
+    ["Paladino", 19, "Anão", "Florete", 155.9, 164.1, 5.3, 202.6, 30, 219.8, 41, 60.52, 69.55, 855.9, 1161.3],
+    ["Paladino", 20, "Anão", "Florete", 158.6, 166.9, 5.2, 205.8, 29.8, 223.2, 40.7, 63.58, 85.04, 876.7, 1210.1]
+];
 
 /** Filtra o arsenal da ficha por camada (NENHUM | SUPERIOR | MAGICO | AMBOS) sem mutar o estado original. */
 function filterArsenalByTier(estado, modoArsenal) {
@@ -14108,7 +14391,7 @@ function exibirToastNotificacaoT20(msg, tipo) {
     el.style.cssText = `background:${bg};color:#FFF;border:1.5px solid ${br};border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,0.45);pointer-events:auto;`;
     el.textContent = String(msg || '');
     host.appendChild(el);
-    setTimeout(() => { try { el.remove(); } catch (e) {} }, 4200);
+    setTimeout(() => { try { el.remove(); } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ } }, 4200);
 }
 
 function aplicarDescansoFichaV148JS(tipoDescanso, aoRelento) {
@@ -14137,7 +14420,7 @@ function aplicarDescansoFichaV148JS(tipoDescanso, aoRelento) {
             c !== 'FATIGADO' && c !== 'EXAUSTO' && c !== 'SANGRANDO' && !(c === 'INCONSCIENTE' && st.pvAtualFicha > 0)
         );
         st.condicoesAtivas = window.__CONDICOES_ATIVAS_HEROI_V140__.slice();
-        try { if (typeof localStorage !== 'undefined') localStorage.setItem('t20_codice_condicoes_v140', JSON.stringify(window.__CONDICOES_ATIVAS_HEROI_V140__)); } catch (e) {}
+        try { if (typeof localStorage !== 'undefined') localStorage.setItem('t20_codice_condicoes_v140', JSON.stringify(window.__CONDICOES_ATIVAS_HEROI_V140__)); } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     }
     const notasMod = (resD.modificadores && resD.modificadores.length) ? ` [${resD.modificadores.join(' · ')}]` : '';
     const msg = `Descanso ${resD.condicaoEfetiva}: +${resD.recuperouPV} PV (${st.pvAtualFicha}/${st.est.pvMax}) e +${resD.recuperouPM} PM (${st.pmAtualFicha}/${st.est.pmMax})${notasMod}.`;
@@ -14594,7 +14877,7 @@ if (typeof window !== 'undefined') {
             try {
                 atualizarContadorCompraPontosManualJS();
                 atualizarRegrasRacaManualUIJS();
-            } catch (_e) {}
+            } catch (_e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
         });
     }
 }
@@ -17553,7 +17836,7 @@ function salvarRPDaSubabaFichaV138JS() {
         window.__ULTIMO_ESTADO_FICHA__.personalizacaoRP = rp;
         window.__ULTIMO_ESTADO_FICHA__.aparenciaHeroi = Object.assign({}, window.__APARENCIA_HEROI__ || {});
     }
-    try { if (typeof localStorage !== 'undefined') localStorage.setItem('t20_codice_rp_heroi_v136', JSON.stringify(rp)); } catch (e) {}
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem('t20_codice_rp_heroi_v136', JSON.stringify(rp)); } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     if (typeof salvarEstadoAutomaticoT20JS === 'function') salvarEstadoAutomaticoT20JS('Identidade RP na Ficha');
 }
 
@@ -17897,14 +18180,14 @@ function alternarCondicaoHeroiV140JS(condId) {
         }
         window.__CONDICOES_ATIVAS_HEROI_V140__.push(condId);
     }
-    try { if (typeof localStorage !== 'undefined') localStorage.setItem('t20_codice_condicoes_v140', JSON.stringify(window.__CONDICOES_ATIVAS_HEROI_V140__)); } catch (e) {}
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem('t20_codice_condicoes_v140', JSON.stringify(window.__CONDICOES_ATIVAS_HEROI_V140__)); } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     _refrescarFichaECombateCondicoesParceiroV140();
     return window.__CONDICOES_ATIVAS_HEROI_V140__;
 }
 
 function limparTodasCondicoesHeroiV140JS() {
     window.__CONDICOES_ATIVAS_HEROI_V140__ = [];
-    try { if (typeof localStorage !== 'undefined') localStorage.setItem('t20_codice_condicoes_v140', '[]'); } catch (e) {}
+    try { if (typeof localStorage !== 'undefined') localStorage.setItem('t20_codice_condicoes_v140', '[]'); } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     _refrescarFichaECombateCondicoesParceiroV140();
 }
 
@@ -18125,7 +18408,7 @@ if (typeof window !== 'undefined' && typeof window.addEventListener === 'functio
                 if (window.__AUDIO_CTX_T20__ && window.__AUDIO_CTX_T20__.state === 'suspended') {
                     window.__AUDIO_CTX_T20__.resume();
                 }
-            } catch(e) {}
+            } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
         }, { passive: true });
     });
 }
@@ -18298,7 +18581,7 @@ function dispararRuidoSintetizado(ctx, dur, freqFiltro, tipoFiltro, vol, tStart)
         gain.connect(ctx.destination);
         noise.start(tStart);
         noise.stop(tStart + dur + 0.01);
-    } catch (e) {}
+    } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
 }
 
 function atualizarTrilhaSonoraInimigoAtualJS() {
@@ -18406,7 +18689,7 @@ function iniciarTrilhaSonoraInimigoJRPG(silencioso) {
             } else if (idx % 4 === 2) {
                 dispararRuidoSintetizado(c, 0.065, 1600, 'highpass', 0.035, now);
             }
-        } catch (e) {}
+        } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
 
         bgm.passo++;
     }, stepMs);
@@ -18442,7 +18725,7 @@ function tocarSomJRPG(tipo) {
             gain.connect(ctx.destination);
             osc.start(tStart);
             osc.stop(tStart + dur + 0.02);
-        } catch (e) {}
+        } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     };
 
     if (tipo === 'DADOS') {
@@ -18725,7 +19008,7 @@ function sincronizarTodosSeletoresAparenciaFichaEArenaJS() {
 }
 
 function aplicarMudancaAparenciaSincronizadaJS(origem, chaveEspecifica, valorEspecifico) {
-    try { tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     window.__APARENCIA_CUSTOMIZADA_PELO_USUARIO__ = true;
     window.__APARENCIA_HEROI__ = window.__APARENCIA_HEROI__ || {};
     const ap = window.__APARENCIA_HEROI__;
@@ -19816,7 +20099,7 @@ window.__CONDICOES_ATIVAS_HEROI_V140__ = (function() {
             const raw = localStorage.getItem('t20_codice_condicoes_v140');
             if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) return a; }
         }
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     return [];
 })();
 
@@ -20447,7 +20730,7 @@ function obterRotuloBotaoOclusaoAmeacaJS() {
 }
 
 function alternarModoOclusaoAmeacaGiganteJS() {
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     const atual = window.__MODO_OCLUSAO_AMEACA__ || 'AUTO_ANTI_OCLUSAO';
     if (atual === 'AUTO_ANTI_OCLUSAO') {
         window.__MODO_OCLUSAO_AMEACA__ = 'FANTASMA_RAIO_X';
@@ -20816,7 +21099,7 @@ window.__CUSTOM_VISUAL_ITENS_V147__ = (function() {
             const raw = localStorage.getItem('t20_codice_visual_itens_v147');
             if (raw) return JSON.parse(raw) || {};
         }
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     return {};
 })();
 
@@ -20842,7 +21125,7 @@ function salvarCustomVisualItemV147JS(nomeItem, cfg) {
         if (typeof localStorage !== 'undefined') {
             localStorage.setItem('t20_codice_visual_itens_v147', JSON.stringify(window.__CUSTOM_VISUAL_ITENS_V147__));
         }
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     if (window.__ULTIMO_ESTADO_FICHA__) {
         window.__ULTIMO_ESTADO_FICHA__.visualItensCustom = Object.assign({}, window.__CUSTOM_VISUAL_ITENS_V147__);
     }
@@ -20863,7 +21146,7 @@ function resetarCustomVisualItemV147JS(nomeItem) {
         if (typeof localStorage !== 'undefined') {
             localStorage.setItem('t20_codice_visual_itens_v147', JSON.stringify(window.__CUSTOM_VISUAL_ITENS_V147__ || {}));
         }
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     if (typeof atualizarRetratoFichaPrincipalJS === 'function') atualizarRetratoFichaPrincipalJS();
     if (typeof atualizarPreviewSubabaAparenciaV138JS === 'function') atualizarPreviewSubabaAparenciaV138JS();
     if (typeof atualizarPlacarVisualArena === 'function') atualizarPlacarVisualArena();
@@ -23106,7 +23389,7 @@ function construirEfeitoCoreografadoSVG(efeitoAtivo) {
 
 function dispararAnimacaoCoreografadaPalco2DJS(dadosAnim) {
     const durMs = 1550;
-    try { tocarSomPorEfeitoAnimacaoJRPG(dadosAnim ? dadosAnim.tipo : 'SLASH'); } catch(e) {}
+    try { tocarSomPorEfeitoAnimacaoJRPG(dadosAnim ? dadosAnim.tipo : 'SLASH'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     window.__ANIMACAO_PALCO_ATIVA__ = Object.assign({ timestamp: Date.now() }, dadosAnim || {});
     window.__EFEITO_ARENA_ATIVO__ = {
         tipo: (dadosAnim && dadosAnim.tipo) ? dadosAnim.tipo : 'SLASH',
@@ -23576,7 +23859,7 @@ function renderizarPalcoJRPG(st, a, efeitoAtivo) {
 }
 
 function dispararPopupDanoJRPG(texto, corHex, ladoAlvo, tipoEfeito, textoBanner) {
-    try { tocarSomPorEfeitoAnimacaoJRPG(tipoEfeito || 'SLASH'); } catch(e) {}
+    try { tocarSomPorEfeitoAnimacaoJRPG(tipoEfeito || 'SLASH'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     const st = garantirEstadoFichaParaArena();
     if (__ARENA_STATE__) {
         const a = __ARENA_STATE__;
@@ -24425,7 +24708,7 @@ window.__ABA_HUD_DINAMICO_MESA__ = 'ABA_MESA_ACOES';
 window.__TELA_CHEIA_COMBATE_ATIVA__ = null;
 
 function alternarAbaHudDinamicoArenaJS(idAba) {
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     if (window.__ABA_HUD_DINAMICO_ARENA__ === idAba && idAba !== 'ABA_ATAQUES') {
         window.__ABA_HUD_DINAMICO_ARENA__ = 'ABA_OCULTA';
     } else {
@@ -24451,7 +24734,7 @@ function alternarAbaHudDinamicoArenaJS(idAba) {
 }
 
 function alternarAbaHudDinamicoMesaJS(idAba) {
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     if (window.__ABA_HUD_DINAMICO_MESA__ === idAba && idAba !== 'ABA_MESA_ACOES') {
         window.__ABA_HUD_DINAMICO_MESA__ = 'ABA_OCULTA';
     } else {
@@ -24463,7 +24746,7 @@ function alternarAbaHudDinamicoMesaJS(idAba) {
 }
 
 function alternarTelaCheiaCombateT20JS(modoAlvo) {
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     const alvo = modoAlvo || 'ARENA';
     if (alvo === 'ARENA' && typeof mostrarAba === 'function') {
         mostrarAba('tab-arena');
@@ -24490,7 +24773,7 @@ function alternarTelaCheiaCombateT20JS(modoAlvo) {
             if ((document.fullscreenElement || document.webkitFullscreenElement) && exitFn) {
                 exitFn.call(document).catch(() => {});
             }
-        } catch(e) {}
+        } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     } else {
         document.querySelectorAll('.t20-combat-screen-shell.t20-combat-fullscreen-active').forEach(el => el.classList.remove('t20-combat-fullscreen-active'));
         shell.classList.add('t20-combat-fullscreen-active');
@@ -24502,7 +24785,7 @@ function alternarTelaCheiaCombateT20JS(modoAlvo) {
         try {
             shell.scrollTop = 0;
             window.scrollTo(0, 0);
-        } catch(e) {}
+        } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
         try {
             const reqFn = shell.requestFullscreen || shell.webkitRequestFullscreen ||
                 (document.documentElement && (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen));
@@ -24510,7 +24793,7 @@ function alternarTelaCheiaCombateT20JS(modoAlvo) {
                 const p = reqFn.call(shell.requestFullscreen || shell.webkitRequestFullscreen ? shell : document.documentElement);
                 if (p && typeof p.catch === 'function') p.catch(() => {});
             }
-        } catch(e) {}
+        } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     }
 
     const onA = (window.__TELA_CHEIA_COMBATE_ATIVA__ === 'ARENA');
@@ -24538,7 +24821,7 @@ function ajustarRecursoRapidoPersonagemArenaJS(tipoRec, valor) {
     if (typeof __ARENA_STATE__ === 'undefined' || !__ARENA_STATE__) return;
     const a = __ARENA_STATE__;
     const st = garantirEstadoFichaParaArena();
-    try { if (typeof tocarSomPorEfeitoAnimacaoJRPG === 'function') tocarSomPorEfeitoAnimacaoJRPG('CURA_BUFF'); } catch(e) {}
+    try { if (typeof tocarSomPorEfeitoAnimacaoJRPG === 'function') tocarSomPorEfeitoAnimacaoJRPG('CURA_BUFF'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
 
     if (tipoRec === 'POCAO_CURA') {
         const d1 = Math.floor(Math.random() * 8) + 1;
@@ -24595,7 +24878,7 @@ function rolarTestePersonagemNaArenaTelaCheiaJS(rotuloTeste, bonusNum, usar2d20M
                 `<strong>${rotuloTeste}:</strong> ${resumoDado}`
             );
         }
-    } catch(e) {}
+    } catch (e) { if (typeof window !== 'undefined' && typeof window.registrarErroRuntimeV150JS === 'function') window.registrarErroRuntimeV150JS('04_hd2d_sprites_and_audio:L6484', e); }
 
     const pill = document.getElementById('arena-fullscreen-live-roll-pill');
     if (pill) {
@@ -24795,7 +25078,7 @@ window.__APARENCIA_AMEACAS_MESTRE__ = (function() {
             const raw = localStorage.getItem(T20_KEY_AMEACAS_VISUAL_V136);
             if (raw) return JSON.parse(raw) || {};
         }
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     return {};
 })();
 
@@ -24825,7 +25108,7 @@ function obterIdentidadeRoleplayHeroiV136JS() {
             const raw = localStorage.getItem(T20_KEY_RP_HEROI_V136);
             if (raw) return JSON.parse(raw) || {};
         }
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     return { alcunha: '', fisico: '', bordao: '', tracos: '', ideais: '', defeitos: '', historia: '' };
 }
 
@@ -24845,7 +25128,7 @@ function salvarIdentidadeRoleplayHeroiV136JS() {
     }
     try {
         if (typeof localStorage !== 'undefined') localStorage.setItem(T20_KEY_RP_HEROI_V136, JSON.stringify(rp));
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     if (typeof salvarEstadoAutomaticoT20JS === 'function') salvarEstadoAutomaticoT20JS('Identidade RP do Personagem');
     return rp;
 }
@@ -24855,7 +25138,7 @@ function _persistirAparenciaAmeacasMestreV136() {
         if (typeof localStorage !== 'undefined') {
             localStorage.setItem(T20_KEY_AMEACAS_VISUAL_V136, JSON.stringify(window.__APARENCIA_AMEACAS_MESTRE__ || {}));
         }
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     if (typeof __T20_CAMPANHAS_DB__ !== 'undefined' && typeof __T20_CAMPANHA_ATIVA_ID__ !== 'undefined' && __T20_CAMPANHA_ATIVA_ID__) {
         const c = __T20_CAMPANHAS_DB__.find(x => x.id === __T20_CAMPANHA_ATIVA_ID__);
         if (c) {
@@ -26020,7 +26303,7 @@ function executarAcaoCombateVisual(tipoAcao) {
                 stg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
-    } catch(e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     inicializarArenaVisualSeNecessario();
     const a = __ARENA_STATE__;
     if (a.encerrado) {
@@ -28271,7 +28554,7 @@ function salvarFichaLocalStorageOffline() {
         const lista = JSON.parse(localStorage.getItem('tormenta20_fichas_salvas') || '[]').filter(x => String(x.id) !== String(idFicha));
         lista.unshift(registro);
         localStorage.setItem('tormenta20_fichas_salvas', JSON.stringify(lista));
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
 
     if (typeof google !== 'undefined' && google.script && google.script.run) {
         exibirMensagemStatus('Salvando ficha completa na planilha do Google Sheets...');
@@ -28371,12 +28654,12 @@ function atualizarListaFichasSalvasUI() {
             })
             .catch(() => {
                 let local = [];
-                try { local = JSON.parse(localStorage.getItem('tormenta20_fichas_salvas') || '[]'); } catch (e) {}
+                try { local = JSON.parse(localStorage.getItem('tormenta20_fichas_salvas') || '[]'); } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
                 renderizarLista(local, 'LocalStorage (Offline)');
             });
     } else {
         let local = [];
-        try { local = JSON.parse(localStorage.getItem('tormenta20_fichas_salvas') || '[]'); } catch (e) {}
+        try { local = JSON.parse(localStorage.getItem('tormenta20_fichas_salvas') || '[]'); } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
         renderizarLista(local, 'LocalStorage (Offline)');
     }
 }
@@ -28385,7 +28668,7 @@ function excluirFichaSalvaNuvemOuLocalJS(idFicha) {
     try {
         const local = JSON.parse(localStorage.getItem('tormenta20_fichas_salvas') || '[]').filter(x => String(x.id) !== String(idFicha));
         localStorage.setItem('tormenta20_fichas_salvas', JSON.stringify(local));
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     if (typeof google !== 'undefined' && google.script && google.script.run) {
         google.script.run
             .withSuccessHandler(() => atualizarListaFichasSalvasUI())
@@ -29123,7 +29406,7 @@ function renderizarPainelTatico2DArenaJS() {
         </button>`;
     };
 
-    setTimeout(() => { try { popularSelectsEstaticosCriaturasJS(); } catch(e){} }, 10);
+    setTimeout(() => { try { popularSelectsEstaticosCriaturasJS(); } catch (e) { if (typeof window !== 'undefined' && typeof window.registrarErroRuntimeV150JS === 'function') window.registrarErroRuntimeV150JS('05_turn_arena_engine:L3992', e); } }, 10);
     panel.innerHTML = `
         <div style="background:linear-gradient(160deg, #111625 0%, #0A0D16 100%); border:1.5px solid rgba(212,175,55,0.55); border-radius:12px; padding:10px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
@@ -29221,10 +29504,18 @@ function renderizarPainelTatico2DArenaJS() {
 // ==============================================================================
 // MESAS ONLINE EM GRUPO 2D (ENCONTROS MISTOS ILIMITADOS + TAMANHO/ESPAÇO OCUPADO) - v50
 // ==============================================================================
-var ESTADO_MESA_ONLINE_ATUAL = null;
-var CANAL_BROADCAST_MESA = null;
-var TIMER_POLLING_MESA_ONLINE = null;
-var HEROI_SELECIONADO_GRID_MESA_ID = null;
+// Estado global da Mesa Online espelhado em `window.ESTADO_MESA_ONLINE_ATUAL` para retrocompatibilidade sem `var`.
+let ESTADO_MESA_ONLINE_ATUAL = (typeof window !== 'undefined' && window.ESTADO_MESA_ONLINE_ATUAL !== undefined) ? window.ESTADO_MESA_ONLINE_ATUAL : null;
+if (typeof window !== 'undefined' && (!Object.getOwnPropertyDescriptor(window, 'ESTADO_MESA_ONLINE_ATUAL') || Object.getOwnPropertyDescriptor(window, 'ESTADO_MESA_ONLINE_ATUAL').configurable)) {
+    Object.defineProperty(window, 'ESTADO_MESA_ONLINE_ATUAL', {
+        configurable: true,
+        get() { return ESTADO_MESA_ONLINE_ATUAL; },
+        set(v) { ESTADO_MESA_ONLINE_ATUAL = v; }
+    });
+}
+let CANAL_BROADCAST_MESA = null;
+let TIMER_POLLING_MESA_ONLINE = null;
+let HEROI_SELECIONADO_GRID_MESA_ID = null;
 
 function inicializarCanalBroadcastMesa() {
     if (CANAL_BROADCAST_MESA) return;
@@ -29243,7 +29534,7 @@ function inicializarCanalBroadcastMesa() {
                 }
             };
         }
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
 }
 
 function detectarModoTransporteMesaOnline() {
@@ -29505,7 +29796,7 @@ function salvarMesaLocalStorage(mesa) {
         const mapa = JSON.parse(localStorage.getItem('t20_mesas_online_v50') || '{}');
         mapa[String(mesa.codigoSala).toUpperCase()] = mesa;
         localStorage.setItem('t20_mesas_online_v50', JSON.stringify(mapa));
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
 }
 
 function carregarMesaLocalStorage(codigoSala) {
@@ -29649,7 +29940,7 @@ function executarAcaoHeroiSelecionadoMesaRapidoJS(tipoAcao) {
                 stg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
-    } catch(e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     executarAcaoHeroiMesaOnlineJS(idAtivo, tipoAcao);
 }
 
@@ -30165,7 +30456,7 @@ function propagarEstadoMesaOnlineParaServidores() {
 
     recalcularOrdemIniciativaMesa();
     salvarMesaLocalStorage(ESTADO_MESA_ONLINE_ATUAL);
-    if (CANAL_BROADCAST_MESA) { try { CANAL_BROADCAST_MESA.postMessage(ESTADO_MESA_ONLINE_ATUAL); } catch (e) {} }
+    if (CANAL_BROADCAST_MESA) { try { CANAL_BROADCAST_MESA.postMessage(ESTADO_MESA_ONLINE_ATUAL); } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ } }
 
     const info = detectarModoTransporteMesaOnline();
     if (info.modo === 'APPS_SCRIPT') {
@@ -30173,7 +30464,7 @@ function propagarEstadoMesaOnlineParaServidores() {
             google.script.run.withSuccessHandler(res => {
                 if (res && res.ok && res.mesa) { ESTADO_MESA_ONLINE_ATUAL = res.mesa; renderizarMesaOnlineCompletaUI(); }
             }).salvarOuSincronizarMesaNaPlanilha(ESTADO_MESA_ONLINE_ATUAL);
-        } catch (e) {}
+        } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
     } else if (info.modo === 'REST_SQL') {
         fetch('/api/mesas', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ESTADO_MESA_ONLINE_ATUAL) })
             .then(r => r.json()).then(d => {
@@ -30183,7 +30474,7 @@ function propagarEstadoMesaOnlineParaServidores() {
     renderizarMesaOnlineCompletaUI();
 }
 
-var ULTIMO_HASH_MESA_RENDERIZADO = '';
+let ULTIMO_HASH_MESA_RENDERIZADO = '';
 function usuarioInteragindoComFormularioMesa() {
     const act = document.activeElement;
     if (!act) return false;
@@ -30513,7 +30804,7 @@ function executarTurnoDoChefeMesaOnlineJS(modoAtaque) {
                 label: modoAtaque === "AREA_GRUPO" ? `Sopro/Área de ${m.chefeAtivo.nome}` : `Ataque de ${m.chefeAtivo.nome}`
             });
         }
-    } catch(e) {}
+    } catch (e) { if (typeof window !== 'undefined' && typeof window.registrarErroRuntimeV150JS === 'function') window.registrarErroRuntimeV150JS('05_turn_arena_engine:L5390', e); }
     const inimigosVivos = (m.listaInimigosMesa || []).filter(c => Number(c.pvAtual || 0) > 0);
     const vivos = (m.participantes || []).filter(p => Number(p.pvAtual || 0) > 0);
     if (vivos.length === 0 || inimigosVivos.length === 0) return;
@@ -30644,7 +30935,7 @@ function copiarTokenConviteMesaOnlineJS() {
             navigator.clipboard.writeText(token);
             exibirMensagemStatus('Token da Mesa copiado!');
         } else window.prompt('Copie o Token da Mesa:', token);
-    } catch (e) {}
+    } catch (e) { /* intencional: recurso opcional de navegador/storage/DOM indisponível */ }
 }
 
 function importarTokenConviteMesaOnlinePromptJS() {
@@ -31568,7 +31859,7 @@ window.__TIMER_PASSOS_MOVIMENTO__ = null;
 // 1. MODAL DEDICADO DE CÁLCULOS & ALGORITMOS (DESPOLUIÇÃO DA INTERFACE PRINCIPAL)
 // -----------------------------------------------------------------------------
 function abrirModalAlgoritmosCalculosT20JS(abaInicial) {
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     const secaoAlvo = abaInicial || 'AUDITORIA_MCTS';
     let modal = document.getElementById('modal-algoritmos-calculos-t20');
     if (!modal) {
@@ -31942,7 +32233,7 @@ moverHeroiParaCelulaGridArenaJS = function(gx, gy) {
             distQ, distMetros: distQ * 1.5, passos: gerarPassosInterpoladosGrid2D(gx0, gy0, gx, gy), timestamp: Date.now()
         };
         a.posAliadoFlanco = { gx, gy };
-        try { tocarSomPorEfeitoAnimacaoJRPG('ANIM_MOVIMENTO_PASSOS'); } catch(e) {}
+        try { tocarSomPorEfeitoAnimacaoJRPG('ANIM_MOVIMENTO_PASSOS'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
         atualizarPlacarVisualArena();
         renderizarPainelAcoesPersonagemClicadoArenaJS();
         return;
@@ -32002,7 +32293,7 @@ clicarCelulaGrid2DMesaOnlineJS = function(gx, gy) {
 //    FUNCIONANDO TANTO NA TELA NORMAL QUANTO NA TELA CHEIA!)
 // -----------------------------------------------------------------------------
 function selecionarPersonagemNoPalcoParaAcoesJS(tipoEntidade, idOuIndice, contexto) {
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     if (contexto === 'MESA') {
         window.__PERSONAGEM_CLICADO_MESA__ = { tipo: tipoEntidade, id: idOuIndice };
         if (tipoEntidade === 'HEROI_MESA') {
@@ -32239,13 +32530,13 @@ function executarAcaoEspecificaPersonagemMesaOnlineJS(idHeroi, codAcao, nomeAcao
 const _origAtualizarPlacarVisualArena_v65 = atualizarPlacarVisualArena;
 atualizarPlacarVisualArena = function() {
     _origAtualizarPlacarVisualArena_v65();
-    try { renderizarPainelAcoesPersonagemClicadoArenaJS(); } catch(e) {}
+    try { renderizarPainelAcoesPersonagemClicadoArenaJS(); } catch (e) { if (typeof window !== 'undefined' && typeof window.registrarErroRuntimeV150JS === 'function') window.registrarErroRuntimeV150JS('05_turn_arena_engine:L7116', e); }
 };
 
 const _origRenderizarMesaOnlineCompletaUI_v65 = renderizarMesaOnlineCompletaUI;
 renderizarMesaOnlineCompletaUI = function() {
     _origRenderizarMesaOnlineCompletaUI_v65();
-    try { renderizarPainelAcoesPersonagemClicadoMesaJS(); } catch(e) {}
+    try { renderizarPainelAcoesPersonagemClicadoMesaJS(); } catch (e) { if (typeof window !== 'undefined' && typeof window.registrarErroRuntimeV150JS === 'function') window.registrarErroRuntimeV150JS('05_turn_arena_engine:L7122', e); }
 };
 
 
@@ -32532,7 +32823,7 @@ function executarAcaoCategorizadaHeroiArenaV67JS(acaoId, nomeAcao, catV67, armaN
 
 // 9. Trocar Aba de Categoria (Ofensivo / Defensivo / Buff / Debuffs / Cura)
 function selecionarCategoriaAcaoV67JS(contexto, novaCat) {
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     if (contexto === 'MESA') {
         window.__CATEGORIA_ACAO_MESA_V67__ = novaCat;
         renderizarPainelAcoesPersonagemClicadoMesaJS();
@@ -32562,7 +32853,7 @@ moverHeroiParaCelulaGridArenaJS = function(gx, gy) {
             };
             cr.gx = destX;
             cr.gy = destY;
-            try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+            try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
             if (typeof registrarLinhaLogArena === 'function') {
                 registrarLinhaLogArena(`<strong>[Criatura Controlada]</strong> <strong>${cr.nomeCriatura}</strong> moveu ${(distQ * 1.5).toFixed(1)}m (${distQ}q) até (${destX + 1}, ${destY + 1}).`);
             }
@@ -33069,7 +33360,7 @@ function executarHabilidadeControladaCriaturaV67JS(contexto, idxCriatura, acaoId
         if (typeof tocarSomPorEfeitoAnimacaoJRPG === 'function') {
             tocarSomPorEfeitoAnimacaoJRPG(resAnim === 'ERRO' ? 'UI_CLICK' : (resAnim === 'REACAO_BLOQUEOU' ? 'ESCUDO' : (resAnim === 'CURA' ? 'CURA_BUFF' : 'IMPACTO_PESADO')));
         }
-    } catch(e) {}
+    } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
 
     if (typeof dispararAnimacaoCoreografadaPalco2DJS === 'function') {
         dispararAnimacaoCoreografadaPalco2DJS({
@@ -33089,7 +33380,7 @@ function executarHabilidadeControladaCriaturaV67JS(contexto, idxCriatura, acaoId
 
 // --- 5. SISTEMA VTT (RÉGUA, ÁREAS, PING, NÉVOA DE GUERRA, CONDIÇÕES E ROLADOR) ---
 function selecionarFerramentaVTTJS(ferramenta, contexto) {
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     const vtt = window.__VTT_STATE__;
     if (ferramenta === 'NEVOA') {
         vtt.nevoaGuerra = !vtt.nevoaGuerra;
@@ -33108,7 +33399,7 @@ function selecionarFerramentaVTTJS(ferramenta, contexto) {
 }
 
 function rolarDadoRapidoVTTJS(tipoDado, contexto) {
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     let txt = '';
     if (tipoDado === '2d20') {
         const d1 = Math.floor(Math.random() * 20) + 1;
@@ -33129,7 +33420,7 @@ function rolarDadoRapidoVTTJS(tipoDado, contexto) {
 }
 
 function alternarCondicaoRapidaVTTJS(condNome, contexto) {
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     let alvo = null;
     if (contexto === 'MESA' && ESTADO_MESA_ONLINE_ATUAL) {
         const sel = window.__PERSONAGEM_CLICADO_MESA__ || { tipo: 'HEROI_MESA', id: HEROI_SELECIONADO_GRID_MESA_ID };
@@ -33168,7 +33459,7 @@ function interceptarCliqueGridVTTJS(gx, gy, contexto) {
     } else if (vtt.ferramenta === 'PING') {
         vtt.pingAtivo = { gx: x, gy: y, timestamp: Date.now(), contexto };
     }
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     if (contexto === 'MESA' && typeof renderizarMesaOnlineCompletaUI === 'function') renderizarMesaOnlineCompletaUI();
     else if (typeof atualizarPlacarVisualArena === 'function') atualizarPlacarVisualArena();
     return true;
@@ -33619,7 +33910,7 @@ function calcularSinergiaOficial7ClassesV69JS(classeNome, nivel, atr) {
 
 // Alternador rápido de Câmera VTT (Visão Superior Top-Down vs 2.5D Isométrica)
 function alternarCameraVTTJS(contexto) {
-    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch(e) {}
+    try { if (typeof tocarSomJRPG === 'function') tocarSomJRPG('UI_CLICK'); } catch (e) { /* intencional: WebAudio indisponível ou bloqueado pelo navegador */ }
     window.__MODO_CAMERA_VTT__ = (window.__MODO_CAMERA_VTT__ === 'TOP_DOWN') ? 'ISOMETRICO' : 'TOP_DOWN';
     if (contexto === 'MESA' && typeof renderizarMesaOnlineCompletaUI === 'function') renderizarMesaOnlineCompletaUI();
     else if (typeof atualizarPlacarVisualArena === 'function') atualizarPlacarVisualArena();
@@ -34616,7 +34907,7 @@ function renderizarBarraCampanhaNoMapaHTML() {
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <select style="flex:1;min-width:200px;padding:6px 8px;border-radius:6px;background:#1E293B;color:#FDE68A;border:1px solid #D97706;font-size:12px;" onchange="selecionarCampanhaAtivaT20JS(this.value)">${optsCamp}</select>
-            ${podeGerenciarCamp ? `<button type="button" class="btn btn-gold" style="width:auto;padding:5px 11px;font-size:11.5px;" onclick="var f=document.getElementById('form-nova-campanha-mapa');if(f)f.style.display=(f.style.display==='none'?'block':'none');">+ Nova Campanha</button>` : ''}
+            ${podeGerenciarCamp ? `<button type="button" class="btn btn-gold" style="width:auto;padding:5px 11px;font-size:11.5px;" onclick="const f=document.getElementById('form-nova-campanha-mapa');if(f)f.style.display=(f.style.display==='none'?'block':'none');">+ Nova Campanha</button>` : ''}
             ${(campAtiva && podeEditarCampanhaT20JS(campAtiva)) ? `<button type="button" class="btn btn-outline" style="width:auto;padding:5px 9px;font-size:11px;background:#450A0A;color:#FECACA;border-color:#DC2626;" onclick="excluirCampanhaMestreT20JS('${campAtiva.id}')">Excluir</button>` : ''}
         </div>
         ${campAtiva ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
@@ -34660,7 +34951,7 @@ function renderizarBarraCampanhaNoMapaHTML() {
                 <div style="font-size:11px;font-weight:700;color:#CBD5E1;margin-bottom:5px;">Jogadores Vinculados à Mesa (opcional — selecione pelo Nome/ID):</div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">${__T20_USERS_DB__.filter(x => !x.deleted && x.ativo && (x.papel === 'JOGADOR' || x.papel === 'MESTRE' || x.papel === 'ADMINISTRADOR')).map(x => `<label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;background:#1E293B;padding:4px 8px;border-radius:7px;border:1px solid #475569;color:#FDE68A;cursor:pointer;"><input type="checkbox" class="camp-chk-jogador" value="${x.id}"/> ${x.nome} <span style="opacity:0.75;font-family:monospace;">[${x.id}]</span></label>`).join('')}</div>
             </div>
-            <button type="button" class="btn btn-gold" style="width:auto;padding:7px 16px;font-size:12px;font-weight:800;" onclick="var jIds=Array.from(document.querySelectorAll('.camp-chk-jogador:checked')).map(function(el){return el.value;});criarCampanhaMestreT20JS(document.getElementById('camp-inp-nome').value, document.getElementById('camp-inp-regiao').value, document.getElementById('camp-inp-nivel').value, document.getElementById('camp-inp-grupo').value, document.getElementById('camp-inp-notas').value, jIds)">Criar &amp; Iniciar Campanha</button>
+            <button type="button" class="btn btn-gold" style="width:auto;padding:7px 16px;font-size:12px;font-weight:800;" onclick="const jIds=Array.from(document.querySelectorAll('.camp-chk-jogador:checked')).map(function(el){return el.value;});criarCampanhaMestreT20JS(document.getElementById('camp-inp-nome').value, document.getElementById('camp-inp-regiao').value, document.getElementById('camp-inp-nivel').value, document.getElementById('camp-inp-grupo').value, document.getElementById('camp-inp-notas').value, jIds)">Criar &amp; Iniciar Campanha</button>
         </div>` : ''}
     </div>`;
 }
@@ -34766,7 +35057,7 @@ function renderizarAbaContaT20JS() {
                 })()}
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn btn-outline" style="width:auto;padding:6px 12px;font-size:12px;" onclick="var b=document.getElementById('box-alterar-senha-t20');if(b)b.style.display=(b.style.display==='none'?'flex':'none');">Alterar Senha</button>
+                <button type="button" class="btn btn-outline" style="width:auto;padding:6px 12px;font-size:12px;" onclick="const b=document.getElementById('box-alterar-senha-t20');if(b)b.style.display=(b.style.display==='none'?'flex':'none');">Alterar Senha</button>
                 <button type="button" class="btn btn-outline" style="width:auto;padding:6px 12px;font-size:12px;border-color:#DC2626;color:#991B1B;" onclick="fazerLogoutT20JS()">Sair</button>
             </div>
             <div id="box-alterar-senha-t20" style="display:none;width:100%;gap:6px;flex-wrap:wrap;margin-top:6px;">
@@ -35115,7 +35406,7 @@ async function _syncComGoogleAppsScriptT20(payload) {
 let __T20_SYNC_INFLIGHT__ = null;
 async function sincronizarTriploT20JS(motivo) {
     if (__T20_SYNC_INFLIGHT__) {
-        try { await __T20_SYNC_INFLIGHT__; } catch (e) {}
+        try { await __T20_SYNC_INFLIGHT__; } catch (e) { /* intencional: aguarda conclusão de sincronização anterior */ }
     }
     let _resFinal = null;
     __T20_SYNC_INFLIGHT__ = (async () => {
@@ -35963,7 +36254,7 @@ function renderizarResumoEStudioSessaoNoMapaHTML(campAtiva) {
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-gold" style="width:auto;padding:6px 12px;font-size:11.5px;" onclick="mestreSalvarPrepMetaT20JS(document.getElementById('est-meta-obj').value, document.getElementById('est-meta-clima').value, document.getElementById('est-meta-ganchos').value, document.getElementById('est-meta-tesouro').value)">Salvar Fatores da Sessão</button>
-                <button type="button" class="btn btn-outline" style="width:auto;padding:6px 10px;font-size:11px;background:#1E293B;color:#FDE68A;border-color:#D97706;" onclick="if(typeof rolarTesouroPorNDT20JS==='function'){var t=rolarTesouroPorNDT20JS(${st.nivel || 5},'PADRAO');var el=document.getElementById('est-meta-tesouro');if(el)el.value=t.resumo;}">Sortear Tesouro (Tab. 8-1)</button>
+                <button type="button" class="btn btn-outline" style="width:auto;padding:6px 10px;font-size:11px;background:#1E293B;color:#FDE68A;border-color:#D97706;" onclick="if(typeof rolarTesouroPorNDT20JS==='function'){const t=rolarTesouroPorNDT20JS(${st.nivel || 5},'PADRAO');const el=document.getElementById('est-meta-tesouro');if(el)el.value=t.resumo;}">Sortear Tesouro (Tab. 8-1)</button>
             </div>
         </div>
     </div>`;
@@ -36698,7 +36989,7 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
             <ellipse cx="32" cy="32" rx="2.2" ry="4.2" fill="#E3BE6D"/>
         </svg>
         <div>
-            <h1>Códice de Arton <button type="button" id="btn-sobre-build-v150" onclick="if(typeof abrirModalSobreBuildV150JS==='function')abrirModalSobreBuildV150JS()" title="Clique para ver detalhes, data de compilação e contagem das 9 abas desta Build" style="cursor:pointer;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(201,155,66,0.55);background:rgba(15,23,42,0.82);color:#FDE68A;vertical-align:middle;-webkit-text-fill-color:#FDE68A;">v154.9 ⓘ</button></h1>
+            <h1>Códice de Arton <button type="button" id="btn-sobre-build-v150" onclick="if(typeof abrirModalSobreBuildV150JS==='function')abrirModalSobreBuildV150JS()" title="Clique para ver detalhes, data de compilação e contagem das 9 abas desta Build" style="cursor:pointer;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(201,155,66,0.55);background:rgba(15,23,42,0.82);color:#FDE68A;vertical-align:middle;-webkit-text-fill-color:#FDE68A;">v154.10 ⓘ</button></h1>
             <div class="subtitle">Teste_Bloco1B · Humano Bardo Nv. 5 · Tormenta20 Jogo do Ano · Catálogo #e24590de</div>
         </div>
     </div>
@@ -39533,5 +39824,5 @@ window.recarregarTokensVisualV150JS = recarregarTokensVisualV150JS;
     <button id="btn-tab-mestre" data-tab-target="tab-mestre" type="button" class="nav-btn " onclick="mostrarAba('tab-mestre');if(typeof renderizarAbaMestreV148JS==='function')renderizarAbaMestreV148JS();"><span>Mestre</span></button>
     <button id="btn-tab-conta" data-tab-target="tab-conta" type="button" class="nav-btn " onclick="mostrarAba('tab-conta');if(typeof renderizarAbaContaT20JS==='function')renderizarAbaContaT20JS();"><span>Conta</span></button>
 </nav>
-<script>(function(){if(!('serviceWorker' in navigator))return;window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').then(function(reg){reg.addEventListener('updatefound',function(){var nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',function(){if(nw.state==='installed'&&navigator.serviceWorker.controller){var b=document.createElement('button');b.textContent='Nova versão do Códice (v154.9) disponível — toque para atualizar';b.style.cssText='position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:9999;background:#B45309;color:#FFFBEB;border:1px solid #FDE68A;padding:10px 16px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.55);';b.onclick=function(){window.location.reload();};document.body.appendChild(b);}});});}).catch(function(){});});})();</script></body>
+<script>(function(){if(!('serviceWorker' in navigator))return;window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').then(function(reg){reg.addEventListener('updatefound',function(){var nw=reg.installing;if(!nw)return;nw.addEventListener('statechange',function(){if(nw.state==='installed'&&navigator.serviceWorker.controller){var b=document.createElement('button');b.textContent='Nova versão do Códice (v154.10) disponível — toque para atualizar';b.style.cssText='position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:9999;background:#B45309;color:#FFFBEB;border:1px solid #FDE68A;padding:10px 16px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.55);';b.onclick=function(){window.location.reload();};document.body.appendChild(b);}});});}).catch(function(){});});})();</script></body>
 </html>
